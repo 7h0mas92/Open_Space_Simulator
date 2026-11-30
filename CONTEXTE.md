@@ -1,6 +1,7 @@
 # Contexte de passation
 
-> **Dernière mise à jour : 4 novembre 2026**, par Claude (projet de Thomas) : **mise en production**
+> **Dernière mise à jour : 30 novembre 2026**, par Claude (projet de Thomas) : coffre Obsidian
+> généré depuis la doc (`scripts/obsidian-vault.py`). Avant : **mise en production**
 > de la doc découpée (#169, merge commit `b9eda92`). Avant : doc découpée en
 > fichiers par thème (`docs/`, index dans `CLAUDE.md`). Avant : **mise en production** de
 > `develop` dans `main` (#166, merge commit `47a1a72`, T6), arbre R&D des
@@ -194,6 +195,7 @@ Déplacés dans des fichiers à part pour ne lire que ce qu'il faut :
 
 Le plus récent en haut. Une ligne par travail terminé.
 
+- **30 novembre 2026**, Claude (Thomas) : coffre Obsidian `VAULT/OSS` généré depuis la doc par `scripts/obsidian-vault.py` (`VAULT/` ignoré par git). `docs/` reste la source : après une mise à jour de la doc, relancer le script.
 | Date  | Qui             | PR                  | Ce qui a changé / à savoir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ----- | --------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 04/11 | Thomas (Claude) | doublons onglets    | Un seul accès par élément : abonnements uniquement dans Locaux > Abonnements, hall/serveurs/chats uniquement via Locaux (plus de cartes dans le catalogue), ménage via le bouton jauge du haut.                                                                                                                                                                                                                                                                                                                                                                                          |

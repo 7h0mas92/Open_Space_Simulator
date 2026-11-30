@@ -49,3 +49,10 @@ pnpm dev   # jeu sur localhost:5173, API et Swagger sur localhost:3000/docs
 - Avant de pousser : `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test`.
 - `pnpm balance` (ou `pnpm balance --games 2000` pour aller vite) : rapport dans
   `packages/client/reports/balance.md`, à recopier dans `docs/balance.md`.
+
+## Coffre Obsidian (facultatif)
+
+- `python3 scripts/obsidian-vault.py` régénère le coffre `VAULT/OSS` (ignoré par git) à partir de
+  `CLAUDE.md`, `CONTEXTE.md`, `README.md` et `docs/` : une note par fichier, liens en `[[wikilinks]]`,
+  tags et note **Accueil**. La source reste `docs/` : on modifie le dépôt, puis on relance le script.
+- Dans Obsidian : « Ouvrir un dossier comme coffre » sur `VAULT/OSS`.
