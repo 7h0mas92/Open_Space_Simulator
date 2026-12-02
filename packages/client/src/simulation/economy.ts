@@ -3,6 +3,7 @@ import {
   difficultyOf,
   endlessCostMultiplier,
   freeSeasonStart,
+  projectProfileOfSeed,
   userValue,
   type GameState,
 } from '@oss/shared';
@@ -14,9 +15,14 @@ import { currentPricing } from './pricing';
 import { clientsMonthly } from './clients';
 import { supportMonthly } from './support';
 
-/** Revenu mensuel par utilisateur, selon le modèle économique et le niveau de prix. */
+/**
+ * Revenu mensuel par utilisateur, selon le modèle économique, le niveau de prix et le produit
+ * choisi en début de partie (un SaaS rapporte plus par utilisateur qu'un réseau social).
+ */
 export function arpuMonthly(state: GameState): number {
-  return BALANCE.economy.arpuMonthly * currentPricing(state).arpu;
+  return (
+    BALANCE.economy.arpuMonthly * currentPricing(state).arpu * projectProfileOfSeed(state.seed).arpu
+  );
 }
 
 /** Revenu récurrent annuel (ARR), en euros : utilisateurs et contrats des clients B2B. */
@@ -49,11 +55,14 @@ export function repayLoan(state: GameState, days: number): void {
 }
 
 /**
- * Facture d'hébergement mensuelle : elle suit le nombre d'utilisateurs, allégée par les serveurs
- * des salles qui tournent.
+ * Facture d'hébergement mensuelle : elle suit le nombre d'utilisateurs et le produit (une IA
+ * brûle des GPU, un site web coûte peu), allégée par les serveurs des salles qui tournent.
  */
 export function hostingCost(state: GameState): number {
-  const cost = state.gauges.users * BALANCE.economy.serverCostPerUserMonthly;
+  const cost =
+    state.gauges.users *
+    BALANCE.economy.serverCostPerUserMonthly *
+    projectProfileOfSeed(state.seed).hosting;
   const saving = hostingSaving(state);
   return saving > 0 ? cost * (1 - saving) : cost;
 }

@@ -31,3 +31,7 @@
 - Interface réorganisée : onglet « Locaux » (abonnements, hall, serveurs, ménage, chats) dans le dock, Stats dans la barre du haut, Business en trois onglets (prix, clients, support), catalogue de construction en 4 familles + inventaire.
 - Un seul accès par élément : les abonnements (internet, sécurité, ménage…) ne se gèrent plus que dans Locaux > Abonnements ; le hall, les serveurs et les chats ne s'ouvrent plus depuis le catalogue de construction (seulement depuis Locaux) ; le ménage garde son bouton jauge dans la barre du haut et sort de Locaux.
 - Pose en construction : l'emprise de l'objet est centrée sous le pointeur (avant, elle partait du coin et débordait d'un côté) et reste dans le bureau (`aimAnchor`, `view/placement.ts`).
+- Écran « Nouveau projet » avant une partie Facile, Normal, Hardcore, Stagiaires, Défi 3 sprints
+  ou Illimité (`ui/menu/ProjectPage.tsx`) : cartes des 5 produits avec leurs effets chiffrés,
+  8 thèmes, résumé du projet, bouton « Au hasard » ; le projet s'affiche en icônes dans le HUD
+  sous la phase, et en clair dans son infobulle.

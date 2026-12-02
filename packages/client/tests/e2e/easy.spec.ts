@@ -6,6 +6,7 @@ test('le mode Facile guide le joueur pas à pas, sur tous les écrans', async ({
   await page.addInitScript(() => localStorage.setItem('oss.language', 'fr'));
   await page.goto('/');
   await page.getByTestId('mode-EASY').click();
+  await page.getByTestId('project-start').click();
 
   const guide = page.getByTestId('guide');
   await expect(guide.getByRole('heading', { name: 'Bienvenue, fondateur' })).toBeVisible();
@@ -35,6 +36,7 @@ test('un joueur qui connaît le jeu ne revoit que les règles de son mode', asyn
   });
   await page.goto('/');
   await page.getByTestId('mode-HARDCORE').click();
+  await page.getByTestId('project-start').click();
   const guide = page.getByTestId('guide');
   await expect(guide.getByRole('heading', { name: 'Le mode Hardcore' })).toBeVisible();
   await guide.getByRole('button', { name: 'Suivant' }).click();

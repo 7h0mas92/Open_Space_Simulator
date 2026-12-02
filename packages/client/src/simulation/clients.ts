@@ -9,6 +9,7 @@ import {
   CLIENTS,
   contractMonthly,
   difficultyOf,
+  projectProfileOfSeed,
   type ClientContract,
   type ClientNeed,
   type ClientOffer,
@@ -50,7 +51,12 @@ export function freeClientSlots(state: GameState): number {
 
 /** Ce que paient les clients chaque mois (forfaits et maintenance). */
 export function clientsMonthly(state: GameState): number {
-  return state.clients.contracts.reduce((total, contract) => total + contractMonthly(contract), 0);
+  const total = state.clients.contracts.reduce(
+    (sum, contract) => sum + contractMonthly(contract),
+    0,
+  );
+  // Le produit choisi au départ : un SaaS B2B tire plus de ses contrats qu'un jeu vidéo.
+  return total * projectProfileOfSeed(state.seed).b2b;
 }
 
 /** Forfaits des clients pour `days` jours (plus maigres en Hardcore, comme les revenus). */

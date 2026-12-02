@@ -404,7 +404,12 @@ describe('Accueil avec une partie en cours', () => {
       render(<App />);
       expect(await screen.findByRole('button', { name: /Continuer.*sprint 1/ })).toBeVisible();
       await userEvent.click(screen.getByRole('button', { name: /Nouvelle partie/ }));
-      expect(start).toHaveBeenCalledWith({ mode: 'EASY' });
+      // On choisit d'abord le projet (produit et thème), puis la partie démarre.
+      await userEvent.click(await screen.findByTestId('project-start'));
+      expect(start).toHaveBeenCalledWith({
+        mode: 'EASY',
+        project: { type: 'app', theme: 'health' },
+      });
     } finally {
       useGame.setState({ start: original });
     }

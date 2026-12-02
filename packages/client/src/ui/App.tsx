@@ -1,8 +1,9 @@
-import { ErrorCodeSchema } from '@oss/shared';
+import { ErrorCodeSchema, type GameMode } from '@oss/shared';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CareerPage } from './career/CareerPage';
 import { HomeMenu, type MenuPage } from './menu/HomeMenu';
+import { ProjectPage } from './menu/ProjectPage';
 import { SaveSlots } from './menu/SaveSlots';
 import { StoryPage } from './story/StoryPage';
 import { AchievementsPage } from './meta/Achievements';
@@ -49,8 +50,8 @@ function useTextScale() {
   }, [colorBlind]);
 }
 
-/** Écrans du menu (hors partie). */
-type Screen = 'home' | MenuPage;
+/** Écrans du menu (hors partie) ; `project` : choix du projet avant une partie. */
+type Screen = 'home' | 'project' | MenuPage;
 
 /** Menu d'accueil, pages du méta-jeu (classements, succès, options…), puis la partie. */
 export function App() {
@@ -60,6 +61,8 @@ export function App() {
   const toast = useGame((s) => s.toast);
   // Après une partie, on revient à l'écran d'où elle a été lancée (classement pour un replay).
   const [screen, setScreen] = useState<Screen>('home');
+  // Mode de la partie dont on choisit le projet (écran « Nouveau projet »).
+  const [projectMode, setProjectMode] = useState<GameMode>('NORMAL');
   useTextScale();
   useMusic();
 
@@ -149,6 +152,13 @@ export function App() {
           {menuToast}
         </MetaPage>
       );
+    case 'project':
+      return (
+        <MetaPage title={t('project.title')} onBack={back} wide>
+          <ProjectPage mode={projectMode} />
+          {menuToast}
+        </MetaPage>
+      );
     case 'credits':
       return (
         <MetaPage title={t('panels.credits')} onBack={back}>
@@ -159,5 +169,14 @@ export function App() {
       break;
   }
 
-  return <HomeMenu onOpen={setScreen} toast={menuToast} />;
+  return (
+    <HomeMenu
+      onOpen={setScreen}
+      onNewProject={(mode) => {
+        setProjectMode(mode);
+        setScreen('project');
+      }}
+      toast={menuToast}
+    />
+  );
 }

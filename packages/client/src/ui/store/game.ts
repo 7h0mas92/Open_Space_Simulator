@@ -11,6 +11,9 @@ import {
   isoDate,
   utcDate,
   careerSeed,
+  PROJECT_MODES,
+  projectSeed,
+  type Project,
   type CareerLegendId,
   type StoryStart,
   type StoryRewardId,
@@ -232,6 +235,8 @@ export interface StartOptions {
   legend?: CareerLegendId;
   /** Mode Histoire : la mission à jouer. */
   mission?: StoryStart;
+  /** Projet choisi au départ (type de produit et thème), écrit dans la graine. */
+  project?: Project;
   /** Source déjà prête (tests). */
   source?: GameSource;
   /** Reprendre une sauvegarde. */
@@ -363,7 +368,9 @@ async function createSource(options: StartOptions): Promise<GameSource> {
       ? await todaySeed()
       : mode === 'CAREER'
         ? careerSeed(options.legend ?? 'pepin', randomSeed())
-        : randomSeed());
+        : options.project && PROJECT_MODES.includes(mode)
+          ? projectSeed(options.project, randomSeed())
+          : randomSeed());
   const set = await cardsModule.currentCards();
   // Récompenses du mode Histoire : seulement dans les modes qui les acceptent.
   const unlocks = UNLOCK_MODES.includes(mode) ? await storyProgress.unlocks().catch(() => []) : [];

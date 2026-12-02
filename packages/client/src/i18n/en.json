@@ -2828,5 +2828,72 @@
     "cleaning": "Office dirt and cleaning visits.",
     "pets": "The office cats and their needs.",
     "back": "Back to premises"
+  },
+  "project": {
+    "title": "New project",
+    "intro": "What will your startup build? The product changes the Kanban tasks, growth, revenue and costs of the game. The theme adds its own twist and its own tasks.",
+    "typeHeading": "The product",
+    "themeHeading": "The theme",
+    "summary": "{{type}} · {{theme}}",
+    "modeLine": "{{mode}} mode",
+    "random": "Surprise me",
+    "start": "Start the game",
+    "hud": "Project: {{type}} · {{theme}}",
+    "levers": {
+      "growth": "{{value}} new users",
+      "churn": "{{value}} churn",
+      "arpu": "{{value}} revenue per user",
+      "b2b": "{{value}} on B2B contracts",
+      "hosting": "{{value}} hosting",
+      "hypePerDay": "+{{value}} background hype"
+    },
+    "types": {
+      "app": {
+        "name": "Mobile app",
+        "pitch": "Lots of downloads, but quick uninstalls. A Kanban full of screens and phone bugs."
+      },
+      "game": {
+        "name": "Video game",
+        "pitch": "Hype builds by itself, players move on fast. Levels, bosses and a huge pile of bugs."
+      },
+      "web": {
+        "name": "Website",
+        "pitch": "The safe pick: loyal customers, light hosting. Mostly pages and features."
+      },
+      "saas": {
+        "name": "B2B SaaS",
+        "pitch": "Slow growth, but companies pay well and stay. More contracts and more infra."
+      },
+      "ai": {
+        "name": "Artificial intelligence",
+        "pitch": "Everyone talks about it, but GPUs cost a fortune. Lots of infra tasks."
+      }
+    },
+    "themes": {
+      "health": {
+        "name": "Health"
+      },
+      "finance": {
+        "name": "Finance"
+      },
+      "education": {
+        "name": "Education"
+      },
+      "food": {
+        "name": "Food"
+      },
+      "travel": {
+        "name": "Travel"
+      },
+      "green": {
+        "name": "Green"
+      },
+      "social": {
+        "name": "Social network"
+      },
+      "sport": {
+        "name": "Sport"
+      }
+    }
   }
 }
