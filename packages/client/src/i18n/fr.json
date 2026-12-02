@@ -29,7 +29,29 @@
       "#general · Réunion de 2h pour choisir la couleur d'un bouton.",
       "#incidents · « Ça marche sur ma machine. »",
       "#random · Le Rustacé propose de tout réécrire. Encore."
-    ]
+    ],
+    "backdrop": {
+      "news": [
+        "Le CTO propose de tout réécrire en Rust",
+        "Un concurrent lève 40 M€",
+        "Panne de la machine à café au 3e",
+        "Hype record après la démo",
+        "La prod est tombée un vendredi à 17 h",
+        "Le stagiaire a découvert git push --force"
+      ],
+      "columns": ["À faire", "En cours", "Revue", "Fait"],
+      "commits": [
+        "fix: ça marchait hier",
+        "feat: le bouton qui fait tout",
+        "revert: « fix: ça marchait hier »",
+        "chore: on verra demain",
+        "docs: README à jour (presque)"
+      ],
+      "months_one": "{{count}} mois",
+      "months_other": "{{count}} mois",
+      "ciPassed": "CI ✓ verte",
+      "ciFailed": "CI ✗ rouge"
+    }
   },
   "language": {
     "label": "Langue",
