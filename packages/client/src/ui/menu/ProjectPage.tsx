@@ -256,15 +256,15 @@ function ChoiceGrid<T extends string>({
               {choice.icon}
             </span>
             <strong>{choice.name}</strong>
-            {choice.recommended && (
-              <span className="project-card-advice" title={t('project.recommendedHint')}>
-                ★ {t('project.recommended')}
-              </span>
-            )}
             <span className="project-card-check" aria-hidden="true">
               ✓
             </span>
           </span>
+          {choice.recommended && (
+            <span className="project-card-advice" title={t('project.recommendedHint')}>
+              ★ {t('project.recommended')}
+            </span>
+          )}
           <small>{choice.pitch}</small>
           <EffectList effects={choice.effects} empty={t('project.neutral')} />
         </button>

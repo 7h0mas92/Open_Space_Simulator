@@ -2966,7 +2966,7 @@
           "hint": "The genre changes player loyalty, revenue and the content to build."
         },
         "web": {
-          "short": "Site type",
+          "short": "Site",
           "title": "What kind of website?",
           "hint": "The site type changes where the money comes from and what you build."
         },

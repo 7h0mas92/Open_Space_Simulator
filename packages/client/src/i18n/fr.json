@@ -2966,7 +2966,7 @@
           "hint": "Le genre change la fidélité des joueurs, le revenu et le contenu à produire."
         },
         "web": {
-          "short": "Type de site",
+          "short": "Site",
           "title": "Quel genre de site ?",
           "hint": "Le type de site change d’où vient l’argent et ce qu’on code."
         },
