@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   STORY_MISSION_IDS,
-  companyName,
   getStoryMission,
   getStoryReward,
   isEndless,
@@ -729,7 +728,7 @@ function EndScreen({ view }: { view: GameView }) {
   const headline = localized(result.headline, i18n.language);
   const valuation = formatGauge('treasury', result.valuation, i18n.language);
   const endless = isEndless(view.mode);
-  const company = companyName(view.seed);
+  const company = view.companyName;
   const sprints = endless ? String(result.sprint) : `${result.sprint}/${view.time.totalSprints}`;
   const sprintsLabel = endless ? t('end.sprintsEndless') : t('end.sprints');
 

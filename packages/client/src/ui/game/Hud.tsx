@@ -3,7 +3,6 @@ import { sprintOverloaded } from '../kanban/Kanban';
 import {
   SEASONS,
   SPEEDS,
-  companyName,
   isEndless,
   projectOfSeed,
   type Phase,
@@ -118,7 +117,7 @@ export function Company({ view }: { view: GameView }) {
     <div className="hud-company">
       <Tooltip
         text={[
-          t('hud.company', { name: companyName(view.seed) }),
+          t('hud.company', { name: view.companyName }),
           t('hud.phase', { phase }),
           t('hud.mode', { mode }),
           ...(projectText ? [projectText] : []),

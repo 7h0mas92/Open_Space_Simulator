@@ -1,7 +1,9 @@
 # Contexte de passation
 
-> **Dernière mise à jour : 2 décembre 2026**, par Claude (projet de Thomas) : choix du **type de
-> projet et du thème** en début de partie (écran « Nouveau projet », effets en jeu). Avant :
+> **Dernière mise à jour : 2 décembre 2026**, par Claude (projet de Thomas) : **création du
+> projet de A à Z** (assistant en 8 étapes : produit, thème, public, modèle, stratégie, technique,
+> premier dev, nom ; PR en attente de la validation de Thomas sur la preview). Avant : choix du
+> **type de projet et du thème** en début de partie (#176). Avant :
 > coffre Obsidian généré depuis la doc (`scripts/obsidian-vault.py`). Avant : **mise en production**
 > de la doc découpée (#169, merge commit `b9eda92`). Avant : doc découpée en
 > fichiers par thème (`docs/`, index dans `CLAUDE.md`). Avant : **mise en production** de
@@ -72,26 +74,27 @@ identifiants cités sont ceux de développement local, déjà publics dans le d�
 
 ## Travaux en cours
 
-| Sujet                                               | Qui             | État                                             |
-| --------------------------------------------------- | --------------- | ------------------------------------------------ |
-| Mode **Histoire** (campagne en chapitres)           | Thomas + Claude | Fusionné le 2 novembre (PR #122)                 |
-| Mode **Carrière** (reproduire de grandes réussites) | Thomas + Claude | Fusionné (#121), réintégré dans `develop` (T1)   |
-| Mode **illimité** et classement des entreprises     | Melvin + Claude | Fusionné dans `develop` le 2 novembre (PR #135)  |
-| Offres internet et température des salles (#129)    | Melvin + Claude | Fusionné dans `develop` le 2 novembre (PR #129)  |
-| Hall d'entrée, accueil et sécurité (#134)           | Melvin + Claude | Fusionné dans `develop` le 2 novembre            |
-| Remettre `main` dans `develop` (T1)                 | Thomas + Claude | Fusionné dans `develop` le 2 novembre (PR #148)  |
-| **Base de données sur Supabase** (production)       | Thomas + Claude | Fusionné le 2 novembre (PR #138)                 |
-| **Arbre de compétences** des devs (T3)              | Thomas + Claude | PR #150 fusionnée dans `develop`                 |
-| Voitures (7 modèles) et décorations de saison       | Thomas + Claude | Fusionnée dans `develop` le 3 novembre (PR #162) |
-| Histoire en 5 actes, rivaux (T2)                    | Thomas + Claude | #157 et #159 fusionnées le 3 novembre            |
-| Levées de fonds cohérentes avec l'affichage         | Thomas + Claude | Fusionnée dans `develop` le 3 novembre (#161)    |
-| Arbre R&D des objets (T4)                           | Thomas + Claude | Fusionnée dans `develop` le 3 novembre (PR #160) |
-| Arbre R&D dans tous les modes                       | Thomas + Claude | Fusionnée dans `develop` le 3 novembre (#165)    |
-| **Mise en production** `develop` → `main` (T6)      | Thomas + Claude | Fusionnée le 3 novembre (PR #166, merge commit)  |
-| Congés, rétrospective, team building (T5)           | Thomas + Claude | Fusionné le 2 novembre en une PR (#156)          |
-| Économie : modèle, B2B, support (M3)                | Melvin + Claude | Fusionné dans `develop` le 3 novembre            |
-| Économie : marketing (M3)                           | Melvin          | Idée, rien de codé                               |
-| Type de projet et thème en début de partie          | Thomas + Claude | PR vers `develop` ouverte le 2 décembre          |
+| Sujet                                               | Qui             | État                                              |
+| --------------------------------------------------- | --------------- | ------------------------------------------------- |
+| Mode **Histoire** (campagne en chapitres)           | Thomas + Claude | Fusionné le 2 novembre (PR #122)                  |
+| Mode **Carrière** (reproduire de grandes réussites) | Thomas + Claude | Fusionné (#121), réintégré dans `develop` (T1)    |
+| Mode **illimité** et classement des entreprises     | Melvin + Claude | Fusionné dans `develop` le 2 novembre (PR #135)   |
+| Offres internet et température des salles (#129)    | Melvin + Claude | Fusionné dans `develop` le 2 novembre (PR #129)   |
+| Hall d'entrée, accueil et sécurité (#134)           | Melvin + Claude | Fusionné dans `develop` le 2 novembre             |
+| Remettre `main` dans `develop` (T1)                 | Thomas + Claude | Fusionné dans `develop` le 2 novembre (PR #148)   |
+| **Base de données sur Supabase** (production)       | Thomas + Claude | Fusionné le 2 novembre (PR #138)                  |
+| **Arbre de compétences** des devs (T3)              | Thomas + Claude | PR #150 fusionnée dans `develop`                  |
+| Voitures (7 modèles) et décorations de saison       | Thomas + Claude | Fusionnée dans `develop` le 3 novembre (PR #162)  |
+| Création du projet de A à Z (assistant en 8 étapes) | Thomas + Claude | PR vers `develop`, attend la validation de Thomas |
+| Histoire en 5 actes, rivaux (T2)                    | Thomas + Claude | #157 et #159 fusionnées le 3 novembre             |
+| Levées de fonds cohérentes avec l'affichage         | Thomas + Claude | Fusionnée dans `develop` le 3 novembre (#161)     |
+| Arbre R&D des objets (T4)                           | Thomas + Claude | Fusionnée dans `develop` le 3 novembre (PR #160)  |
+| Arbre R&D dans tous les modes                       | Thomas + Claude | Fusionnée dans `develop` le 3 novembre (#165)     |
+| **Mise en production** `develop` → `main` (T6)      | Thomas + Claude | Fusionnée le 3 novembre (PR #166, merge commit)   |
+| Congés, rétrospective, team building (T5)           | Thomas + Claude | Fusionné le 2 novembre en une PR (#156)           |
+| Économie : modèle, B2B, support (M3)                | Melvin + Claude | Fusionné dans `develop` le 3 novembre             |
+| Économie : marketing (M3)                           | Melvin          | Idée, rien de codé                                |
+| Type de projet et thème en début de partie          | Thomas + Claude | PR vers `develop` ouverte le 2 décembre           |
 
 **Partage du 2 novembre** : Melvin garde les abonnements, le bureau et l'économie ; Thomas prend la
 progression et la vie de l'équipe. Détail, dépendances, fichiers à éviter et prompts prêts à coller
@@ -197,11 +200,12 @@ Déplacés dans des fichiers à part pour ne lire que ce qu'il faut :
 
 Le plus récent en haut. Une ligne par travail terminé.
 
-| Date  | Qui             | PR         | Ce qui a changé / à savoir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ----- | --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 30/11 | Claude (Thomas) | (cette PR) | Coffre Obsidian `VAULT/OSS` généré depuis la doc par `python3 scripts/obsidian-vault.py` (`VAULT/` ignoré par git). `docs/` reste la source : après une mise à jour de la doc, relancer le script.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| 02/12 | Claude (Thomas) | #177       | CI : le job e2e (Playwright) tourne sur `ubuntu-24.04` ; Playwright 1.56 refusait d'installer Chromium sur `ubuntu-latest` (26.04), le job échouait avant le premier test.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 02/12 | Claude (Thomas) | (cette PR) | **Type de projet en début de partie** : écran « Nouveau projet » (produit : app mobile, jeu vidéo, site web, SaaS B2B, IA ; thème : santé, finance, éducation, food, voyage, écologie, réseau social, sport) avant les modes Facile, Normal, Hardcore, Stagiaires, Défi 3 sprints et Illimité. Écrit dans la graine (`project:<type>-<thème>:…`, `shared/sim/project.ts`) : le serveur le rejoue sans changer l'API. Effets : mélange des tâches de code, titres du Kanban, croissance, départs, revenu par utilisateur, contrats B2B, hébergement, hype de fond. Sans projet (Daily, Carrière, Histoire, vieilles parties) : profil neutre, parties identiques au bit près. |
+| Date  | Qui             | PR         | Ce qui a changé / à savoir                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----- | --------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 02/12 | Claude (Thomas) | #178       | **Création du projet de A à Z** : l'écran « Créer ton projet » devient un assistant en 8 étapes (barre d'étapes à icônes, navigation collée en bas, fiche en carte d'identité avec bilan en barres, repliable sur mobile). Nouveaux choix écrits dans la graine (`project:<type>-<thème>-<5 lettres>:…`, l'ancien format reste lisible) : public (grand public, entreprises, niche), modèle économique (fixe la tarification de départ), stratégie (croissance, équilibre, rentabilité, qualité : utilisateurs, dépenses, dette, stabilité, mélange des tâches), technique (éprouvée, moderne, dernier cri : dette, stabilité, hype, bugs et infra) et premier dev (métier de la première recrue). Le nom de la startup est libre (`companyName` dans l'état, 32 caractères ; les classements gardent le nom tiré de la graine). Choix par défaut neutres : parties sans projet identiques au bit près. |
+| 30/11 | Claude (Thomas) | (cette PR) | Coffre Obsidian `VAULT/OSS` généré depuis la doc par `python3 scripts/obsidian-vault.py` (`VAULT/` ignoré par git). `docs/` reste la source : après une mise à jour de la doc, relancer le script.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 02/12 | Claude (Thomas) | #177       | CI : le job e2e (Playwright) tourne sur `ubuntu-24.04` ; Playwright 1.56 refusait d'installer Chromium sur `ubuntu-latest` (26.04), le job échouait avant le premier test.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| 02/12 | Claude (Thomas) | #176       | **Type de projet en début de partie** : écran « Nouveau projet » (produit : app mobile, jeu vidéo, site web, SaaS B2B, IA ; thème : santé, finance, éducation, food, voyage, écologie, réseau social, sport) avant les modes Facile, Normal, Hardcore, Stagiaires, Défi 3 sprints et Illimité. Écrit dans la graine (`project:<type>-<thème>:…`, `shared/sim/project.ts`) : le serveur le rejoue sans changer l'API. Effets : mélange des tâches de code, titres du Kanban, croissance, départs, revenu par utilisateur, contrats B2B, hébergement, hype de fond. Sans projet (Daily, Carrière, Histoire, vieilles parties) : profil neutre, parties identiques au bit près.                                                                                                                                                                                                                            |
 
 Lignes plus anciennes : [`docs/historique.md`](docs/historique.md).
 

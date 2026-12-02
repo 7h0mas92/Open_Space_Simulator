@@ -23,7 +23,7 @@ async function startAsGuest(page: Page) {
   });
   await page.goto('/');
   await page.getByTestId('mode-NORMAL').click();
-  await page.getByTestId('project-start').click();
+  await page.getByTestId('project-start-now').click();
   await expect(page.getByTestId('game')).toBeVisible();
 }
 

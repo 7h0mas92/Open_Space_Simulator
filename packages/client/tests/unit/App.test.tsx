@@ -186,16 +186,27 @@ describe('App', () => {
     ).toBeGreaterThan(3);
   });
 
-  it('fait choisir le produit et le thème avant une partie Normal', async () => {
+  it('fait créer le projet étape par étape avant une partie Normal', async () => {
     mockApi({});
     render(<App />);
     await userEvent.click(await screen.findByTestId('mode-NORMAL'));
-    expect(screen.getByRole('heading', { level: 1, name: 'Nouveau projet' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Créer ton projet' })).toBeInTheDocument();
+    expect(screen.getByText('Étape 1 sur 8')).toBeInTheDocument();
     const game = screen.getByRole('radio', { name: /Jeu vidéo/ });
     await userEvent.click(game);
     expect(game).toHaveAttribute('aria-checked', 'true');
+    await userEvent.click(screen.getByTestId('project-next'));
     await userEvent.click(screen.getByRole('radio', { name: /Sport/ }));
-    expect(screen.getByText(/Jeu vidéo · Sport/)).toBeInTheDocument();
+    // La fiche du projet suit les choix.
+    const sheet = screen.getByRole('complementary');
+    expect(sheet).toHaveTextContent('Jeu vidéo');
+    expect(sheet).toHaveTextContent('Sport');
+    // Dernière étape : le nom, puis le lancement.
+    await userEvent.click(screen.getByTestId('project-step-name'));
+    const name = screen.getByTestId('project-name');
+    await userEvent.clear(name);
+    await userEvent.type(name, 'Les Licornes');
+    expect(sheet).toHaveTextContent('Les Licornes');
     expect(screen.getByTestId('project-start')).toBeEnabled();
   });
 

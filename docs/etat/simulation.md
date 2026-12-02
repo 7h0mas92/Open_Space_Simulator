@@ -138,3 +138,10 @@
   utilisateur, les contrats B2B, l'hébergement et la hype de fond ; le thème nuance ces leviers.
   Environ une tâche de code sur deux prend un titre du produit ou du thème
   (`data/projectTasks.ts`, tiré de la graine). Pas de choix en Daily, Carrière et Histoire.
+- Création du projet de A à Z : en plus du produit et du thème, le public (grand public,
+  entreprises, niche), le modèle économique (tarification de départ), la stratégie (croissance,
+  équilibre, rentabilité, qualité), la technique (éprouvée, moderne, dernier cri) et le premier dev
+  (métier de la première recrue, ou au hasard). Leviers de `ProjectProfile` : croissance, départs,
+  revenu par utilisateur, B2B, hébergement, dépenses mensuelles, dette qui s'accumule, hype et
+  stabilité de fond ; la stratégie et la technique décalent aussi le mélange des tâches. Nom de
+  la startup libre (`companyName` dans l'état).

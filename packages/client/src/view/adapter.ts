@@ -106,6 +106,7 @@ import {
   RESEARCH_TREE,
   STORY_MISSIONS,
   researchBlock,
+  companyName,
 } from '@oss/shared';
 import { careerMetricValue } from '../simulation/career';
 import { wallOffice } from '../simulation/walls';
@@ -1417,6 +1418,7 @@ export function toGameView(state: GameState, context: ViewContext): GameView {
   const pitch = state.pitch;
   return {
     seed: state.seed,
+    companyName: state.companyName ?? companyName(state.seed),
     mode: state.mode,
     tick: state.tick,
     time: {

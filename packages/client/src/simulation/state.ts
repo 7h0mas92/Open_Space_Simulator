@@ -1,5 +1,6 @@
 import {
   BALANCE,
+  COMPANY_NAME_MAX,
   ENDLESS,
   GAME,
   STATE_VERSION,
@@ -20,6 +21,7 @@ import {
   emptyTeamBuildingState,
   teamLifeEnabled,
   getStoryMission,
+  projectOfSeed,
   type DevRole,
   type GameMode,
   type GameState,
@@ -47,6 +49,8 @@ export interface GameConfig {
   mission?: StoryStart;
   /** Récompenses du mode Histoire débloquées par le joueur (ignorées en Daily et en mission). */
   unlocks?: readonly StoryRewardId[];
+  /** Nom de la startup choisi par le joueur (sans effet sur la partie). */
+  companyName?: string;
 }
 
 /** Récompenses retenues pour la partie : rangées dans l'ordre de la campagne, sans doublon. */
@@ -54,6 +58,12 @@ function gameUnlocks(config: GameConfig): StoryRewardId[] {
   if (!UNLOCK_MODES.includes(config.mode)) return [];
   const owned = new Set(config.unlocks ?? []);
   return STORY_REWARD_IDS.filter((id) => owned.has(id));
+}
+
+/** Nom de startup saisi par le joueur : espaces resserrés, 32 caractères au plus, null si vide. */
+export function cleanCompanyName(name: string | undefined): string | null {
+  const clean = (name ?? '').replace(/\s+/g, ' ').trim().slice(0, COMPANY_NAME_MAX);
+  return clean === '' ? null : clean;
 }
 
 /** État vide, avant l'arrivée du premier dev. */
@@ -72,6 +82,7 @@ export function createEmptyState(config: GameConfig): GameState {
   return {
     version: STATE_VERSION,
     seed: config.seed,
+    companyName: cleanCompanyName(config.companyName),
     mode: config.mode,
     rng: seedToState(config.seed),
     tick: 0,
@@ -141,7 +152,8 @@ export function createEmptyState(config: GameConfig): GameState {
     fibre: null,
     lobby: null,
     cleaning: emptyCleaningState(),
-    pricing: defaultPricing(),
+    // Modèle économique de départ choisi avec le projet (freemium sinon, comme avant).
+    pricing: { ...defaultPricing(), model: projectOfSeed(config.seed)?.pricing ?? 'FREEMIUM' },
     clients: emptyClientsState(),
     support: emptySupportState(),
     subscriptions: [],
@@ -217,10 +229,14 @@ export function createEmptyState(config: GameConfig): GameState {
 /** Le garage du départ : un fondateur, un premier dev, deux bureaux IKEA et une cafetière. */
 export function setupNewGame(state: GameState, ctx: SimContext): void {
   const legend = state.career ? legendOfSeed(state.seed) : null;
+  // Projet : le joueur a pu choisir son premier dev. Une liste d'un seul profil garde le même
+  // tirage (`rng.pick`), donc la suite de la partie reste déterministe.
+  const firstHire = projectOfSeed(state.seed)?.firstHire ?? 'random';
   const firstRoles: readonly DevRole[] =
     state.mode === 'INTERNS_ONLY'
       ? ['INTERN']
-      : (legend?.start.firstRoles ?? ['SENIOR_BEARD', 'TEN_X', 'RUSTACEAN']);
+      : (legend?.start.firstRoles ??
+        (firstHire === 'random' ? ['SENIOR_BEARD', 'TEN_X', 'RUSTACEAN'] : [firstHire]));
   const first = generateDev(ctx.rng, ctx.rng.pick(firstRoles));
   hireDev(state, ctx, first, first.askingSalary);
   // Certaines légendes démarrent à deux : le cofondateur est là dès le garage.

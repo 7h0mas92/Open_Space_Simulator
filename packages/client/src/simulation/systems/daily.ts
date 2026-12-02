@@ -84,6 +84,7 @@ export function hypeDrift(hype: number): number {
 /** Dérive naturelle des jauges et effets du mobilier. */
 function gauges(state: GameState, ctx: SimContext): void {
   const { stability, debt } = BALANCE;
+  const project = projectProfileOfSeed(state.seed);
   const productOwners = devsWithRole(state, 'PRODUCT_OWNER').length;
   addGauge(
     state,
@@ -92,7 +93,7 @@ function gauges(state: GameState, ctx: SimContext): void {
       productOwners * BALANCE.hype.poDailyGain +
       ctx.office.hypePerDay +
       // Un jeu vidéo ou une IA font parler d'eux tout seuls (0 sans projet).
-      projectProfileOfSeed(state.seed).hypePerDay,
+      project.hypePerDay,
   );
   addGauge(
     state,
@@ -100,12 +101,16 @@ function gauges(state: GameState, ctx: SimContext): void {
     stability.dailyRecovery -
       state.gauges.debt * stability.dailyDebtErosion -
       log10Approx(state.gauges.users) * stability.loadErosionPerDecade +
-      ctx.office.stabilityPerDay,
+      ctx.office.stabilityPerDay +
+      // Projet : la qualité et les outils éprouvés tiennent mieux (0 sans projet).
+      project.stabilityPerDay,
   );
   addGauge(
     state,
     'debt',
-    debt.dailyEntropy + teamSize(state) * debt.dailyEntropyPerDev + ctx.office.debtPerDay,
+    // Projet : la croissance à tout prix et la tech expérimentale vieillissent plus vite.
+    (debt.dailyEntropy + teamSize(state) * debt.dailyEntropyPerDev) * project.debt +
+      ctx.office.debtPerDay,
   );
 }
 

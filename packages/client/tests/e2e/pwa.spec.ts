@@ -24,7 +24,7 @@ test('la PWA se lance et se joue hors ligne en invité', async ({ page, context,
   await context.setOffline(true);
   await page.reload();
   await page.getByTestId('mode-NORMAL').click();
-  await page.getByTestId('project-start').click();
+  await page.getByTestId('project-start-now').click();
   await expect(page.getByTestId('game')).toBeVisible();
   await expect(page.getByTestId('gauge-treasury')).toContainText('2');
 });
