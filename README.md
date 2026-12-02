@@ -16,6 +16,8 @@ Slack simulé (templates ou IA), back-office, PWA hors ligne et configuration de
 (le serveur gratuit met environ 50 s à se réveiller après 15 min sans visite) · **Mode invité
 seul :** <https://7h0mas92.github.io/Open_Space_Simulator/>
 
+**Vidéo de démo (2 min 26, visite guidée en images) :** [`docs/demo/demo-open-space-simulator.mp4`](docs/demo/demo-open-space-simulator.mp4)
+
 | Menu                               | Partie (ordinateur)                                         | Partie (mobile)                                        |
 | ---------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------ |
 | ![Menu](docs/screenshots/menu.png) | ![Partie sur ordinateur](docs/screenshots/game-desktop.png) | ![Partie sur mobile](docs/screenshots/game-mobile.png) |
