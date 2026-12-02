@@ -2049,6 +2049,7 @@ legend {
 
 .segmented button {
   flex: 1;
+  white-space: nowrap;
 }
 
 .switch {
@@ -5308,8 +5309,10 @@ button.skill-node.available {
 
 .premises button {
   display: flex;
+  justify-content: flex-start;
   gap: 12px;
   align-items: center;
+  padding: var(--space-3);
   width: 100%;
   text-align: left;
 }
@@ -5332,4 +5335,9 @@ button.skill-node.available {
 
 .panel-tabs {
   margin: 0 0 12px;
+}
+
+/* Sortie indisponible : nom, effet et raison suffisent, le détail des horaires est masqué. */
+.team-building-outing:disabled .team-building-body > .hint {
+  display: none;
 }

@@ -42,7 +42,6 @@ export function Team({ view }: { view: GameView }) {
         })}
       </p>
       <BridgeNotice view={view} />
-      <TeamBuilding view={view} />
       {noDesk && <p className="hint">{t('team.noDeskHint')}</p>}
       <LeadershipSummary leadership={view.leadership} />
       {view.devs.length > 1 && (
@@ -82,6 +81,8 @@ export function Team({ view }: { view: GameView }) {
           </li>
         ))}
       </ul>
+      {/* L'équipe d'abord (ce qu'on vient voir), les sorties ensuite. */}
+      <TeamBuilding view={view} />
     </>
   );
 }

@@ -62,3 +62,7 @@
 - Refonte UX/UI, étape 3 (panneaux et Kanban) : en-tête de panneau sans dégradé, titre plus grand ;
   textes d'aide plus discrets ; cartes du Kanban plus compactes (titre, bord coloré, assignation
   en petit texte, cibles tactiles de 44 px gardées).
+- Refonte UX/UI, étape 4 (équipe et économie) : panneau Équipe qui montre l'équipe avant le team
+  building, sorties indisponibles résumées (nom, effet, raison) ; tuiles de Locaux alignées à gauche.
+- Refonte UX/UI, étape 5 (menus et méta) : barres de progression aux couleurs du jeu (succès,
+  Histoire), statut des succès sur une ligne discrète, choix à deux segments sans retour à la ligne.
