@@ -27,7 +27,11 @@ import {
   MORE_QA_TITLES,
   MORE_TASK_TITLES,
 } from './data/moreTasks';
-import { PROJECT_THEME_TITLES, PROJECT_TYPE_TITLES } from './data/projectTasks';
+import {
+  PROJECT_THEME_TITLES,
+  PROJECT_TYPE_TITLES,
+  PROJECT_VARIANT_TITLES,
+} from './data/projectTasks';
 import { QA_TASKS } from './data/qaTasks';
 import { calendarDay } from './systems/calendar';
 import { getClock } from './time';
@@ -119,6 +123,8 @@ function projectTitle(state: GameState, type: TaskType, used: Set<string>): Titl
   const titles = [
     ...PROJECT_TYPE_TITLES[project.type][type],
     ...PROJECT_THEME_TITLES[project.theme][type],
+    ...(PROJECT_VARIANT_TITLES[project.type][project.focus]?.[type] ?? []),
+    ...(PROJECT_VARIANT_TITLES[project.type][project.channel]?.[type] ?? []),
   ].filter((title) => !used.has(title[0]));
   if (titles.length === 0) return null;
   return titles[Math.floor(hashRoll(`${key}#project-pick`) * titles.length)] ?? null;

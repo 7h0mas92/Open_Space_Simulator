@@ -145,3 +145,9 @@
   revenu par utilisateur, B2B, hébergement, dépenses mensuelles, dette qui s'accumule, hype et
   stabilité de fond ; la stratégie et la technique décalent aussi le mélange des tâches. Nom de
   la startup libre (`companyName` dans l'état).
+- Choix propres à chaque produit (`PROJECT_FOCUSES`, `PROJECT_CHANNELS`) : genre et plateforme
+  pour un jeu (action, RPG, casual, cozy, multijoueur ; PC, consoles, mobile, VR), usage et stores
+  pour une app, type de site et acquisition pour le web, cible et vente pour un SaaS, produit et
+  modèle pour l'IA. Chaque option a ses effets (`ProfileDelta`), son décalage de tâches et ses
+  titres de Kanban (`PROJECT_VARIANT_TITLES`). Option 0 = référence neutre. Conseils par produit
+  (`PROJECT_RECOMMENDED`) pour le public, le modèle, la technique et le premier dev.

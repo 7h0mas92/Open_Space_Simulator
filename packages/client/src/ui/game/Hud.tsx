@@ -116,6 +116,8 @@ export function Company({ view }: { view: GameView }) {
   const projectText = project
     ? t('project.hud', {
         type: t(`project.types.${project.type}.name`),
+        focus: t(`project.focuses.${project.type}.${project.focus}.name` as never),
+        channel: t(`project.channels.${project.type}.${project.channel}.name` as never),
         theme: t(`project.themes.${project.theme}.name`),
       })
     : null;

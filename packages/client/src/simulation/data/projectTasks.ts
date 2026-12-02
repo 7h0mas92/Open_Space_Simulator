@@ -19,7 +19,7 @@ export const PROJECT_TYPE_TITLES: Record<ProjectType, TitlesByType> = {
       ['Mode tablette (enfin)', 'Tablet layout (finally)'],
     ],
     REFACTO: [
-      ['Fusionner le code iOS et Android', 'Merge the iOS and Android code'],
+      ['Fusionner le code des deux plateformes', 'Merge the code of both platforms'],
       ['Alléger l’appli sous les 100 Mo', 'Get the app under 100 MB'],
       ['Ranger les 340 écrans du storyboard', 'Tidy up the 340-screen storyboard'],
     ],
@@ -210,5 +210,292 @@ export const PROJECT_THEME_TITLES: Record<ProjectTheme, TitlesByType> = {
     REFACTO: [['Unifier kilomètres et miles', 'Unify kilometres and miles']],
     BUGFIX: [['Le GPS place le marathon dans la mer', 'GPS puts the marathon in the sea']],
     INFRA: [['Tenir le direct du match du dimanche', 'Handle the Sunday match live stream']],
+  },
+};
+
+type VariantTitles = Readonly<Record<string, Partial<TitlesByType>>>;
+
+/**
+ * Titres propres aux deux choix du produit (genre et plateforme d'un jeu, usage et plateformes
+ * d'une app…), rangés par id d'option (`PROJECT_FOCUSES` et `PROJECT_CHANNELS`). Ils se mêlent
+ * aux titres du produit et du thème : un RPG parle de quêtes, un jeu sur console de
+ * certification, une IA sur l'appareil de modèles compressés.
+ */
+export const PROJECT_VARIANT_TITLES: Record<ProjectType, VariantTitles> = {
+  app: {
+    utility: {
+      FEATURE: [
+        ['Raccourci en un geste depuis l’accueil', 'One-tap shortcut from the home screen'],
+        ['Mode hors ligne complet', 'Full offline mode'],
+      ],
+      BUGFIX: [['Le widget affiche l’heure d’hier', 'The widget shows yesterday’s time']],
+    },
+    community: {
+      FEATURE: [
+        ['Fil d’actualité des amis', 'Friends activity feed'],
+        ['Réactions en emoji sur les messages', 'Emoji reactions on messages'],
+      ],
+      BUGFIX: [['Les messages arrivent dans le désordre', 'Messages arrive out of order']],
+    },
+    matching: {
+      FEATURE: [
+        ['Algorithme de mise en relation', 'Matching algorithm'],
+        ['Messagerie entre les deux parties', 'Messaging between both sides'],
+      ],
+      BUGFIX: [
+        ['On se retrouve mis en relation avec soi-même', 'Users get matched with themselves'],
+      ],
+    },
+    habits: {
+      FEATURE: [
+        ['Série de jours sans interruption', 'Daily streak counter'],
+        ['Rappel du soir personnalisé', 'Personalized evening reminder'],
+      ],
+      BUGFIX: [
+        ['La série repart à zéro au changement d’heure', 'Streak resets on daylight saving'],
+      ],
+    },
+    camera: {
+      FEATURE: [
+        ['Filtres photo en temps réel', 'Real-time photo filters'],
+        ['Montage vidéo de 15 secondes', '15-second video editor'],
+      ],
+      BUGFIX: [['Les photos sortent à l’envers', 'Photos come out upside down']],
+    },
+    both: {
+      INFRA: [
+        ['Même version sur les deux stores le même jour', 'Same version on both stores, same day'],
+      ],
+    },
+    ios: {
+      FEATURE: [['Intégration à la montre connectée', 'Smartwatch integration']],
+      BUGFIX: [['Refus du store pour une capture d’écran', 'Store rejection over a screenshot']],
+    },
+    android: {
+      BUGFIX: [
+        ['Crash sur un téléphone de 2017', 'Crash on a 2017 phone'],
+        ['Bouton retour qui ferme tout', 'Back button closes everything'],
+      ],
+    },
+    cross: {
+      REFACTO: [
+        ['Sortir le code natif du pont multiplateforme', 'Move native code out of the bridge'],
+      ],
+      BUGFIX: [
+        ['Animation saccadée sur une seule plateforme', 'Choppy animation on one platform only'],
+      ],
+    },
+  },
+  game: {
+    action: {
+      FEATURE: [
+        ['Combo à quatre coups', 'Four-hit combo'],
+        ['Boss qui change de phase à mi-vie', 'Boss that changes phase at half health'],
+      ],
+      BUGFIX: [
+        ['On traverse les murs en sautant en diagonale', 'Diagonal jumps clip through walls'],
+      ],
+    },
+    rpg: {
+      FEATURE: [
+        ['Arbre de talents du mage', 'Mage skill tree'],
+        ['Quête secondaire du forgeron', 'Blacksmith side quest'],
+      ],
+      BUGFIX: [['L’inventaire avale les épées légendaires', 'Inventory eats legendary swords']],
+    },
+    casual: {
+      FEATURE: [
+        ['100 nouveaux niveaux de puzzle', '100 new puzzle levels'],
+        ['Récompense de connexion quotidienne', 'Daily login reward'],
+      ],
+      BUGFIX: [['Le niveau 47 est impossible', 'Level 47 is impossible']],
+    },
+    cozy: {
+      FEATURE: [
+        ['Potager qui pousse en temps réel', 'Real-time vegetable garden'],
+        ['Décorer sa maison avec des meubles', 'Decorate your house with furniture'],
+      ],
+      BUGFIX: [
+        ['Le chat du joueur reste coincé sur le toit', 'The player’s cat is stuck on the roof'],
+      ],
+    },
+    online: {
+      FEATURE: [
+        ['Matchmaking classé', 'Ranked matchmaking'],
+        ['Guildes et chat de groupe', 'Guilds and group chat'],
+      ],
+      BUGFIX: [['Désynchronisation au-delà de 64 joueurs', 'Desync above 64 players']],
+      INFRA: [['Serveurs de jeu dans trois régions', 'Game servers in three regions']],
+    },
+    pc: {
+      FEATURE: [['Réglages graphiques avancés', 'Advanced graphics settings']],
+      BUGFIX: [['Écran noir en 21:9', 'Black screen in 21:9']],
+    },
+    console: {
+      FEATURE: [['Trophées du fabricant de console', 'Console maker trophies']],
+      BUGFIX: [
+        ['Refus de certification : bouton mal nommé', 'Certification failure: misnamed button'],
+        ['La manette se déconnecte en pause', 'Controller disconnects in pause'],
+      ],
+    },
+    mobile: {
+      FEATURE: [['Contrôles tactiles à une main', 'One-handed touch controls']],
+      BUGFIX: [['Le téléphone chauffe au troisième niveau', 'Phone overheats on level three']],
+    },
+    vr: {
+      FEATURE: [['Saisir les objets avec les deux mains', 'Grab objects with both hands']],
+      BUGFIX: [['Mal des transports dans les escaliers', 'Motion sickness on stairs']],
+    },
+  },
+  web: {
+    shop: {
+      FEATURE: [
+        ['Panier qui se souvient de vous', 'Cart that remembers you'],
+        ['Paiement en trois fois', 'Pay in three installments'],
+      ],
+      BUGFIX: [['Le code promo s’applique deux fois', 'Promo code applies twice']],
+    },
+    media: {
+      FEATURE: [
+        ['Newsletter du matin', 'Morning newsletter'],
+        ['Articles audio lus à voix haute', 'Audio versions of articles'],
+      ],
+      BUGFIX: [['Le titre de la une est coupé', 'Front-page headline is cut off']],
+    },
+    marketplace: {
+      FEATURE: [
+        ['Espace vendeur avec statistiques', 'Seller dashboard with stats'],
+        ['Avis vérifiés des acheteurs', 'Verified buyer reviews'],
+      ],
+      BUGFIX: [['Deux vendeurs vendent le même objet', 'Two sellers sell the same item']],
+    },
+    comparator: {
+      FEATURE: [
+        ['Filtre par prix et par note', 'Filter by price and rating'],
+        ['Alerte quand le prix baisse', 'Price drop alert'],
+      ],
+      BUGFIX: [['Le moins cher est classé dernier', 'Cheapest result ranked last']],
+    },
+    forum: {
+      FEATURE: [
+        ['Badges des membres actifs', 'Active member badges'],
+        ['Recherche dans les vieux sujets', 'Search old threads'],
+      ],
+      BUGFIX: [['Les réponses s’affichent avant les questions', 'Replies show before questions']],
+    },
+    wordOfMouth: {
+      FEATURE: [['Bouton « Partager avec un ami »', '"Share with a friend" button']],
+    },
+    seo: {
+      FEATURE: [['Pages par ville pour les moteurs de recherche', 'City pages for search engines']],
+      REFACTO: [
+        ['Rendu côté serveur des pages produits', 'Server-side rendering for product pages'],
+      ],
+    },
+    social: {
+      FEATURE: [['Aperçus soignés pour les réseaux sociaux', 'Polished social media previews']],
+    },
+    ads: {
+      FEATURE: [['Pages d’atterrissage pour les campagnes', 'Campaign landing pages']],
+      BUGFIX: [['Le suivi des conversions compte en double', 'Conversion tracking double counts']],
+    },
+  },
+  saas: {
+    smb: {
+      FEATURE: [
+        ['Assistant de démarrage en cinq minutes', 'Five-minute onboarding wizard'],
+        ['Export vers le tableur', 'Spreadsheet export'],
+      ],
+    },
+    enterprise: {
+      FEATURE: [
+        ['Connexion unique d’entreprise', 'Enterprise single sign-on'],
+        ['Journal d’audit pour la conformité', 'Compliance audit log'],
+      ],
+      REFACTO: [['Isoler les données de chaque client', 'Isolate each customer’s data']],
+    },
+    developers: {
+      FEATURE: [
+        ['Clés d’API et quotas', 'API keys and quotas'],
+        ['Documentation interactive de l’API', 'Interactive API docs'],
+      ],
+      INFRA: [['Limiter les appels par seconde', 'Rate limiting per second']],
+    },
+    freelancers: {
+      FEATURE: [
+        ['Factures en un clic', 'One-click invoices'],
+        ['Suivi du temps par client', 'Time tracking per client'],
+      ],
+    },
+    selfServe: {
+      FEATURE: [['Essai gratuit de 14 jours', '14-day free trial']],
+    },
+    sales: {
+      FEATURE: [['Démo personnalisée pour un gros prospect', 'Custom demo for a big prospect']],
+      BUGFIX: [['Le devis affiche le mauvais prix', 'Quote shows the wrong price']],
+    },
+    partners: {
+      FEATURE: [['Espace revendeurs en marque blanche', 'White-label reseller portal']],
+    },
+    openSource: {
+      FEATURE: [
+        ['Version communautaire sur le dépôt public', 'Community edition in the public repo'],
+      ],
+      BUGFIX: [
+        [
+          'Corriger le bug signalé par 300 contributeurs',
+          'Fix the bug reported by 300 contributors',
+        ],
+      ],
+    },
+  },
+  ai: {
+    assistant: {
+      FEATURE: [
+        ['Mémoire des conversations passées', 'Memory of past conversations'],
+        ['Réponses avec sources', 'Answers with sources'],
+      ],
+      BUGFIX: [['L’assistant invente une ville', 'The assistant makes up a city']],
+    },
+    images: {
+      FEATURE: [
+        ['Génération d’images en haute définition', 'High-resolution image generation'],
+        ['Retouche d’une zone de l’image', 'Edit one area of an image'],
+      ],
+      BUGFIX: [['Les mains ont six doigts', 'Hands have six fingers']],
+    },
+    agents: {
+      FEATURE: [
+        ['Agent qui remplit les formulaires', 'Agent that fills in forms'],
+        ['Validation humaine avant chaque action', 'Human approval before each action'],
+      ],
+      BUGFIX: [['L’agent a commandé 400 cafés', 'The agent ordered 400 coffees']],
+    },
+    copilot: {
+      FEATURE: [
+        ['Suggestions dans l’outil du client', 'Suggestions inside the customer’s tool'],
+        ['Résumé automatique des réunions', 'Automatic meeting summaries'],
+      ],
+    },
+    labApi: {
+      INFRA: [['Basculer sur un second fournisseur d’API', 'Fail over to a second API provider']],
+    },
+    openModel: {
+      INFRA: [['Héberger le modèle ouvert sur nos GPU', 'Host the open model on our GPUs']],
+      REFACTO: [['Affiner le modèle sur nos données', 'Fine-tune the model on our data']],
+    },
+    inHouse: {
+      INFRA: [
+        [
+          'Entraîner le modèle maison pendant trois semaines',
+          'Train the in-house model for three weeks',
+        ],
+        ['Louer un cluster de GPU', 'Rent a GPU cluster'],
+      ],
+    },
+    onDevice: {
+      REFACTO: [['Compresser le modèle sous 2 Go', 'Shrink the model under 2 GB']],
+      BUGFIX: [['Le téléphone s’éteint pendant la réponse', 'Phone shuts down mid-answer']],
+    },
   },
 };
