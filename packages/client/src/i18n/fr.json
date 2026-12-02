@@ -284,15 +284,7 @@
     "sprintEndless": "Sprint {{sprint}}",
     "day": "{{day}} {{time}}",
     "birthday": "Anniversaire de {{names}} : gâteau au bureau !",
-    "days": [
-      "Lun",
-      "Mar",
-      "Mer",
-      "Jeu",
-      "Ven",
-      "Sam",
-      "Dim"
-    ],
+    "days": ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
     "pause": "Pause",
     "speed": "Vitesse x{{speed}}",
     "speeds": "Vitesse du jeu",

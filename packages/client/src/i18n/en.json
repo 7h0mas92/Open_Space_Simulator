@@ -284,15 +284,7 @@
     "sprintEndless": "Sprint {{sprint}}",
     "day": "{{day}} {{time}}",
     "birthday": "{{names}}'s birthday: cake at the office!",
-    "days": [
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat",
-      "Sun"
-    ],
+    "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     "pause": "Pause",
     "speed": "Speed x{{speed}}",
     "speeds": "Game speed",
