@@ -206,7 +206,11 @@ describe('App', () => {
     await userEvent.click(screen.getByRole('radio', { name: /Sport/ }));
     // Le public parle de joueurs, et le modèle conseillé pour un jeu porte une étoile.
     await userEvent.click(screen.getByTestId('project-next'));
+    expect(screen.getByRole('heading', { name: 'Pour quels joueurs ?' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Joueurs hardcore/ })).toBeInTheDocument();
+    // Le modèle économique parle aussi la langue du jeu vidéo.
+    await userEvent.click(screen.getByTestId('project-next'));
+    expect(screen.getByRole('radio', { name: /Achats en jeu/ })).toBeInTheDocument();
     // La fiche du projet suit les choix.
     const sheet = screen.getByRole('complementary');
     expect(sheet).toHaveTextContent('Jeu vidéo');
@@ -215,6 +219,9 @@ describe('App', () => {
     expect(sheet).toHaveTextContent('Consoles');
     // Dernière étape : le nom, puis le lancement.
     await userEvent.click(screen.getByTestId('project-step-name'));
+    expect(
+      screen.getByRole('heading', { name: 'Comment s’appelle ton studio ?' }),
+    ).toBeInTheDocument();
     const name = screen.getByTestId('project-name');
     await userEvent.clear(name);
     await userEvent.type(name, 'Les Licornes');

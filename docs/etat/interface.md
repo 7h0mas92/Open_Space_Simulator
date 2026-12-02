@@ -47,6 +47,12 @@
   technique renommés selon le produit (« Joueurs hardcore », « Modèles récents »), badge
   « ★ Conseillé » sur les choix adaptés au produit. Barre d'étapes défilante en dessous de 1280 px
   (étape active centrée). Le HUD affiche le genre et la plateforme.
+- Chaque étape de l'assistant parle la langue du produit (`project.stepsByType`) : titre et aide
+  propres (« Comment mènes-tu le studio ? », « Comment factures-tu ton logiciel ? »), modèles
+  économiques (« Achats en jeu », « Abonnement par siège »), stratégies (« Accès anticipé »),
+  thèmes et rôles du premier dev décrits pour le produit (`pricingByType`, `strategyByType`,
+  `themeByType`, `firstHireByType`), idées de nom avec un mot du produit (« … Games », « … Labs »).
+  Textes seulement : les effets restent ceux du choix générique.
 - Refonte UX/UI, étape 1 (fondations) : design tokens « Bureau de nuit » dans `ui/styles.css`
   (surfaces, texte, accent, couleurs de sens, teintes de catégorie, 10 tailles de texte, rayons,
   ombres, espacements, durées), plus aucune couleur codée en dur hors appli Kanbanana ; titres en

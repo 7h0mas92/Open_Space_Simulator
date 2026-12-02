@@ -25,6 +25,7 @@ import {
   type PricingModel,
   type Project,
   type ProjectProfile,
+  type ProjectType,
 } from '@oss/shared';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -189,6 +190,25 @@ function randomName(): string {
   return companyName(Math.random().toString(36));
 }
 
+/** Mots ajoutés aux idées de nom selon le produit (« NimbusBit Games », « AgilLab AI »). */
+const NAME_SUFFIXES: Record<ProjectType, readonly string[]> = {
+  app: ['App', 'Go', 'Mobile'],
+  game: ['Games', 'Studio', 'Interactive'],
+  web: ['Hub', 'Online', 'Web'],
+  saas: ['Cloud', 'HQ', 'Suite'],
+  ai: ['AI', 'Labs', 'Intelligence'],
+};
+
+/** Trois idées de nom qui sonnent comme le produit choisi (une sur deux garde le nom seul). */
+function nameIdeas(type: ProjectType): string[] {
+  const suffixes = NAME_SUFFIXES[type];
+  return [0, 1, 2].map((index) => {
+    const base = randomName();
+    const suffix = suffixes[(index + Math.floor(Math.random() * 3)) % suffixes.length];
+    return index === 2 || !suffix ? base : `${base} ${suffix}`.slice(0, COMPANY_NAME_MAX);
+  });
+}
+
 /** Une option d'une étape : icône, nom, phrase d'accroche et effets. */
 interface Choice<T extends string> {
   value: T;
@@ -279,7 +299,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
   const loading = useGame((s) => s.loading);
   const [project, setProject] = useState<Project>(DEFAULT_PROJECT);
   const [name, setName] = useState(randomName);
-  const [ideas, setIdeas] = useState(() => [randomName(), randomName(), randomName()]);
+  const [ideas, setIdeas] = useState(() => nameIdeas(DEFAULT_PROJECT.type));
   const [step, setStep] = useState(0);
   /** Étape la plus loin atteinte : les étapes déjà vues montrent l'icône du choix fait. */
   const [reached, setReached] = useState(0);
@@ -301,7 +321,8 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
   };
   const set =
     <K extends keyof Project>(key: K) =>
-    (value: Project[K]) =>
+    (value: Project[K]) => {
+      if (key === 'type' && value !== project.type) setIdeas(nameIdeas(value as ProjectType));
       setProject(
         key === 'type' && value !== project.type
           ? // Un autre produit : ses deux choix propres repartent de la référence.
@@ -312,6 +333,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
             }
           : { ...project, [key]: value },
       );
+    };
   /** Texte d'une clé calculée (les ids des choix propres au produit sont de simples chaînes). */
   const text = (key: string): string => t(key as never);
   const advice = PROJECT_RECOMMENDED[project.type];
@@ -319,7 +341,9 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
   const stepText = (id: Step, field: 'short' | 'title' | 'hint') =>
     id === 'focus' || id === 'channel'
       ? t(`project.steps.${id}.${project.type}.${field}`)
-      : t(`project.steps.${id}.${field}`);
+      : id === 'type' || field === 'short'
+        ? t(`project.steps.${id}.${field}`)
+        : t(`project.stepsByType.${project.type}.${id}.${field}`);
 
   const choices = {
     type: PROJECT_TYPES.map((value) => ({
@@ -333,7 +357,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
       value,
       icon: PROJECT_THEME_ICONS[value],
       name: t(`project.themes.${value}.name`),
-      pitch: t(`project.themes.${value}.pitch`),
+      pitch: t(`project.themeByType.${project.type}.${value}`),
       effects: effects(PROJECT_THEME_EFFECTS[value]),
     })),
     focus: PROJECT_FOCUSES[project.type].map((variant) => ({
@@ -361,16 +385,16 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
     pricing: PRICING_MODELS.map((value) => ({
       value,
       icon: PRICING_MODEL_INFO[value].icon,
-      name: localized(PRICING_MODEL_INFO[value].name, i18n.language),
-      pitch: localized(PRICING_MODEL_INFO[value].description, i18n.language),
+      name: t(`project.pricingByType.${project.type}.${value}.name`),
+      pitch: t(`project.pricingByType.${project.type}.${value}.pitch`),
       effects: effects(pricingDelta(value)),
       recommended: value === advice.pricing,
     })),
     strategy: PROJECT_STRATEGIES.map((value) => ({
       value,
       icon: PROJECT_STRATEGY_ICONS[value],
-      name: t(`project.strategies.${value}.name`),
-      pitch: t(`project.strategies.${value}.pitch`),
+      name: t(`project.strategyByType.${project.type}.${value}.name`),
+      pitch: t(`project.strategyByType.${project.type}.${value}.pitch`),
       effects: effects(PROJECT_STRATEGY_EFFECTS[value]),
     })),
     stack: PROJECT_STACKS.map((value) => ({
@@ -386,7 +410,9 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
       icon: PROJECT_FIRST_HIRE_ICONS[value],
       name: value === 'random' ? t('project.firstHireRandom.name') : t(`roles.${value}`),
       pitch:
-        value === 'random' ? t('project.firstHireRandom.pitch') : t(`roleDescriptions.${value}`),
+        value === 'random'
+          ? t('project.firstHireRandom.pitch')
+          : t(`project.firstHireByType.${project.type}.${value}`),
       effects: [],
       recommended: value === advice.firstHire,
     })),
@@ -435,7 +461,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
           <button
             type="button"
             className="project-name-reroll"
-            onClick={() => setIdeas([randomName(), randomName(), randomName()])}
+            onClick={() => setIdeas(nameIdeas(project.type))}
             aria-label={t('project.nameRandom')}
             title={t('project.nameRandom')}
           >
