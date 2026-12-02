@@ -39,6 +39,8 @@ export interface NewGame {
   readonly mission?: StoryStart;
   /** Récompenses du mode Histoire débloquées par le joueur. */
   readonly unlocks?: readonly StoryRewardId[];
+  /** Nom de la startup choisi par le joueur. */
+  readonly companyName?: string;
 }
 
 /** Revoir une partie du classement à partir de sa graine et de ses commandes. */

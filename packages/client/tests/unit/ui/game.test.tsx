@@ -98,8 +98,8 @@ describe('HUD', () => {
       'Recrutement',
       'Investir',
       'Salle de réunion',
+      'Locaux',
       'Construction',
-      'Dashboard',
       'Slack',
     ])
       expect(within(dock).getByRole('button', { name })).toBeInTheDocument();
@@ -236,6 +236,7 @@ describe('Construction', () => {
     expect(screen.queryByRole('navigation', { name: 'Actions du jeu' })).toBeNull();
     expect(screen.getByTestId('catalog')).toBeInTheDocument();
 
+    await userEvent.click(screen.getByRole('tab', { name: /Aménagement/ }));
     await userEvent.click(screen.getByRole('tab', { name: /Déco/ }));
     await userEvent.click(screen.getByTestId('catalog-plant'));
     expect(useGame.getState().build).toMatchObject({ kind: 'plant', rotation: 0 });
@@ -258,6 +259,7 @@ describe('Construction', () => {
   it('pose un objet au clavier : flèches pour viser, Entrée pour poser', async () => {
     await startGame();
     await userEvent.keyboard('b');
+    await userEvent.click(screen.getByRole('tab', { name: /Aménagement/ }));
     await userEvent.click(screen.getByRole('tab', { name: /Déco/ }));
     await userEvent.click(screen.getByTestId('catalog-plant'));
     const cell = freeCell();
@@ -288,15 +290,37 @@ describe('Construction', () => {
     expect(useGame.getState().build).toMatchObject({ kind: null });
   });
 
+  it('ignore un double-clic de pose pendant que la simulation répond', async () => {
+    await startGame();
+    act(() => useGame.getState().enterBuild());
+    act(() => useGame.getState().pickItem('plant'));
+    const cell = freeCell('plant');
+    act(() => useGame.getState().setBuildCell(cell));
+    const before = useGame.getState().view!;
+    const tones: string[] = [];
+    const stop = useGame.subscribe((s, prev) => {
+      if (s.toast && s.toast !== prev.toast) tones.push(s.toast.tone);
+    });
+    const results = await act(() =>
+      Promise.all([useGame.getState().placeAt(cell), useGame.getState().placeAt(cell)]),
+    );
+    expect(results).toEqual([true, false]);
+    expect(useGame.getState().view!.items).toHaveLength(before.items.length + 1);
+    expect(useGame.getState().build).toMatchObject({ kind: 'plant', placed: 1 });
+    stop();
+    expect(tones).toContain('success');
+    expect(tones).not.toContain('error');
+  });
+
   it('revient au catalogue quand le maximum est atteint', async () => {
     await startGame();
     act(() => useGame.getState().enterBuild());
     act(() => useGame.getState().pickItem('trashcan'));
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 3; i++) {
       act(() => useGame.getState().setBuildCell(freeCell('trashcan')));
       await act(() => useGame.getState().placeAt());
     }
-    // 2 poubelles au maximum : la deuxième pose ramène au catalogue.
+    // 3 poubelles au maximum : la troisième pose ramène au catalogue.
     expect(useGame.getState().build).toMatchObject({ kind: null });
     expect(screen.getByText(/maximum atteint, retour au catalogue/)).toBeInTheDocument();
   });
@@ -435,6 +459,7 @@ describe('Construction', () => {
   it('les objets verrouillés ne sont pas achetables', async () => {
     await startGame();
     await userEvent.click(screen.getByRole('button', { name: /Construction/ }));
+    await userEvent.click(screen.getByTestId('catalog-family-comfort'));
     await userEvent.click(screen.getByRole('tab', { name: /Détente/ }));
     expect(screen.getByTestId('catalog-slide')).toBeDisabled();
     expect(screen.getByTestId('catalog-slide')).toHaveTextContent('Débloqué en');

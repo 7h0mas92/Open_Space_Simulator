@@ -5,6 +5,8 @@ import {
   TASK_TRADES,
   TASK_FLOW,
   TASK_TYPES,
+  projectTaskWeights,
+  projectOfSeed,
   taskTrade,
   wrongSide,
   type CommandResult,
@@ -56,8 +58,12 @@ export function createTask(
   trade: TaskTrade = 'DEV',
 ): EntityId {
   const template = trade === 'DEV' ? null : rng.pick(TRADE_TASKS[trade]);
+  // Le projet (produit, stratégie, choix techniques) change la part de chaque type de tâche :
+  // même tirage, autres poids.
+  const project = projectOfSeed(state.seed);
+  const weights = project ? projectTaskWeights(project) : TASK_TYPE_WEIGHTS;
   const taskType =
-    template?.type ?? type ?? rng.weighted(TASK_TYPES, (t) => TASK_TYPE_WEIGHTS[t]) ?? 'FEATURE';
+    template?.type ?? type ?? rng.weighted(TASK_TYPES, (t) => weights[t]) ?? 'FEATURE';
   const size = rng.weighted(TASK_SIZES, (s) => s.weight)?.size ?? 3;
   // Le code garde son ancien tirage de titre ; les autres métiers ont déjà tiré leur modèle.
   const roll = trade === 'DEV' ? rng.next() : tradeTitleRoll(state);

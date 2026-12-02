@@ -128,3 +128,26 @@
   toutes les parties (anciens replays de scores divergent). 192 titres de plus
   (`data/moreTasks.ts`, 439 au total), 5 urgences et 5 tâches de la semaine de plus, 150 titres
   récents gardés.
+
+- Prix hebdo de la fibre calculé comme les autres abonnements (×12/52) ; besoin du client affiché sur sa fiche ; graines annexes via `sideRng` ; règles par mode dans `MODE_RULES` (#171).
+- Type de projet et thème choisis en début de partie (`shared/src/sim/project.ts`) : produit
+  (application mobile, jeu vidéo, site web, SaaS B2B, IA) et thème (santé, finance, éducation,
+  food, voyage, écologie, réseau social, sport). Écrit dans la graine
+  (`project:<type>-<thème>:<graine>`). Le produit change le mélange des tâches de code
+  (`PROJECT_TASK_WEIGHTS`, même tirage, autres poids), la croissance, les départs, le revenu par
+  utilisateur, les contrats B2B, l'hébergement et la hype de fond ; le thème nuance ces leviers.
+  Environ une tâche de code sur deux prend un titre du produit ou du thème
+  (`data/projectTasks.ts`, tiré de la graine). Pas de choix en Daily, Carrière et Histoire.
+- Création du projet de A à Z : en plus du produit et du thème, le public (grand public,
+  entreprises, niche), le modèle économique (tarification de départ), la stratégie (croissance,
+  équilibre, rentabilité, qualité), la technique (éprouvée, moderne, dernier cri) et le premier dev
+  (métier de la première recrue, ou au hasard). Leviers de `ProjectProfile` : croissance, départs,
+  revenu par utilisateur, B2B, hébergement, dépenses mensuelles, dette qui s'accumule, hype et
+  stabilité de fond ; la stratégie et la technique décalent aussi le mélange des tâches. Nom de
+  la startup libre (`companyName` dans l'état).
+- Choix propres à chaque produit (`PROJECT_FOCUSES`, `PROJECT_CHANNELS`) : genre et plateforme
+  pour un jeu (action, RPG, casual, cozy, multijoueur ; PC, consoles, mobile, VR), usage et stores
+  pour une app, type de site et acquisition pour le web, cible et vente pour un SaaS, produit et
+  modèle pour l'IA. Chaque option a ses effets (`ProfileDelta`), son décalage de tâches et ses
+  titres de Kanban (`PROJECT_VARIANT_TITLES`). Option 0 = référence neutre. Conseils par produit
+  (`PROJECT_RECOMMENDED`) pour le public, le modèle, la technique et le premier dev.

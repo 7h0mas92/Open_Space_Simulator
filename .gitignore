@@ -14,3 +14,6 @@ test-results/
 
 # Rapports d’équilibrage générés par `pnpm balance`
 packages/client/reports/
+
+# Coffre Obsidian local (généré par scripts/obsidian-vault.py)
+VAULT/

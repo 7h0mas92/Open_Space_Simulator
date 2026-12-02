@@ -1,12 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { create } from 'zustand';
-import {
-  CATALOG,
-  ITEM_CATEGORIES,
-  catalogItem,
-  type CatalogItem,
-  type ItemCategory,
-} from '../../view/catalog';
+import { CATALOG, catalogItem, type CatalogItem, type ItemCategory } from '../../view/catalog';
 import { swatchCss } from '../../view/colors';
 import { shopStatus } from '../../view/placement';
 import type { GameView, StoredItemView } from '../../view/types';
@@ -36,18 +30,29 @@ export const CATEGORY_ICONS: Record<ItemCategory, string> = {
 };
 
 /**
- * Onglets du catalogue : les rayons de la boutique, le rayon Écrans (juste après le travail),
- * le rayon Murs (peintures et papiers peints, juste après les fenêtres), le rayon Sols, puis
- * l'inventaire.
+ * Onglets du catalogue, rangés en familles pour ne pas aligner 17 onglets : chaque famille
+ * a ses sous-onglets (les rayons de la boutique, plus Écrans, Murs et Sols). L'inventaire est
+ * une famille à lui seul.
  */
 type CatalogTab = ItemCategory | 'monitors' | 'walls' | 'floors' | 'inventory';
-const TABS: readonly CatalogTab[] = ITEM_CATEGORIES.flatMap((category): CatalogTab[] =>
-  category === 'window'
-    ? [category, 'walls', 'floors']
-    : category === 'work'
-      ? [category, 'monitors']
-      : [category],
-).concat('inventory');
+const FAMILIES = {
+  work: ['work', 'monitors', 'devices', 'accessory'],
+  comfort: ['comfort', 'kitchen', 'appliance', 'fun'],
+  layout: ['decor', 'partition', 'window', 'walls', 'floors'],
+  premises: ['servers', 'lobby', 'pets'],
+  inventory: ['inventory'],
+} as const satisfies Record<string, readonly CatalogTab[]>;
+type Family = keyof typeof FAMILIES;
+const FAMILY_IDS = Object.keys(FAMILIES) as Family[];
+const FAMILY_ICONS: Record<Family, string> = {
+  work: '💻',
+  comfort: '🛋️',
+  layout: '🪴',
+  premises: '🏢',
+  inventory: '📦',
+};
+const familyOf = (tab: CatalogTab): Family =>
+  FAMILY_IDS.find((family) => (FAMILIES[family] as readonly CatalogTab[]).includes(tab)) ?? 'work';
 
 type SpecialTab = 'monitors' | 'walls' | 'floors' | 'inventory';
 const TAB_ICONS: Record<SpecialTab, string> = {
@@ -76,25 +81,26 @@ export function showCatalogTab(tab: CatalogTab): void {
 export function Catalog({ view }: { view: GameView }) {
   const { t } = useTranslation();
   const category = useCatalogTab((s) => s.tab);
+  const family = familyOf(category);
   const pickItem = useGame((s) => s.pickItem);
   const items = CATALOG.filter((item) => item.category === category);
   const stored = view.inventory.reduce((sum, stack) => sum + stack.count, 0);
 
   return (
     <section className="catalog" aria-label={t('build.catalog')}>
-      <div className="catalog-tabs" role="tablist" aria-label={t('build.catalog')}>
-        {TABS.map((id) => (
+      <div className="catalog-tabs catalog-families" role="tablist" aria-label={t('build.catalog')}>
+        {FAMILY_IDS.map((id) => (
           <button
             key={id}
             type="button"
             role="tab"
-            aria-selected={category === id}
-            data-testid={`catalog-tab-${id}`}
-            onClick={() => showCatalogTab(id)}
+            aria-selected={family === id}
+            data-testid={id === 'inventory' ? 'catalog-tab-inventory' : `catalog-family-${id}`}
+            onClick={() => showCatalogTab(FAMILIES[id][0])}
           >
-            <span aria-hidden="true">{isSpecial(id) ? TAB_ICONS[id] : CATEGORY_ICONS[id]}</span>
+            <span aria-hidden="true">{FAMILY_ICONS[id]}</span>
             <span className="catalog-tab-label">
-              {t(id === 'inventory' ? 'build.inventory' : `build.categories.${id}`)}
+              {t(id === 'inventory' ? 'build.inventory' : `build.families.${id}`)}
             </span>
             {id === 'inventory' && stored > 0 && (
               <span className="catalog-tab-badge" data-testid="inventory-count">
@@ -104,6 +110,27 @@ export function Catalog({ view }: { view: GameView }) {
           </button>
         ))}
       </div>
+      {family !== 'inventory' && (
+        <div
+          className="catalog-tabs catalog-subtabs"
+          role="tablist"
+          aria-label={t(`build.families.${family}`)}
+        >
+          {FAMILIES[family].map((id: Exclude<CatalogTab, 'inventory'>) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={category === id}
+              data-testid={`catalog-tab-${id}`}
+              onClick={() => showCatalogTab(id)}
+            >
+              <span aria-hidden="true">{isSpecial(id) ? TAB_ICONS[id] : CATEGORY_ICONS[id]}</span>
+              <span className="catalog-tab-label">{t(`build.categories.${id}`)}</span>
+            </button>
+          ))}
+        </div>
+      )}
       {category === 'inventory' ? (
         <Inventory view={view} />
       ) : category === 'walls' ? (
@@ -114,21 +141,6 @@ export function Catalog({ view }: { view: GameView }) {
         <MonitorShop view={view} />
       ) : (
         <ul className="catalog-items" role="tabpanel" data-testid="catalog">
-          {category === 'pets' && (
-            <li>
-              <AdoptCard view={view} />
-            </li>
-          )}
-          {category === 'servers' && (
-            <li>
-              <FibreCard view={view} />
-            </li>
-          )}
-          {category === 'lobby' && (
-            <li>
-              <LobbyCard view={view} />
-            </li>
-          )}
           {items.map((item) => (
             <li key={item.kind}>
               <CatalogCard item={item} view={view} onPick={() => pickItem(item.kind)} />
@@ -211,125 +223,6 @@ function StoredCard({ item, stack }: { item: CatalogItem; stack: StoredItemView 
         {t('build.sell', { price: formatMoney(stack.resale, i18n.language) })}
       </button>
     </div>
-  );
-}
-
-/**
- * Rayon Animaux : la première carte ouvre le panneau des chats (adoption, liste, départ). Elle
- * rappelle l'équipement qui manque encore avant de pouvoir adopter.
- */
-function AdoptCard({ view }: { view: GameView }) {
-  const { t, i18n } = useTranslation();
-  const openPanel = useGame((s) => s.openPanel);
-  const pets = view.pets;
-  const missing = Object.values(pets.needs).filter((placed) => !placed).length;
-  return (
-    <button
-      type="button"
-      className="catalog-card adopt-card"
-      onClick={() => openPanel('pets')}
-      data-testid="catalog-adopt"
-    >
-      <span className="item-thumb" aria-hidden="true">
-        🐈
-      </span>
-      <span className="catalog-card-name">{t('pets.adoptCard')}</span>
-      <span className="catalog-card-meta">
-        <span className="catalog-card-price">
-          {t('build.price', { price: formatMoney(pets.price, i18n.language) })}
-        </span>
-        <span className="catalog-card-owned">
-          {t('build.owned', { count: pets.pets.length, max: pets.max })}
-        </span>
-      </span>
-      <span className={missing > 0 ? 'catalog-card-text locked' : 'catalog-card-text'}>
-        {missing > 0 ? t('pets.adoptCardMissing', { count: missing }) : t('pets.adoptCardReady')}
-      </span>
-    </button>
-  );
-}
-
-/**
- * Rayon Serveurs : la première carte ouvre le panneau de la salle des serveurs (état des salles,
- * abonnement internet). Elle rappelle l'offre en cours, ou le prix de la moins chère.
- */
-function FibreCard({ view }: { view: GameView }) {
-  const { t, i18n } = useTranslation();
-  const openPanel = useGame((s) => s.openPanel);
-  const internet = view.subscriptions.services.find((service) => service.id === 'internet');
-  const current = internet?.current?.offer;
-  const cheapest = Math.min(...(internet?.offers ?? []).map((offer) => offer.price));
-  return (
-    <button
-      type="button"
-      className="catalog-card adopt-card"
-      onClick={() => openPanel('servers')}
-      data-testid="catalog-fibre"
-    >
-      <span className="item-thumb" aria-hidden="true">
-        🌐
-      </span>
-      <span className="catalog-card-name">{t('servers.fibreCard')}</span>
-      <span className="catalog-card-meta">
-        <span className="catalog-card-price">
-          {t('subscriptions.perWeek', {
-            price: formatMoney(current?.price ?? cheapest, i18n.language),
-          })}
-        </span>
-      </span>
-      <span className="catalog-card-text">
-        {current
-          ? t('servers.fibreCardCurrent', { plan: localized(current.name, i18n.language) })
-          : t('servers.fibreCardReady')}
-      </span>
-    </button>
-  );
-}
-
-/**
- * Rayon Accueil : la première carte ouvre le panneau du hall d'entrée (travaux, secrétaires,
- * sécurité). Elle rappelle le prix des travaux, ou ce qui est en place.
- */
-function LobbyCard({ view }: { view: GameView }) {
-  const { t, i18n } = useTranslation();
-  const openPanel = useGame((s) => s.openPanel);
-  const { lobby } = view;
-  const plan = view.subscriptions.services.find((s) => s.id === 'security')?.current?.offer;
-  return (
-    <button
-      type="button"
-      className="catalog-card adopt-card"
-      onClick={() => openPanel('lobby')}
-      data-testid="catalog-lobby"
-    >
-      <span className="item-thumb" aria-hidden="true">
-        🛎️
-      </span>
-      <span className="catalog-card-name">{t('lobby.card')}</span>
-      <span className="catalog-card-meta">
-        <span className="catalog-card-price">
-          {lobby.built
-            ? t('lobby.cardBuilt')
-            : t('build.price', { price: formatMoney(lobby.price, i18n.language) })}
-        </span>
-      </span>
-      <span
-        className={
-          lobby.built || lobby.buildBlocker === null
-            ? 'catalog-card-text'
-            : 'catalog-card-text locked'
-        }
-      >
-        {lobby.built
-          ? t('lobby.cardStatus', {
-              count: lobby.receptionists,
-              security: plan ? localized(plan.name, i18n.language) : t('lobby.noSecurity'),
-            })
-          : lobby.buildBlocker === 'LOCKED'
-            ? t('build.locked', { phase: t(`phases.${lobby.minPhase}`) })
-            : t('lobby.cardBuild')}
-      </span>
-    </button>
   );
 }
 

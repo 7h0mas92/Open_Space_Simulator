@@ -1,4 +1,11 @@
-import { BALANCE, RETRO, endlessExtraChurn, freeSeasonStart, type GameState } from '@oss/shared';
+import {
+  BALANCE,
+  RETRO,
+  endlessExtraChurn,
+  freeSeasonStart,
+  projectProfileOfSeed,
+  type GameState,
+} from '@oss/shared';
 import { retroActive } from '../retro';
 import { rivalExtraChurn } from '../rivals';
 import { computeValuation, monthlyExpenses, monthlyRevenue, repayLoan } from '../economy';
@@ -47,8 +54,14 @@ function users(state: GameState): void {
   const instability = 1 - stability / 100;
   // Des utilisateurs contents recommandent le produit ; mécontents, ils partent plus vite.
   const satisfaction = state.support.satisfaction;
+  // Le produit choisi au départ : une appli mobile attire vite, un SaaS garde ses clients.
+  const project = projectProfileOfSeed(state.seed);
   const growth =
-    state.gauges.users * u.organicDailyGrowth * (hype / 100) * supportGrowthFactor(satisfaction);
+    state.gauges.users *
+    u.organicDailyGrowth *
+    (hype / 100) *
+    supportGrowthFactor(satisfaction) *
+    project.growth;
   // Le modèle économique joue sur les arrivées et sur les départs.
   const churn =
     state.gauges.users *
@@ -57,7 +70,8 @@ function users(state: GameState): void {
       endlessExtraChurn(state.mode, state.sprint, freeSeasonStart(state.story)) +
       rivalExtraChurn(state)) *
     currentPricing(state).churn *
-    supportChurnFactor(satisfaction);
+    supportChurnFactor(satisfaction) *
+    project.churn;
   acquireUsers(state, growth);
   addUsers(state, -churn);
 }
@@ -70,11 +84,16 @@ export function hypeDrift(hype: number): number {
 /** Dérive naturelle des jauges et effets du mobilier. */
 function gauges(state: GameState, ctx: SimContext): void {
   const { stability, debt } = BALANCE;
+  const project = projectProfileOfSeed(state.seed);
   const productOwners = devsWithRole(state, 'PRODUCT_OWNER').length;
   addGauge(
     state,
     'hype',
-    hypeDrift(state.gauges.hype) + productOwners * BALANCE.hype.poDailyGain + ctx.office.hypePerDay,
+    hypeDrift(state.gauges.hype) +
+      productOwners * BALANCE.hype.poDailyGain +
+      ctx.office.hypePerDay +
+      // Un jeu vidéo ou une IA font parler d'eux tout seuls (0 sans projet).
+      project.hypePerDay,
   );
   addGauge(
     state,
@@ -82,12 +101,16 @@ function gauges(state: GameState, ctx: SimContext): void {
     stability.dailyRecovery -
       state.gauges.debt * stability.dailyDebtErosion -
       log10Approx(state.gauges.users) * stability.loadErosionPerDecade +
-      ctx.office.stabilityPerDay,
+      ctx.office.stabilityPerDay +
+      // Projet : la qualité et les outils éprouvés tiennent mieux (0 sans projet).
+      project.stabilityPerDay,
   );
   addGauge(
     state,
     'debt',
-    debt.dailyEntropy + teamSize(state) * debt.dailyEntropyPerDev + ctx.office.debtPerDay,
+    // Projet : la croissance à tout prix et la tech expérimentale vieillissent plus vite.
+    (debt.dailyEntropy + teamSize(state) * debt.dailyEntropyPerDev) * project.debt +
+      ctx.office.debtPerDay,
   );
 }
 

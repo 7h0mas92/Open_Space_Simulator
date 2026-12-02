@@ -1,9 +1,21 @@
 import { dirtLevel } from '../cleaning/Cleaning';
-import { SEASONS, SPEEDS, companyName, isEndless, type Phase, type Speed } from '@oss/shared';
+import { sprintOverloaded } from '../kanban/Kanban';
+import {
+  SEASONS,
+  SPEEDS,
+  isEndless,
+  projectOfSeed,
+  type Phase,
+  type Speed,
+  modeRules,
+} from '@oss/shared';
 import { useTranslation } from 'react-i18next';
+import { Pause, Play, Siren, TriangleAlert, Flame } from 'lucide-react';
+import { GaugeIcon, PanelIcon } from '../components/icons';
 import { GAUGES, isFridayFive, weekday, type GameView, type GaugeName } from '../../view/types';
 import { useSlack } from '../../slack/store';
 import { MODE_ICONS } from '../menu/ModePicker';
+import { PROJECT_THEME_ICONS, PROJECT_TYPE_ICONS } from '../menu/projectIcons';
 import { useGame, type PanelId } from '../store/game';
 import {
   formatClock,
@@ -34,20 +46,24 @@ const GAME_ACTIONS = [
   'hiring',
   'group',
   'meetings',
+  'premises',
   'build',
-  'dashboard',
   'slack',
 ] as const;
 type GameAction = (typeof GAME_ACTIONS)[number];
-const SYSTEM_PANELS = ['business', 'subscriptions', 'saves', 'leaderboard', 'settings'] as const;
+const SYSTEM_PANELS = ['dashboard', 'business', 'saves', 'leaderboard', 'settings'] as const;
 
-/** Icône de chaque bouton du HUD, reprise dans l'en-tête du panneau ouvert. */
+/**
+ * Emoji de chaque panneau, pour les contenus (tuiles de Locaux…). Les boutons du HUD, du dock et
+ * l'en-tête des panneaux utilisent les icônes dessinées de `components/icons.tsx`.
+ */
 export const PANEL_ICONS: Record<PanelId | 'build', string> = {
   kanban: '🗂️',
   team: '🧑‍💻',
   hiring: '🤝',
   group: '🏛️',
   meetings: '🗓️',
+  premises: '🏢',
   tickets: '📽️',
   pets: '🐈',
   servers: '🗄️',
@@ -69,6 +85,7 @@ export const PANEL_ICONS: Record<PanelId | 'build', string> = {
   credits: '©️',
 };
 
+/** Emoji des jauges, pour les contenus (bilans, écrans d'étape). Le HUD dessine `GaugeIcon`. */
 export const GAUGE_ICONS: Record<GaugeName, string> = {
   treasury: '💰',
   coffee: '☕',
@@ -94,13 +111,24 @@ export function Company({ view }: { view: GameView }) {
   const mode = t(`modes.${view.mode}.name`);
   const valuation = formatGauge('treasury', view.valuation, i18n.language);
   const short = months !== null && months < 3;
+  // Projet choisi au départ (type de produit et thème), écrit dans la graine.
+  const project = projectOfSeed(view.seed);
+  const projectText = project
+    ? t('project.hud', {
+        type: t(`project.types.${project.type}.name`),
+        focus: t(`project.focuses.${project.type}.${project.focus}.name` as never),
+        channel: t(`project.channels.${project.type}.${project.channel}.name` as never),
+        theme: t(`project.themes.${project.theme}.name`),
+      })
+    : null;
   return (
     <div className="hud-company">
       <Tooltip
         text={[
-          t('hud.company', { name: companyName(view.seed) }),
+          t('hud.company', { name: view.companyName }),
           t('hud.phase', { phase }),
           t('hud.mode', { mode }),
+          ...(projectText ? [projectText] : []),
           t('hud.team', { count: view.devs.length, max: view.teamMax }),
           months === null ? t('hud.runwayNone') : t('hud.runwayLong', { months }),
           t('hud.valuation', { value: valuation }),
@@ -112,20 +140,34 @@ export function Company({ view }: { view: GameView }) {
         </span>
         <span className="company-text">
           <strong className="company-name" aria-hidden="true">
-            {phase}
-            {view.group.wings > 0 && (
-              <span className="company-group" title={t('hud.groupShort')}>
-                {' '}
-                🏛️
+            {view.companyName}
+          </strong>
+          <span className="company-sub">
+            <span className="company-phase-name" aria-hidden="true">
+              {phase}
+              {view.group.wings > 0 && (
+                <span className="company-group" title={t('hud.groupShort')}>
+                  {' '}
+                  🏛️
+                </span>
+              )}
+            </span>
+            <span className="visually-hidden">{t('hud.phase', { phase })}</span>
+            {view.mode !== 'NORMAL' && (
+              <span className="company-mode" title={t('hud.mode', { mode })}>
+                {MODE_ICONS[view.mode]} <span className="company-mode-name">{mode}</span>
               </span>
             )}
-          </strong>
-          <span className="visually-hidden">{t('hud.phase', { phase })}</span>
-          {view.mode !== 'NORMAL' && (
-            <span className="company-mode" title={t('hud.mode', { mode })}>
-              {MODE_ICONS[view.mode]} <span className="company-mode-name">{mode}</span>
-            </span>
-          )}
+            {project && projectText && (
+              <span className="company-project" title={projectText} data-testid="hud-project">
+                <span aria-hidden="true">
+                  {PROJECT_TYPE_ICONS[project.type]}
+                  {PROJECT_THEME_ICONS[project.theme]}
+                </span>
+                <span className="visually-hidden">{projectText}</span>
+              </span>
+            )}
+          </span>
         </span>
       </Tooltip>
       <p className="company-facts">
@@ -168,7 +210,7 @@ export function Gauges({ view }: { view: GameView }) {
           <li key={name} className={`gauge gauge-${name} ${critical ? 'critical' : ''}`}>
             <Tooltip text={t(`gauges.${name}.help`)}>
               <span className="gauge-icon" aria-hidden="true">
-                {GAUGE_ICONS[name]}
+                <GaugeIcon name={name} />
               </span>
               <span className="visually-hidden">{t(`gauges.${name}.name`)}</span>
               <span className="gauge-label" aria-hidden="true">
@@ -304,6 +346,9 @@ export function SystemButtons({ view }: { view: GameView }) {
         ? ['research', ...system]
         : system;
   const career = view.career;
+  // Deux groupes séparés par un trait : le suivi de la partie, puis sauvegardes et réglages.
+  const meta = new Set<PanelId>(['saves', 'leaderboard', 'settings']);
+  const firstMeta = panels.find((id) => meta.has(id));
   return (
     <div className="hud-system" role="group" aria-label={t('hud.system')}>
       <CleaningButton view={view} />
@@ -318,7 +363,7 @@ export function SystemButtons({ view }: { view: GameView }) {
           data-tutorial="panel-career"
           onClick={() => openPanel(panel === 'career' ? null : 'career')}
         >
-          <span aria-hidden="true">{PANEL_ICONS.career}</span>
+          <PanelIcon id="career" />
           <span className="career-button-count" aria-hidden="true">
             {career.done}/{career.total}
           </span>
@@ -328,14 +373,14 @@ export function SystemButtons({ view }: { view: GameView }) {
         <button
           key={id}
           type="button"
-          className="system-button"
+          className={`system-button${id === firstMeta ? ' group-start' : ''}`}
           aria-pressed={panel === id}
           aria-label={t(`panels.${id}`)}
           title={t(`panels.${id}`)}
           data-tutorial={`panel-${id}`}
           onClick={() => openPanel(panel === id ? null : id)}
         >
-          <span aria-hidden="true">{PANEL_ICONS[id]}</span>
+          <PanelIcon id={id} />
         </button>
       ))}
     </div>
@@ -353,14 +398,14 @@ function CleaningButton({ view }: { view: GameView }) {
   return (
     <button
       type="button"
-      className={`system-button cleaning-button dirt-${level}`}
+      className={`system-button cleaning-button dirt-${level}${view.cleaning.visit ? ' visiting' : ''}`}
       aria-pressed={panel === 'cleaning'}
       aria-label={label}
       title={label}
       data-testid="open-cleaning"
       onClick={() => openPanel(panel === 'cleaning' ? null : 'cleaning')}
     >
-      <span aria-hidden="true">{view.cleaning.visit ? '🫧' : PANEL_ICONS.cleaning}</span>
+      <PanelIcon id="cleaning" />
       <span className="dirt-badge" aria-hidden="true">
         {percent}
       </span>
@@ -377,15 +422,25 @@ export function StepControls({ view }: { view: GameView }) {
   const { time } = view;
   const setSpeed = (speed: Speed) => void dispatch({ type: 'setSpeed', speed });
   if (view.step === 'PLANNING') {
+    const overloaded = sprintOverloaded(view.sprintLoad);
     return (
       <div className="step-controls planning-actions" data-tutorial="speed">
         <button
           type="button"
-          className="primary start-sprint"
+          className={`primary start-sprint${overloaded ? ' overloaded' : ''}`}
+          title={
+            overloaded
+              ? t('kanban.overload', {
+                  planned: view.sprintLoad.planned,
+                  capacity: view.sprintLoad.capacity,
+                })
+              : undefined
+          }
           onClick={() => void dispatch({ type: 'startSprint' })}
           data-tutorial="start"
         >
-          <span aria-hidden="true">▶</span> {t('time.startSprint')}
+          <Play className="ui-icon" size={18} fill="currentColor" aria-hidden="true" />{' '}
+          {t('time.startSprint')}
         </button>
         <button
           type="button"
@@ -394,7 +449,7 @@ export function StepControls({ view }: { view: GameView }) {
           onClick={() => openPanel(panel === 'funding' ? null : 'funding')}
           data-tutorial="pitch"
         >
-          <span aria-hidden="true">💼</span>
+          <PanelIcon id="funding" size={18} />
           <span className="pitch-label">{t('pitch.open')}</span>
           <span className="pitch-label-short" aria-hidden="true">
             {t('pitch.short')}
@@ -416,10 +471,14 @@ export function StepControls({ view }: { view: GameView }) {
           type="button"
           aria-pressed={time.speed === speed}
           aria-label={speed === 0 ? t('time.pause') : t('time.speed', { speed })}
-          disabled={speed === 0 && view.mode === 'HARDCORE'}
+          disabled={speed === 0 && !modeRules(view.mode).canPause}
           onClick={() => setSpeed(speed)}
         >
-          {speed === 0 ? '❚❚' : `x${speed}`}
+          {speed === 0 ? (
+            <Pause className="ui-icon" size={16} fill="currentColor" aria-hidden="true" />
+          ) : (
+            `x${speed}`
+          )}
         </button>
       ))}
     </div>
@@ -451,7 +510,7 @@ export function ActionBar() {
           }}
         >
           <span className="icon" aria-hidden="true">
-            {PANEL_ICONS[id]}
+            <PanelIcon id={id} size={22} />
           </span>
           <span className="visually-hidden">{t(`panels.${id}`)}</span>
           <span className="label" aria-hidden="true">
@@ -475,9 +534,15 @@ export function Alerts({ view }: { view: GameView }) {
     <>
       {view.incident && <div className="incident-flash" aria-hidden="true" />}
       <div className="alerts" role="status" aria-live="polite">
-        {view.incident && <p className="alert alert-incident">🔥 {t('time.incident')}</p>}
+        {view.incident && (
+          <p className="alert alert-incident">
+            <Flame className="ui-icon" size={18} aria-hidden="true" /> {t('time.incident')}
+          </p>
+        )}
         {!view.incident && isFridayFive(view.time) && (
-          <p className="alert alert-friday">⚠ {t('time.friday')}</p>
+          <p className="alert alert-friday">
+            <TriangleAlert className="ui-icon" size={18} aria-hidden="true" /> {t('time.friday')}
+          </p>
         )}
       </div>
       <UrgentBanner view={view} />
@@ -505,7 +570,7 @@ function UrgentBanner({ view }: { view: GameView }) {
       data-testid="urgent-banner"
       onClick={() => openPanel('kanban')}
     >
-      <span aria-hidden="true">🚨</span>
+      <Siren className="ui-icon" size={20} aria-hidden="true" />
       <span className="urgent-text">
         {urgent.length > 1
           ? t('time.urgentMore', { task, count: urgent.length - 1, due })

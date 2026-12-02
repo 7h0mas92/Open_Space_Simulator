@@ -317,7 +317,8 @@
       "slack": "Slack",
       "group": "Investir",
       "meetings": "Réunion",
-      "funding": "Lever"
+      "funding": "Lever",
+      "premises": "Locaux"
     },
     "group": "Investir",
     "meetings": "Salle de réunion",
@@ -332,7 +333,8 @@
     "leaderboard": "Classement",
     "market": "Marché",
     "research": "R&D",
-    "business": "Business"
+    "business": "Business",
+    "premises": "Locaux"
   },
   "kanban": {
     "columns": {
@@ -388,7 +390,8 @@
       "success": "Objectif atteint : {{goal}}. Bonus encaissé : {{money}}.",
       "failed": "Objectif raté : {{goal}} ({{value}} / {{target}}).",
       "failedOutage": "Objectif raté : {{goal}} ({{count}} panne(s))."
-    }
+    },
+    "overload": "Sprint trop chargé : {{planned}} tâches prévues pour environ {{capacity}} faisables d’ici la démo. L’équipe risque de ne pas tout finir."
   },
   "team": {
     "age": "{{age}} ans",
@@ -634,7 +637,7 @@
       "rolled": "Enroulé : allume un projecteur tourné vers lui pour le dérouler."
     },
     "categories": {
-      "work": "Travail",
+      "work": "Bureaux",
       "comfort": "Confort",
       "kitchen": "Cuisine",
       "appliance": "Électroménager",
@@ -724,7 +727,15 @@
     "monitor": "Écran",
     "storyLocked": "🔒 Récompense du mode Histoire : réussis sa mission pour l’acheter.",
     "storyLockedMode": "🔒 Récompense du mode Histoire, indisponible dans ce mode.",
-    "storyLockedPrestige": "🏆 Prestige : remplis l’objectif de l’histoire qui donne cette récompense."
+    "storyLockedPrestige": "🏆 Prestige : remplis l’objectif de l’histoire qui donne cette récompense.",
+    "undoMove": "Déplacement annulé.",
+    "undoPlace": "Pose annulée : l’objet est rangé dans l’inventaire.",
+    "families": {
+      "work": "Travail",
+      "comfort": "Confort",
+      "layout": "Aménagement",
+      "premises": "Locaux"
+    }
   },
   "results": {
     "INVALID_COMMAND": "Action impossible.",
@@ -762,7 +773,8 @@
   },
   "dashboard": {
     "intro": "Historique des jauges, un point par jour.",
-    "noData": "Pas encore d'historique : lance un sprint."
+    "noData": "Pas encore d'historique : lance un sprint.",
+    "sinceStart": "Depuis le début : {{value}}"
   },
   "settings": {
     "quality": "Qualité graphique",
@@ -794,13 +806,28 @@
     },
     "slackAi": "Slack piloté par l'IA",
     "slackAiHint": "Les devs réagissent en direct grâce à l'IA (quota quotidien). Décoché : messages classiques.",
-    "dailyPause": "Arrêter le temps quelques secondes au Daily du matin"
+    "dailyPause": "Arrêter le temps quelques secondes au Daily du matin",
+    "shortcuts": {
+      "title": "Raccourcis clavier",
+      "space": "Espace : pause / reprise",
+      "speed": "1, 2, 4 : vitesse du temps",
+      "build": "B : mode construction",
+      "kanban": "K : Kanban",
+      "team": "T : équipe",
+      "rotate": "R : tourner l'objet en main",
+      "arrows": "Flèches : déplacer l'objet en main",
+      "enter": "Entrée : poser l'objet",
+      "escape": "Échap : revenir en arrière",
+      "answer": "1 et 2 : répondre à une carte",
+      "undo": "Ctrl+Z : annuler la dernière pose ou le dernier déplacement"
+    },
+    "colorBlind": "Couleurs pour daltoniens (bleu et orange)"
   },
   "credits": {
     "title": "Crédits",
     "kenney": "Modèles 3D : Kenney (kenney.nl), packs Furniture Kit et Blocky Characters, licence CC0.",
     "music": "Musiques : compositions originales de l’équipe du projet (tycoon au menu, tycoon 1 en planification, Détente pendant les sprints, aria math en levée de fonds et à la fin), propriété de leur auteur.",
-    "three": "Rendu : Three.js. Interface : React. Traductions : i18next.",
+    "three": "Rendu : Three.js. Interface : React. Traductions : i18next. Police des titres : Bricolage Grotesque (Atelier Triay), licence SIL Open Font License 1.1. Icônes de l’interface : Lucide, licence ISC.",
     "missing": "Assets absents des packs, remplacés par des formes Three.js ou du CSS :",
     "missingItems": {
       "babyfoot": "Babyfoot : caisse en bois, terrain tracé, 8 barres de joueurs, poignées, balle et compteurs",
@@ -997,7 +1024,10 @@
     "accept": "Accepter",
     "refuse": "Refuser",
     "special": "Urgences et tâches hebdo",
-    "specialValue": "{{done}} à temps, {{missed}} ratée(s)"
+    "specialValue": "{{done}} à temps, {{missed}} ratée(s)",
+    "net": "Résultat du sprint",
+    "mvp_one": "Dev du sprint : {{name}}, {{count}} tâche terminée ({{points}} points).",
+    "mvp_other": "Dev du sprint : {{name}}, {{count}} tâches terminées ({{points}} points)."
   },
   "raise": {
     "kicker": "Demande d'augmentation",
@@ -1055,7 +1085,12 @@
     "submitting": "Le serveur rejoue ta partie pour valider le score…",
     "guest": "Connecte-toi pour publier tes scores.",
     "rank": "Score validé : {{rank}}e au classement !",
-    "submitFailed": "Score non publié"
+    "submitFailed": "Score non publié",
+    "best": {
+      "first": "🏁 Première partie dans ce mode : c'est ton record à battre.",
+      "beaten": "🏆 Nouveau record dans ce mode ! L'ancien : {{previous}}.",
+      "below": "Ton record dans ce mode : {{best}} (sprint {{sprint}})."
+    }
   },
   "modes": {
     "title": "Choisis ton mode",
@@ -2431,38 +2466,6 @@
     "tooSmall": "trop petite pour ton équipe",
     "setupFee": "Mise en service : {{price}} €, payée à la souscription"
   },
-  "cleaning": {
-    "intro": "Chaque jour de semaine, l’équipe présente au bureau le salit : emballages, gobelets, canettes, boîtes de pizza… Plus tu attends, plus la saleté monte vite, et un bureau sale ralentit tous ceux qui y travaillent (pas les télétravailleurs). Appelle l’entreprise de nettoyage Nickel Chrome ou prends un abonnement.",
-    "dirtTitle": "Saleté du bureau",
-    "dirt": "{{percent}} % de saleté",
-    "levels": {
-      "clean": "Propre",
-      "warn": "À surveiller",
-      "dirty": "Sale"
-    },
-    "loss": "L’équipe sur place travaille {{percent}} % moins vite.",
-    "noLoss": "Bureau impeccable : aucun travail perdu.",
-    "days_one": "{{count}} jour sans ménage",
-    "days_other": "{{count}} jours sans ménage",
-    "crewTitle": "Nickel Chrome, entreprise de nettoyage",
-    "tools": {
-      "cart": "cheffe d’équipe, chariot",
-      "vacuum": "aspirateur",
-      "mop": "serpillière"
-    },
-    "status": {
-      "visit": "Ménage en cours ({{percent}} %)",
-      "express": "L’équipe express arrive tout de suite",
-      "booked_one": "L’équipe passe dans {{count}} heure",
-      "booked_other": "L’équipe passe dans {{count}} heures"
-    },
-    "call": "Appeler pour ce soir ({{price}} €)",
-    "express": "Express, tout de suite ({{price}} €)",
-    "callHint": "Un appel est payé à la réservation : l’équipe passe le soir à 19h, ou tout de suite en express.",
-    "history_one": "{{count}} passage, {{price}} € dépensés en appels",
-    "history_other": "{{count}} passages, {{price}} € dépensés en appels",
-    "button": "Ménage : {{percent}} % de saleté"
-  },
   "daily": {
     "liveUseful": "Daily en salle de réunion : chacun fait le point sur son ticket. Utile, +{{focus}} % jusqu’au soir.",
     "liveUseless": "Daily en salle de réunion : ça aurait pu être un mail.",
@@ -2594,6 +2597,11 @@
         "LIGHT": "Un peu ({{percent}} %)",
         "HEAVY": "Beaucoup ({{percent}} %)"
       }
+    },
+    "tabs": {
+      "pricing": "Prix",
+      "clients": "Clients",
+      "support": "Support"
     }
   },
   "leave": {
@@ -2812,5 +2820,1037 @@
     "trainedThisSprint": "Déjà en formation ce sprint.",
     "reset": "Réinitialiser l'arbre ({{cost}})",
     "resetConfirm": "Rendre tous les points de {{name}} pour {{cost}} (un mois de salaire) ?"
+  },
+  "premises": {
+    "subscriptions": "Internet, ménage, sécurité : tes abonnements en cours.",
+    "lobby": "L’accueil, la sécurité et les secrétaires.",
+    "servers": "Baies, clim et box fibre.",
+    "cleaning": "Saleté du bureau et passages de ménage.",
+    "pets": "Les chats du bureau et leurs besoins.",
+    "back": "Retour aux locaux"
+  },
+  "project": {
+    "title": "Créer ton projet",
+    "modeLine": "Mode {{mode}}",
+    "random": "Tout au hasard",
+    "start": "Lancer la partie",
+    "hud": "Projet : {{type}} ({{focus}}, {{channel}}) · {{theme}}",
+    "levers": {
+      "growth": "{{value}} de nouveaux utilisateurs",
+      "churn": "{{value}} de départs",
+      "arpu": "{{value}} de revenu par utilisateur",
+      "b2b": "{{value}} sur les contrats B2B",
+      "hosting": "{{value}} d’hébergement",
+      "hypePerDay": "{{value}} de hype de fond",
+      "expenses": "{{value}} de dépenses",
+      "debt": "{{value}} de dette qui s’accumule",
+      "stabilityPerDay": "{{value}} de stabilité par sprint"
+    },
+    "types": {
+      "app": {
+        "name": "Application mobile",
+        "pitch": "Beaucoup de téléchargements, mais on désinstalle vite. Kanban plein d’écrans et de bugs de téléphones."
+      },
+      "game": {
+        "name": "Jeu vidéo",
+        "pitch": "La hype monte toute seule, les joueurs zappent. Des niveaux, des boss et énormément de bugs."
+      },
+      "web": {
+        "name": "Site web",
+        "pitch": "Le choix sage : clients fidèles, hébergement léger. Surtout des pages et des fonctionnalités."
+      },
+      "saas": {
+        "name": "Logiciel SaaS B2B",
+        "pitch": "Croissance lente, mais les entreprises paient bien et restent. Plus de contrats et d’infra."
+      },
+      "ai": {
+        "name": "Intelligence artificielle",
+        "pitch": "Tout le monde en parle, mais les GPU coûtent une fortune. Beaucoup de tâches d’infra."
+      }
+    },
+    "themes": {
+      "health": {
+        "name": "Santé",
+        "pitch": "Rendez-vous, rappels, données sensibles : on y vient doucement, on y reste."
+      },
+      "finance": {
+        "name": "Finance",
+        "pitch": "Paiements et virements : on paie plus cher, la sécurité coûte en hébergement."
+      },
+      "education": {
+        "name": "Éducation",
+        "pitch": "Quiz et cours : beaucoup d'élèves, de petits budgets."
+      },
+      "food": {
+        "name": "Food",
+        "pitch": "Livraison et recettes : ça se partage vite, ça se quitte vite."
+      },
+      "travel": {
+        "name": "Voyage",
+        "pitch": "Billets et cartes de voyage : un peu de rêve chaque jour, des clients saisonniers."
+      },
+      "green": {
+        "name": "Écologie",
+        "pitch": "Empreinte carbone et zéro déchet : bonne presse, clients moins prêts à payer."
+      },
+      "social": {
+        "name": "Réseau social",
+        "pitch": "Stories et groupes d'amis : viral, mais difficile à monétiser."
+      },
+      "sport": {
+        "name": "Sport",
+        "pitch": "Entraînements et classements : une communauté fidèle."
+      }
+    },
+    "stepsLabel": "Étapes de la création du projet",
+    "stepCount": "Étape {{step}} sur {{total}}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "unnamed": "Startup sans nom",
+    "neutral": "Le choix de référence : aucun bonus, aucun malus.",
+    "sheetEffects": "Effets sur la partie",
+    "pricingNote": "En plus, le modèle « {{model}} » change les arrivées, les départs et le revenu par utilisateur (modifiable en jeu dans Business).",
+    "nameLabel": "Nom de la startup",
+    "nameRandom": "Un autre nom",
+    "nameHint": "Il s'affiche dans le jeu et sur l'écran de fin. Les classements gardent le nom tiré de la partie.",
+    "steps": {
+      "type": {
+        "short": "Produit",
+        "title": "Que construit ta startup ?",
+        "hint": "Le produit fixe le mélange des tâches du Kanban et l'économie de base."
+      },
+      "theme": {
+        "short": "Thème",
+        "title": "Dans quel domaine ?",
+        "hint": "Le thème ajoute ses propres tâches et nuance l'économie."
+      },
+      "audience": {
+        "short": "Public",
+        "title": "Pour qui ?",
+        "hint": "Le grand public, les entreprises ou une niche de passionnés."
+      },
+      "pricing": {
+        "short": "Modèle",
+        "title": "Comment gagnes-tu de l'argent ?",
+        "hint": "Le modèle économique de départ. Tu pourras en changer en jeu, dans Business."
+      },
+      "strategy": {
+        "short": "Stratégie",
+        "title": "Quelle stratégie ?",
+        "hint": "Comment la direction arbitre entre vitesse, argent et qualité."
+      },
+      "stack": {
+        "short": "Technique",
+        "title": "Quels choix techniques ?",
+        "hint": "Des outils éprouvés, modernes ou expérimentaux : dette, stabilité et buzz."
+      },
+      "firstHire": {
+        "short": "Premier dev",
+        "title": "Qui embauches-tu en premier ?",
+        "hint": "Ton bras droit au garage, avec ses forces et ses manies."
+      },
+      "name": {
+        "short": "Nom",
+        "title": "Comment s'appelle ta startup ?",
+        "hint": "Dernière étape : donne-lui un nom, vérifie la fiche, et c'est parti."
+      },
+      "focus": {
+        "app": {
+          "short": "Usage",
+          "title": "Que fait ton app ?",
+          "hint": "L’usage principal change la croissance, la fidélité et les tâches."
+        },
+        "game": {
+          "short": "Genre",
+          "title": "Quel genre de jeu ?",
+          "hint": "Le genre change la fidélité des joueurs, le revenu et le contenu à produire."
+        },
+        "web": {
+          "short": "Site",
+          "title": "Quel genre de site ?",
+          "hint": "Le type de site change d’où vient l’argent et ce qu’on code."
+        },
+        "saas": {
+          "short": "Cible",
+          "title": "À qui vends-tu ton logiciel ?",
+          "hint": "La taille des clients change la vitesse de vente et la valeur des contrats."
+        },
+        "ai": {
+          "short": "Produit IA",
+          "title": "Que fait ton IA ?",
+          "hint": "Le produit change la facture de serveurs, le buzz et les contrats."
+        }
+      },
+      "channel": {
+        "app": {
+          "short": "Plateformes",
+          "title": "Sur quels téléphones ?",
+          "hint": "Un seul store, les deux, ou un code commun aux deux."
+        },
+        "game": {
+          "short": "Plateforme",
+          "title": "Sur quelle plateforme ?",
+          "hint": "Chaque plateforme a ses joueurs, ses prix et ses bugs."
+        },
+        "web": {
+          "short": "Acquisition",
+          "title": "Comment les visiteurs arrivent-ils ?",
+          "hint": "Le canal d’acquisition change la vitesse, la fidélité et le budget."
+        },
+        "saas": {
+          "short": "Vente",
+          "title": "Comment vends-tu ?",
+          "hint": "En libre-service, avec des commerciaux, des revendeurs ou en open source."
+        },
+        "ai": {
+          "short": "Moteur IA",
+          "title": "Quel modèle fait tourner ton IA ?",
+          "hint": "Louer, héberger, entraîner ou embarquer : la facture et la dette changent tout."
+        }
+      }
+    },
+    "audiences": {
+      "public": {
+        "name": "Grand public",
+        "pitch": "Le marché le plus large : tout le monde peut devenir utilisateur."
+      },
+      "business": {
+        "name": "Entreprises",
+        "pitch": "Peu de clients, mais des contrats qui paient bien et qui durent."
+      },
+      "niche": {
+        "name": "Niche de passionnés",
+        "pitch": "Une petite communauté très fidèle, qui parle de toi partout."
+      }
+    },
+    "strategies": {
+      "growth": {
+        "name": "Croissance à tout prix",
+        "pitch": "On recrute, on dépense, on livre vite. Plus de fonctionnalités au Kanban, et la dette suit."
+      },
+      "balanced": {
+        "name": "Équilibre",
+        "pitch": "Ni trop vite, ni trop lentement : la façon de jouer habituelle."
+      },
+      "profit": {
+        "name": "Rentabilité",
+        "pitch": "Chaque euro compte : moins de dépenses, une croissance plus lente."
+      },
+      "quality": {
+        "name": "Qualité avant tout",
+        "pitch": "On prend le temps : plus de refactos et de corrections, un produit qui tient."
+      }
+    },
+    "stacks": {
+      "proven": {
+        "name": "Outils éprouvés",
+        "pitch": "Rien ne casse, mais personne n'en parle."
+      },
+      "modern": {
+        "name": "Outils modernes",
+        "pitch": "Le bon compromis, sans surprise."
+      },
+      "bleeding": {
+        "name": "Tech expérimentale",
+        "pitch": "Ça fait le buzz, mais tout bouge sous les pieds : plus de bugs et d'infra."
+      }
+    },
+    "firstHireRandom": {
+      "name": "Au hasard",
+      "pitch": "Comme d'habitude : un Senior Barbu, un 10x Developer ou un Rustacé."
+    },
+    "leverNames": {
+      "growth": "Nouveaux utilisateurs",
+      "churn": "Départs",
+      "arpu": "Revenu par utilisateur",
+      "b2b": "Contrats B2B",
+      "hosting": "Hébergement",
+      "expenses": "Dépenses",
+      "debt": "Dette qui s’accumule",
+      "hypePerDay": "Hype de fond",
+      "stabilityPerDay": "Stabilité par sprint"
+    },
+    "nameIdeas": "Idées :",
+    "showBalance": "Voir le bilan du projet",
+    "hideBalance": "Masquer le bilan du projet",
+    "balanceSummary": "{{good}} atouts, {{bad}} risques",
+    "startNow": "Lancer maintenant",
+    "focuses": {
+      "app": {
+        "utility": {
+          "name": "Outil du quotidien",
+          "pitch": "Une appli qu’on ouvre dix fois par jour. Le choix de référence."
+        },
+        "community": {
+          "name": "Communauté",
+          "pitch": "Des amis, des groupes, des messages : ça grandit vite, ça coûte en serveurs."
+        },
+        "matching": {
+          "name": "Mise en relation",
+          "pitch": "On relie deux mondes (clients et pros) : moins d’utilisateurs, qui paient plus."
+        },
+        "habits": {
+          "name": "Habitudes et suivi",
+          "pitch": "Sport, sommeil, budget : on revient chaque jour, on reste longtemps."
+        },
+        "camera": {
+          "name": "Photo et vidéo",
+          "pitch": "Filtres et vidéos courtes : viral, mais le stockage coûte cher."
+        }
+      },
+      "game": {
+        "action": {
+          "name": "Action",
+          "pitch": "Combats, réflexes et boss. Le choix de référence."
+        },
+        "rpg": {
+          "name": "Jeu de rôle",
+          "pitch": "Des quêtes et des talents : des joueurs fidèles, beaucoup de contenu à écrire."
+        },
+        "casual": {
+          "name": "Casual et puzzle",
+          "pitch": "Des parties de deux minutes : tout le monde joue, peu paient."
+        },
+        "cozy": {
+          "name": "Cozy",
+          "pitch": "Potager, déco et chats : une communauté douce et fidèle."
+        },
+        "online": {
+          "name": "Multijoueur en ligne",
+          "pitch": "Des milliers de joueurs ensemble : il faut des serveurs solides."
+        }
+      },
+      "web": {
+        "shop": {
+          "name": "Boutique en ligne",
+          "pitch": "Des produits, un panier, un paiement. Le choix de référence."
+        },
+        "media": {
+          "name": "Média et contenus",
+          "pitch": "Beaucoup de lecteurs, peu de revenus par lecteur."
+        },
+        "marketplace": {
+          "name": "Place de marché",
+          "pitch": "Des vendeurs et des acheteurs : les pros paient bien."
+        },
+        "comparator": {
+          "name": "Comparateur",
+          "pitch": "On vient comparer, on repart vite."
+        },
+        "forum": {
+          "name": "Forum et communauté",
+          "pitch": "Des membres fidèles, des discussions qui pèsent sur les serveurs."
+        }
+      },
+      "saas": {
+        "smb": {
+          "name": "PME",
+          "pitch": "Des petites équipes qui s’inscrivent seules. Le choix de référence."
+        },
+        "enterprise": {
+          "name": "Grands comptes",
+          "pitch": "Des cycles de vente longs, des contrats énormes, beaucoup d’exigences."
+        },
+        "developers": {
+          "name": "Développeurs",
+          "pitch": "Une API que les devs adoptent vite, et des serveurs qui chauffent."
+        },
+        "freelancers": {
+          "name": "Indépendants",
+          "pitch": "Beaucoup d’inscrits, de petits budgets, qui partent vite."
+        }
+      },
+      "ai": {
+        "assistant": {
+          "name": "Assistant conversationnel",
+          "pitch": "On pose une question, l’IA répond. Le choix de référence."
+        },
+        "images": {
+          "name": "Images et vidéo",
+          "pitch": "Ça impressionne, mais chaque image coûte du GPU."
+        },
+        "agents": {
+          "name": "Agents autonomes",
+          "pitch": "L’IA agit à la place de l’utilisateur : les entreprises adorent, ça casse parfois."
+        },
+        "copilot": {
+          "name": "Copilote métier",
+          "pitch": "Une IA pour un métier précis : moins d’utilisateurs, qui paient plus."
+        }
+      }
+    },
+    "channels": {
+      "app": {
+        "both": {
+          "name": "Les deux grands stores",
+          "pitch": "Deux stores, deux équipes de code. Le choix de référence."
+        },
+        "ios": {
+          "name": "Store premium d’abord",
+          "pitch": "Moins d’utilisateurs, qui dépensent plus."
+        },
+        "android": {
+          "name": "Store ouvert d’abord",
+          "pitch": "Plus d’utilisateurs, des milliers de modèles de téléphones à tester."
+        },
+        "cross": {
+          "name": "Code multiplateforme",
+          "pitch": "Un seul code pour tout : moins cher, mais plus fragile."
+        }
+      },
+      "game": {
+        "pc": {
+          "name": "PC",
+          "pitch": "Le terrain classique. Le choix de référence."
+        },
+        "console": {
+          "name": "Consoles",
+          "pitch": "Des joueurs qui paient plein prix, et une certification à passer."
+        },
+        "mobile": {
+          "name": "Mobile",
+          "pitch": "Des millions de joueurs, qui paient peu et zappent vite."
+        },
+        "vr": {
+          "name": "Réalité virtuelle",
+          "pitch": "Petit public, gros buzz, prix élevés."
+        }
+      },
+      "web": {
+        "wordOfMouth": {
+          "name": "Bouche-à-oreille",
+          "pitch": "On compte sur les utilisateurs pour en parler. Le choix de référence."
+        },
+        "seo": {
+          "name": "Référencement",
+          "pitch": "Lent à démarrer, mais des visiteurs qui restent."
+        },
+        "social": {
+          "name": "Réseaux sociaux",
+          "pitch": "Du buzz, des visiteurs volatils."
+        },
+        "ads": {
+          "name": "Publicité payante",
+          "pitch": "Ça accélère tout, et ça se paie chaque mois."
+        }
+      },
+      "saas": {
+        "selfServe": {
+          "name": "Libre-service",
+          "pitch": "On s’inscrit en ligne, sans parler à personne. Le choix de référence."
+        },
+        "sales": {
+          "name": "Équipe commerciale",
+          "pitch": "Des commerciaux qui signent de gros contrats, et des salaires en plus."
+        },
+        "partners": {
+          "name": "Revendeurs",
+          "pitch": "Des partenaires vendent pour toi, en prenant leur part."
+        },
+        "openSource": {
+          "name": "Open source",
+          "pitch": "Le code est public : adoption rapide, revenu plus faible."
+        }
+      },
+      "ai": {
+        "labApi": {
+          "name": "API d’un grand labo",
+          "pitch": "On loue le modèle d’un autre. Le choix de référence."
+        },
+        "openModel": {
+          "name": "Modèle ouvert hébergé",
+          "pitch": "Moins cher à faire tourner, mais à surveiller de près."
+        },
+        "inHouse": {
+          "name": "Modèle maison",
+          "pitch": "On entraîne son propre modèle : gros buzz, grosse facture."
+        },
+        "onDevice": {
+          "name": "Sur l’appareil",
+          "pitch": "L’IA tourne sur le téléphone : presque pas de serveurs, des bugs en plus."
+        }
+      }
+    },
+    "audienceByType": {
+      "app": {
+        "public": {
+          "name": "Tout le monde",
+          "pitch": "Le marché le plus large."
+        },
+        "business": {
+          "name": "Équipes en entreprise",
+          "pitch": "Des licences pour toute une équipe."
+        },
+        "niche": {
+          "name": "Passionnés",
+          "pitch": "Une petite communauté qui ne lâche plus l’appli."
+        }
+      },
+      "game": {
+        "public": {
+          "name": "Joueurs occasionnels",
+          "pitch": "Tout le monde joue un peu."
+        },
+        "business": {
+          "name": "Studios et e-sport",
+          "pitch": "Des licences pour les tournois et les studios."
+        },
+        "niche": {
+          "name": "Joueurs hardcore",
+          "pitch": "Exigeants, fidèles, bruyants sur les forums."
+        }
+      },
+      "web": {
+        "public": {
+          "name": "Grand public",
+          "pitch": "Tous les internautes."
+        },
+        "business": {
+          "name": "Professionnels",
+          "pitch": "Des comptes pros qui paient un abonnement."
+        },
+        "niche": {
+          "name": "Communauté de niche",
+          "pitch": "Un sujet pointu, des visiteurs fidèles."
+        }
+      },
+      "saas": {
+        "public": {
+          "name": "Petites équipes",
+          "pitch": "Des équipes de cinq personnes qui s’organisent."
+        },
+        "business": {
+          "name": "Grandes entreprises",
+          "pitch": "Des contrats qui paient et qui durent."
+        },
+        "niche": {
+          "name": "Un métier précis",
+          "pitch": "Notaires, vétérinaires, architectes : un marché étroit et fidèle."
+        }
+      },
+      "ai": {
+        "public": {
+          "name": "Grand public",
+          "pitch": "Tout le monde veut essayer l’IA."
+        },
+        "business": {
+          "name": "Entreprises",
+          "pitch": "Des contrats pour automatiser leurs équipes."
+        },
+        "niche": {
+          "name": "Chercheurs et experts",
+          "pitch": "Un public pointu qui fait la réputation du produit."
+        }
+      }
+    },
+    "stackByType": {
+      "app": {
+        "proven": {
+          "name": "Natif classique",
+          "pitch": "Le code natif de chaque téléphone, sans surprise."
+        },
+        "modern": {
+          "name": "Framework mobile récent",
+          "pitch": "Le bon compromis du moment."
+        },
+        "bleeding": {
+          "name": "Framework sorti le mois dernier",
+          "pitch": "Ça brille, ça casse."
+        }
+      },
+      "game": {
+        "proven": {
+          "name": "Moteur du commerce éprouvé",
+          "pitch": "Un moteur connu de tous, rien ne casse."
+        },
+        "modern": {
+          "name": "Moteur moderne",
+          "pitch": "Le bon compromis."
+        },
+        "bleeding": {
+          "name": "Moteur maison",
+          "pitch": "Tout est à toi, tous les bugs aussi."
+        }
+      },
+      "web": {
+        "proven": {
+          "name": "Monolithe à l’ancienne",
+          "pitch": "Un serveur, une base, ça tient."
+        },
+        "modern": {
+          "name": "Framework web du moment",
+          "pitch": "Le bon compromis."
+        },
+        "bleeding": {
+          "name": "Tout en serverless",
+          "pitch": "Ça scale tout seul, quand ça marche."
+        }
+      },
+      "saas": {
+        "proven": {
+          "name": "Monolithe et base relationnelle",
+          "pitch": "Solide, ennuyeux, rentable."
+        },
+        "modern": {
+          "name": "Quelques services bien découpés",
+          "pitch": "Le bon compromis."
+        },
+        "bleeding": {
+          "name": "Cent microservices",
+          "pitch": "Chaque équipe son service, chaque service ses pannes."
+        }
+      },
+      "ai": {
+        "proven": {
+          "name": "Modèles classiques",
+          "pitch": "Des modèles connus, prévisibles."
+        },
+        "modern": {
+          "name": "Modèles récents",
+          "pitch": "Le bon compromis."
+        },
+        "bleeding": {
+          "name": "Recherche de pointe",
+          "pitch": "L’article publié hier, en production demain."
+        }
+      }
+    },
+    "recommended": "Conseillé",
+    "recommendedHint": "Conseillé pour ce produit",
+    "stepsByType": {
+      "app": {
+        "theme": {
+          "title": "Ton app parle de quoi ?",
+          "hint": "Le domaine ajoute ses propres tâches et nuance l’économie de l’app."
+        },
+        "audience": {
+          "title": "Qui télécharge ton app ?",
+          "hint": "Tout le monde, les équipes en entreprise, ou une communauté de fans."
+        },
+        "pricing": {
+          "title": "Comment ton app rapporte-t-elle ?",
+          "hint": "Gratuite avec pubs, version premium, abonnement ou achat sur le store."
+        },
+        "strategy": {
+          "title": "Quel rythme pour ton app ?",
+          "hint": "Sortir vite des mises à jour, ou soigner chaque version."
+        },
+        "stack": {
+          "title": "Avec quels outils coder ton app ?",
+          "hint": "Des outils éprouvés, modernes ou expérimentaux : dette, stabilité et buzz."
+        },
+        "firstHire": {
+          "title": "Qui recrutes-tu pour lancer l’app ?",
+          "hint": "Ton premier dev, avec ses forces et ses manies."
+        },
+        "name": {
+          "title": "Comment s’appelle ton app ?",
+          "hint": "Le nom de ta startup et de ton app sur les stores."
+        }
+      },
+      "game": {
+        "theme": {
+          "title": "Quel univers pour ton jeu ?",
+          "hint": "L’univers ajoute ses tâches et change qui joue et combien il paie."
+        },
+        "audience": {
+          "title": "Pour quels joueurs ?",
+          "hint": "Joueurs occasionnels, studios et compétitions, ou joueurs hardcore."
+        },
+        "pricing": {
+          "title": "Comment ton jeu rapporte-t-il ?",
+          "hint": "Free-to-play, achats en jeu, pass mensuel ou jeu payant."
+        },
+        "strategy": {
+          "title": "Comment mènes-tu le studio ?",
+          "hint": "Sortir vite, tenir le budget, ou soigner le jeu jusqu’au dernier pixel."
+        },
+        "stack": {
+          "title": "Quel moteur de jeu ?",
+          "hint": "Un moteur maison solide, un moteur du marché, ou du rendu expérimental."
+        },
+        "firstHire": {
+          "title": "Qui rejoint le studio en premier ?",
+          "hint": "Le premier membre du studio, avec ses forces et ses manies."
+        },
+        "name": {
+          "title": "Comment s’appelle ton studio ?",
+          "hint": "Le nom de ton studio, sur l’écran titre de ton jeu."
+        }
+      },
+      "web": {
+        "theme": {
+          "title": "Ton site couvre quel domaine ?",
+          "hint": "Le domaine change les visiteurs, les annonceurs et les tâches."
+        },
+        "audience": {
+          "title": "Qui visite ton site ?",
+          "hint": "Des millions de curieux, des pros qui achètent, ou des passionnés."
+        },
+        "pricing": {
+          "title": "Comment ton site gagne-t-il de l’argent ?",
+          "hint": "Publicité, contenus payants, abonnement ou commissions."
+        },
+        "strategy": {
+          "title": "Quelle stratégie pour ton site ?",
+          "hint": "Grossir vite, rester rentable ou construire un site qui tient."
+        },
+        "stack": {
+          "title": "Avec quelle techno faire ton site ?",
+          "hint": "Un CMS éprouvé, un framework moderne ou la dernière mode."
+        },
+        "firstHire": {
+          "title": "Qui code le site avec toi ?",
+          "hint": "Ton bras droit, avec ses forces et ses manies."
+        },
+        "name": {
+          "title": "Comment s’appelle ton site ?",
+          "hint": "Le nom de ta startup, et bientôt celui de ton site."
+        }
+      },
+      "saas": {
+        "theme": {
+          "title": "Pour quel métier ?",
+          "hint": "Le secteur de tes clients change leurs budgets et leurs exigences."
+        },
+        "audience": {
+          "title": "Qui sont tes clients ?",
+          "hint": "Des particuliers, des entreprises, ou un métier très précis."
+        },
+        "pricing": {
+          "title": "Comment factures-tu ton logiciel ?",
+          "hint": "Version gratuite, offre d’essai, abonnement par siège ou licence."
+        },
+        "strategy": {
+          "title": "Quelle stratégie pour ton SaaS ?",
+          "hint": "Conquérir le marché, équilibrer, rentabiliser ou viser la fiabilité."
+        },
+        "stack": {
+          "title": "Sur quelle architecture ?",
+          "hint": "Un monolithe solide, des services modernes, ou du tout serverless."
+        },
+        "firstHire": {
+          "title": "Qui embauches-tu en premier ?",
+          "hint": "Le premier dev du SaaS, avec ses forces et ses manies."
+        },
+        "name": {
+          "title": "Comment s’appelle ton SaaS ?",
+          "hint": "Le nom de ta startup sur les factures de tes clients."
+        }
+      },
+      "ai": {
+        "theme": {
+          "title": "Ton IA s’attaque à quel domaine ?",
+          "hint": "Le domaine change les données à traiter et la confiance du public."
+        },
+        "audience": {
+          "title": "Qui utilise ton IA ?",
+          "hint": "Le grand public, des entreprises, ou des experts exigeants."
+        },
+        "pricing": {
+          "title": "Comment ton IA est-elle payée ?",
+          "hint": "Gratuite avec pubs, crédits, abonnement ou licence entreprise."
+        },
+        "strategy": {
+          "title": "Quelle stratégie pour ton IA ?",
+          "hint": "Sortir des modèles vite, tenir les coûts, ou viser des réponses fiables."
+        },
+        "stack": {
+          "title": "Quels choix techniques pour ton IA ?",
+          "hint": "Des modèles connus, récents ou à la pointe : dette, stabilité et buzz."
+        },
+        "firstHire": {
+          "title": "Qui rejoint le labo en premier ?",
+          "hint": "Ta première recrue au labo, avec ses forces et ses manies."
+        },
+        "name": {
+          "title": "Comment s’appelle ton labo ?",
+          "hint": "Le nom de ton labo d’IA, et de ton premier modèle."
+        }
+      }
+    },
+    "pricingByType": {
+      "app": {
+        "FREE_ADS": {
+          "name": "Gratuite avec pubs",
+          "pitch": "Tout le monde la télécharge, la pub paie un peu."
+        },
+        "FREEMIUM": {
+          "name": "Version premium",
+          "pitch": "Gratuite, avec des options payantes pour les fans."
+        },
+        "SUBSCRIPTION": {
+          "name": "Abonnement mensuel",
+          "pitch": "Un petit prix chaque mois : un revenu régulier."
+        },
+        "ONE_TIME": {
+          "name": "Payante sur le store",
+          "pitch": "On l’achète une fois : moins de téléchargements."
+        }
+      },
+      "game": {
+        "FREE_ADS": {
+          "name": "Free-to-play avec pubs",
+          "pitch": "Gratuit, une pub entre deux parties."
+        },
+        "FREEMIUM": {
+          "name": "Achats en jeu",
+          "pitch": "Gratuit, avec des tenues et des bonus à acheter."
+        },
+        "SUBSCRIPTION": {
+          "name": "Pass mensuel",
+          "pitch": "Un pass chaque mois pour le nouveau contenu."
+        },
+        "ONE_TIME": {
+          "name": "Jeu payant",
+          "pitch": "On achète le jeu une fois, comme en boutique."
+        }
+      },
+      "web": {
+        "FREE_ADS": {
+          "name": "Publicité",
+          "pitch": "Le site est gratuit, les annonceurs paient."
+        },
+        "FREEMIUM": {
+          "name": "Contenus premium",
+          "pitch": "Gratuit, avec des articles ou outils réservés."
+        },
+        "SUBSCRIPTION": {
+          "name": "Abonnement",
+          "pitch": "Les membres paient chaque mois."
+        },
+        "ONE_TIME": {
+          "name": "Commissions et ventes",
+          "pitch": "On gagne sur chaque achat fait sur le site."
+        }
+      },
+      "saas": {
+        "FREE_ADS": {
+          "name": "Gratuit, financé par la pub",
+          "pitch": "Rare en SaaS : beaucoup d’inscrits, peu de revenus."
+        },
+        "FREEMIUM": {
+          "name": "Version gratuite limitée",
+          "pitch": "Le plan gratuit attire, les équipes passent au payant."
+        },
+        "SUBSCRIPTION": {
+          "name": "Abonnement par siège",
+          "pitch": "Chaque utilisateur paie chaque mois."
+        },
+        "ONE_TIME": {
+          "name": "Licence à vie",
+          "pitch": "Le client paie une fois et installe chez lui."
+        }
+      },
+      "ai": {
+        "FREE_ADS": {
+          "name": "Gratuite avec pubs",
+          "pitch": "Tout le monde l’essaie, mais chaque réponse coûte des serveurs."
+        },
+        "FREEMIUM": {
+          "name": "Crédits gratuits puis payants",
+          "pitch": "Quelques requêtes offertes, les gros utilisateurs paient."
+        },
+        "SUBSCRIPTION": {
+          "name": "Abonnement pro",
+          "pitch": "Un forfait mensuel pour un usage illimité."
+        },
+        "ONE_TIME": {
+          "name": "Licence entreprise",
+          "pitch": "Une grosse licence vendue une fois à chaque client."
+        }
+      }
+    },
+    "strategyByType": {
+      "app": {
+        "growth": {
+          "name": "Mises à jour chaque semaine",
+          "pitch": "On sort vite, on teste tout : plus de fonctionnalités, et la dette suit."
+        },
+        "balanced": {
+          "name": "Rythme régulier",
+          "pitch": "Une mise à jour quand elle est prête : la façon de jouer habituelle."
+        },
+        "profit": {
+          "name": "Rentable vite",
+          "pitch": "Peu de dépenses, on monétise tôt, la croissance attend."
+        },
+        "quality": {
+          "name": "Note parfaite sur les stores",
+          "pitch": "Chaque version est soignée : moins de bugs, des avis 5 étoiles."
+        }
+      },
+      "game": {
+        "growth": {
+          "name": "Accès anticipé",
+          "pitch": "On sort tôt et on ajoute du contenu en continu : la dette s’accumule."
+        },
+        "balanced": {
+          "name": "Sortie maîtrisée",
+          "pitch": "Une date de sortie tenue sans folie : la façon de jouer habituelle."
+        },
+        "profit": {
+          "name": "Petit budget",
+          "pitch": "Un jeu court, peu d’équipe, chaque vente compte."
+        },
+        "quality": {
+          "name": "Polish jusqu’au bout",
+          "pitch": "On repousse la sortie s’il le faut : un jeu sans bug."
+        }
+      },
+      "web": {
+        "growth": {
+          "name": "Trafic à tout prix",
+          "pitch": "Beaucoup de pages, beaucoup de pub : on grossit, la dette suit."
+        },
+        "balanced": {
+          "name": "Équilibre",
+          "pitch": "Du trafic et du sérieux : la façon de jouer habituelle."
+        },
+        "profit": {
+          "name": "Rentabilité",
+          "pitch": "Peu de dépenses, chaque visiteur doit rapporter."
+        },
+        "quality": {
+          "name": "Site rapide et fiable",
+          "pitch": "Pages légères, zéro panne : un site qui tient."
+        }
+      },
+      "saas": {
+        "growth": {
+          "name": "Conquête du marché",
+          "pitch": "On signe tout le monde, on livre vite : la dette suit."
+        },
+        "balanced": {
+          "name": "Croissance saine",
+          "pitch": "Des clients et des comptes en ordre : la façon de jouer habituelle."
+        },
+        "profit": {
+          "name": "Rentable dès le départ",
+          "pitch": "Peu de dépenses, chaque contrat doit payer."
+        },
+        "quality": {
+          "name": "Fiabilité entreprise",
+          "pitch": "Disponibilité et sécurité d’abord : un logiciel qui tient."
+        }
+      },
+      "ai": {
+        "growth": {
+          "name": "Un modèle par mois",
+          "pitch": "On sort vite, on fait parler de soi : la dette suit."
+        },
+        "balanced": {
+          "name": "Équilibre",
+          "pitch": "Des sorties régulières, testées : la façon de jouer habituelle."
+        },
+        "profit": {
+          "name": "Coûts serveurs maîtrisés",
+          "pitch": "Chaque requête doit rapporter plus qu’elle ne coûte."
+        },
+        "quality": {
+          "name": "Réponses fiables",
+          "pitch": "Moins d’erreurs et d’hallucinations : une IA qui tient."
+        }
+      }
+    },
+    "themeByType": {
+      "app": {
+        "health": "Rendez-vous, rappels de médicaments : on y vient doucement, on y reste.",
+        "finance": "Budget et paiements dans la poche : on paie plus cher, la sécurité coûte.",
+        "education": "Révisions et quiz dans le métro : beaucoup d’élèves, de petits budgets.",
+        "food": "Livraison et recettes : ça se partage vite, ça se quitte vite.",
+        "travel": "Billets et cartes hors ligne : du rêve, des clients saisonniers.",
+        "green": "Empreinte carbone au quotidien : bonne presse, peu prêts à payer.",
+        "social": "Stories et groupes d’amis : viral, mais difficile à monétiser.",
+        "sport": "Séances et classements entre amis : une communauté fidèle."
+      },
+      "game": {
+        "health": "Un jeu de bien-être ou de rééducation : niche, mais fidèle.",
+        "finance": "Un jeu de gestion et de bourse : des joueurs qui calculent tout.",
+        "education": "Un jeu éducatif : les écoles achètent, les élèves jouent.",
+        "food": "Un jeu de cuisine en rush : facile à prendre, vite oublié.",
+        "travel": "Un jeu d’exploration du monde : de beaux décors à produire.",
+        "green": "Un jeu de ville écologique : bonne presse, petits budgets.",
+        "social": "Un jeu à jouer entre amis : viral, mais il faut des serveurs.",
+        "sport": "Un jeu de sport et de championnats : une communauté fidèle."
+      },
+      "web": {
+        "health": "Un site d’infos santé et de prise de rendez-vous : on y revient.",
+        "finance": "Un site de comparaison de banques et de crédits : annonceurs généreux.",
+        "education": "Des cours en ligne : beaucoup d’élèves, de petits budgets.",
+        "food": "Recettes et livraison : ça se partage vite, ça se quitte vite.",
+        "travel": "Un site de voyages et de bons plans : du trafic saisonnier.",
+        "green": "Un site d’occasion et de zéro déchet : bonne presse, petites marges.",
+        "social": "Un forum ou un réseau : viral, mais difficile à monétiser.",
+        "sport": "Résultats et matériel de sport : une communauté fidèle."
+      },
+      "saas": {
+        "health": "Un logiciel pour cabinets et cliniques : lent à vendre, fidèle.",
+        "finance": "Compta et paiements pour entreprises : on paie cher, la sécurité coûte.",
+        "education": "Un logiciel pour écoles et formateurs : beaucoup d’usagers, petits budgets.",
+        "food": "Caisse et commandes pour restaurants : vite adopté, vite quitté.",
+        "travel": "Réservations pour hôtels et agences : clients saisonniers.",
+        "green": "Bilan carbone pour entreprises : bonne presse, budgets serrés.",
+        "social": "Un outil de communauté pour marques : viral, difficile à vendre.",
+        "sport": "Gestion de clubs et de salles : une clientèle fidèle."
+      },
+      "ai": {
+        "health": "Une IA d’aide au diagnostic : données sensibles, confiance lente à gagner.",
+        "finance": "Une IA qui détecte la fraude : clients riches, sécurité coûteuse.",
+        "education": "Un prof particulier IA : beaucoup d’élèves, de petits budgets.",
+        "food": "Une IA de recettes et de menus : ça amuse, ça lasse vite.",
+        "travel": "Un agent de voyage IA : du rêve, des clients saisonniers.",
+        "green": "Une IA qui réduit la facture d’énergie : bonne presse.",
+        "social": "Une IA qui crée des posts et des avatars : viral, peu rentable.",
+        "sport": "Un coach sportif IA : une communauté fidèle."
+      }
+    },
+    "firstHireByType": {
+      "app": {
+        "SENIOR_BEARD": "A connu trois générations de téléphones : rien ne plante.",
+        "TEN_X": "Sort une fonctionnalité par jour, la dette suit.",
+        "RUSTACEAN": "Réécrit le cœur de l’app pour qu’elle ne plante jamais.",
+        "FULLSTACK": "Fait l’app et le serveur : le choix sûr pour lancer.",
+        "DESIGNER": "Des écrans que tout le monde comprend du premier coup.",
+        "PRODUCT_OWNER": "Sait ce que les utilisateurs veulent avant eux.",
+        "AI_AGENT": "Code jour et nuit, sans jamais dormir."
+      },
+      "game": {
+        "SENIOR_BEARD": "A sorti des jeux sur cassette : le moteur tient.",
+        "TEN_X": "Un niveau par nuit, et quelques bugs au réveil.",
+        "RUSTACEAN": "Un moteur rapide et sans fuite de mémoire.",
+        "FULLSTACK": "Gameplay, menus et serveurs : touche-à-tout.",
+        "DESIGNER": "Des personnages et des décors qui donnent envie de jouer.",
+        "PRODUCT_OWNER": "Game designer dans l’âme : sait ce qui rend un jeu fun.",
+        "AI_AGENT": "Génère des niveaux et des dialogues à la chaîne."
+      },
+      "web": {
+        "SENIOR_BEARD": "A connu le web des années 2000 : le site ne tombe jamais.",
+        "TEN_X": "Une page par heure, la dette suit.",
+        "RUSTACEAN": "Un serveur qui encaisse tous les pics de trafic.",
+        "FULLSTACK": "Le front, le back, la base : le choix sûr pour un site.",
+        "DESIGNER": "Des pages claires qui donnent envie de rester.",
+        "PRODUCT_OWNER": "Suit les chiffres de visite et tranche vite.",
+        "AI_AGENT": "Écrit des pages et des tests sans pause."
+      },
+      "saas": {
+        "SENIOR_BEARD": "Sait ce que les grands comptes exigent : rien ne casse.",
+        "TEN_X": "Livre les demandes des clients en un jour.",
+        "RUSTACEAN": "Une API rapide et sûre, prête pour la sécurité.",
+        "FULLSTACK": "Le tableau de bord et l’API : touche-à-tout.",
+        "DESIGNER": "Un logiciel métier que les clients aiment ouvrir.",
+        "PRODUCT_OWNER": "Parle aux clients et tient la feuille de route : le choix conseillé.",
+        "AI_AGENT": "Automatise le support et les tests."
+      },
+      "ai": {
+        "SENIOR_BEARD": "A entraîné des réseaux de neurones avant que ce soit à la mode.",
+        "TEN_X": "Un prototype par jour, des démos qui épatent.",
+        "RUSTACEAN": "Réduit le temps de réponse et la facture de serveurs.",
+        "FULLSTACK": "Branche le modèle à une vraie app.",
+        "DESIGNER": "Rend l’IA simple à utiliser pour tout le monde.",
+        "PRODUCT_OWNER": "Trouve le vrai problème que ton IA résout.",
+        "AI_AGENT": "Une IA qui code une IA : le choix évident ici."
+      }
+    }
   }
 }

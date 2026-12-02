@@ -9,6 +9,7 @@ import {
   CLIENTS,
   contractMonthly,
   difficultyOf,
+  projectProfileOfSeed,
   type ClientContract,
   type ClientNeed,
   type ClientOffer,
@@ -17,7 +18,7 @@ import {
   type Phase,
 } from '@oss/shared';
 import { addGauge, addMoney, addUsers, moneyText, notify, text, type SimContext } from './helpers';
-import { Rng } from './rng';
+import { sideRng, type Rng } from './rng';
 
 /*
  * Clients B2B (constantes et règles dans `shared/sim/clients.ts`) : offres tirées à chaque
@@ -35,7 +36,7 @@ const POINTS_SCALE: Record<Phase, number> = {
 
 /** Générateur des offres du sprint : il ne touche jamais celui de la partie. */
 function clientRng(state: GameState): Rng {
-  return Rng.fromSeed(`${state.seed}#clients#${state.sprint}`);
+  return sideRng(state.seed, 'clients', state.sprint);
 }
 
 /** Contrats pas encore livrés. */
@@ -50,7 +51,12 @@ export function freeClientSlots(state: GameState): number {
 
 /** Ce que paient les clients chaque mois (forfaits et maintenance). */
 export function clientsMonthly(state: GameState): number {
-  return state.clients.contracts.reduce((total, contract) => total + contractMonthly(contract), 0);
+  const total = state.clients.contracts.reduce(
+    (sum, contract) => sum + contractMonthly(contract),
+    0,
+  );
+  // Le produit choisi au départ : un SaaS B2B tire plus de ses contrats qu'un jeu vidéo.
+  return total * projectProfileOfSeed(state.seed).b2b;
 }
 
 /** Forfaits des clients pour `days` jours (plus maigres en Hardcore, comme les revenus). */

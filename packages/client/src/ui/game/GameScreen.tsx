@@ -1,10 +1,13 @@
 import { useEffect } from 'react';
+import { modeRules, type Speed } from '@oss/shared';
+import { PREMISES_ROOMS } from '../premises/Premises';
 import { useTranslation } from 'react-i18next';
 import { BuildMode } from '../build/BuildMode';
 import { CareerPanel } from '../career/CareerPanel';
 import { SelectionBar } from '../build/SelectionBar';
 import { Dashboard } from '../dashboard/Dashboard';
 import { Kanban } from '../kanban/Kanban';
+import { PanelIcon } from '../components/icons';
 import { Credits } from '../settings/Credits';
 import { Leaderboard } from '../meta/Leaderboard';
 import { SaveSlots } from '../menu/SaveSlots';
@@ -21,6 +24,7 @@ import { MeetingRoom } from '../meetings/MeetingRoom';
 import { TicketApp } from '../meetings/TicketApp';
 import { Pets } from '../pets/Pets';
 import { Lobby } from '../lobby/Lobby';
+import { Premises } from '../premises/Premises';
 import { ServerRoom } from '../servers/ServerRoom';
 import { Cleaning } from '../cleaning/Cleaning';
 import { Business } from '../business/Business';
@@ -32,16 +36,7 @@ import { CampaignPanel } from '../story/CampaignPanel';
 import { ResearchPanel } from '../story/ResearchPanel';
 import { MarketPanel } from '../story/MarketPanel';
 import { MissionPanel } from '../story/MissionPanel';
-import {
-  ActionBar,
-  Alerts,
-  PANEL_ICONS,
-  Clock,
-  Company,
-  Gauges,
-  StepControls,
-  SystemButtons,
-} from './Hud';
+import { ActionBar, Alerts, Clock, Company, Gauges, StepControls, SystemButtons } from './Hud';
 import { Scene } from './Scene';
 import { Sheet } from './Sheet';
 import { StageScreens, stageScreen } from './StageScreens';
@@ -68,6 +63,8 @@ function PanelContent({ panel, view }: { panel: PanelId; view: GameView }) {
       return <Pets view={view} />;
     case 'servers':
       return <ServerRoom view={view} />;
+    case 'premises':
+      return <Premises />;
     case 'lobby':
       return <Lobby view={view} />;
     case 'cleaning':
@@ -118,8 +115,9 @@ const ARROWS: Record<string, readonly [number, number]> = {
 };
 
 /**
- * Raccourcis clavier globaux : Échap, espace (pause), B (construction) et, objet en main,
- * R (tourner), flèches (déplacer l'aperçu d'une demi-case), Entrée (poser).
+ * Raccourcis clavier globaux : Échap, espace (pause), 1, 2 et 4 (vitesse), B (construction),
+ * K (Kanban), T (équipe) et, objet en main, R (tourner), flèches (déplacer l'aperçu d'une
+ * demi-case), Entrée (poser). La liste est reprise dans les options (`ShortcutList`).
  */
 function useShortcuts() {
   useEffect(() => {
@@ -135,6 +133,9 @@ function useShortcuts() {
         else if (game.build) game.exitBuild();
         else if (game.panel) game.openPanel(null);
         else game.select(null);
+      } else if (game.build && key === 'z' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        void game.undoBuild();
       } else if (game.build?.kind && key === 'r') {
         game.rotateBuild();
       } else if (game.build?.kind && arrow && game.build.cell) {
@@ -150,9 +151,21 @@ function useShortcuts() {
         if (game.build) game.exitBuild();
         else game.enterBuild();
       } else if (
+        ['1', '2', '4'].includes(event.key) &&
+        !game.build &&
+        !game.panel &&
+        game.view?.step === 'EXECUTION' &&
+        // Une carte ou une demande d'augmentation garde ses propres touches 1 et 2.
+        stageScreen(game.view) === null
+      ) {
+        void game.dispatch({ type: 'setSpeed', speed: Number(event.key) as Speed });
+      } else if ((key === 'k' || key === 't') && !game.build && game.view) {
+        const panel = key === 'k' ? 'kanban' : 'team';
+        game.openPanel(game.panel === panel ? null : panel);
+      } else if (
         event.key === ' ' &&
         game.view?.step === 'EXECUTION' &&
-        game.view.mode !== 'HARDCORE' &&
+        modeRules(game.view.mode).canPause &&
         // Une carte ouverte tient déjà le temps en pause jusqu'à la réponse.
         !game.view.event &&
         target?.tagName !== 'BUTTON'
@@ -267,8 +280,11 @@ export function GameScreen() {
       {panel && (
         <Sheet
           title={t(`panels.${panel}`)}
-          icon={PANEL_ICONS[panel]}
+          icon={<PanelIcon id={panel} />}
           onClose={() => openPanel(null)}
+          {...((PREMISES_ROOMS as readonly string[]).includes(panel)
+            ? { onBack: () => openPanel('premises'), backLabel: t('premises.back') }
+            : {})}
         >
           <PanelContent panel={panel} view={view} />
         </Sheet>

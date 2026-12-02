@@ -20,10 +20,12 @@
     "balance:campaign": "tsx scripts/campaign-check.ts"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@oss/shared": "workspace:*",
     "howler": "^2.2.4",
     "i18next": "^26.4.2",
     "i18next-browser-languagedetector": "^8.2.1",
+    "lucide-react": "1.73.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-i18next": "^17.0.15",

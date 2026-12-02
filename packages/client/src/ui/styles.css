@@ -1,27 +1,108 @@
 /*
- * Styles de base. Palette contrastée (WCAG AA), cibles tactiles de 44 px minimum,
- * mise en page fluide de 320 px à l'écran large.
+ * Styles de base et design tokens de la direction « Bureau de nuit » (refonte UX/UI, 2026-12).
+ * Toute couleur, taille de texte, rayon ou ombre de l'interface vient d'ici : ne pas écrire de
+ * valeur en dur dans les autres fichiers CSS (voir docs/dev/conventions.md, « Design tokens »).
+ * Palette contrastée (WCAG AA), cibles tactiles de 44 px minimum, mise en page fluide de 320 px
+ * à l'écran large.
  */
 :root {
+  /* Surfaces : du fond de la scène vers les éléments posés dessus. */
   --bg: #1b1f2e;
   --bg-elevated: #262b3f;
+  --surface-hover: rgb(255 255 255 / 6%);
+  --surface-glass: rgb(20 24 38 / 90%);
+
+  /* Texte. --text-subtle reste au-dessus de 4,5:1 sur --bg-elevated. */
   --text: #f4f1ea;
   --text-muted: #c4c0b6;
-  --accent: #f5b942;
-  --accent-text: #1b1f2e;
-  --danger: #ff8a80;
+  --text-subtle: #a19d94;
   --border: #4a5170;
+
+  /* Accent ambre : actions principales, sélection, focus. */
+  --accent: #f5b942;
+  --accent-hover: #ffc95c;
+  --accent-text: var(--ink);
+  --accent-edge: #a8761c;
+  --accent-soft: rgb(245 185 66 / 14%);
+
+  /* Couleurs de sens (remplacées par la palette daltonienne plus bas). */
+  --good: #7ddc98;
+  --good-strong: #4caf6e;
+  --good-solid: #2e6b45;
+  --danger: #ff8a80;
+  --danger-strong: #e0584a;
+  --danger-solid: #b3261e;
+  --info: #6cc4ff;
+  --info-solid: #2f5f9e;
+  --on-solid: #fff;
+
+  /* Teintes de catégorie (modes, métiers, jauges, légendes) : décoratives, jamais seules porteuses de sens. */
+  --hue-amber: var(--accent);
+  --hue-yellow: #ffd966;
+  --hue-orange: #ff9f5a;
+  --hue-coral: #ff8a70;
+  --hue-pink: #ff9ecf;
+  --hue-violet: #c58bff;
+  --hue-blue: var(--info);
+  --hue-blue-deep: #4f7fd9;
+  --hue-teal: #5fd4c4;
+  --hue-green: #7bd88f;
+  --hue-brown: #d39a6a;
+
+  /* Papier : bulles de pensée et post-it posés sur la scène. */
+  --paper: #fffdf7;
+  --ink: var(--bg);
+
+  /* Typographie : une police de titre (Bricolage Grotesque, hébergée dans le jeu) et la police
+     système pour le texte courant. Échelle de 10 tailles, en rem pour suivre la taille du texte
+     choisie dans les options (--font-scale). */
+  --font-display: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.75rem;
+  --text-4xl: 2rem;
+
+  /* Espacements (multiples de 4 px). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Rayons : plus l'élément est grand, plus l'angle est rond. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
   --radius: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Élévation. */
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / 25%);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 40%);
+  --shadow-xl: 0 18px 48px rgb(0 0 0 / 45%);
+  /* Bord de touche de clavier : la signature des boutons du jeu. */
+  --key-edge: 0 3px 0 var(--accent-edge);
+
+  /* Mouvement. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 120ms;
+
   --touch: 44px;
   --font-scale: 1;
 
   color-scheme: dark;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  font-family: var(--font-body);
   font-size: calc(16px * var(--font-scale));
   line-height: 1.5;
   color: var(--text);
@@ -30,6 +111,12 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* Palette pour daltoniens (deutéranopie, protanopie) : bleu et orange au lieu de vert et rouge. */
+:root[data-palette='colorblind'] {
+  --good: #5aa9ff;
+  --danger: #ffa94d;
 }
 
 html,
@@ -45,10 +132,21 @@ body {
   overflow-x: hidden;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
 h1 {
   margin: 0;
   font-size: clamp(1.75rem, 6vw, 3rem);
-  line-height: 1.1;
+  font-weight: 800;
+  line-height: 1.05;
   color: var(--accent);
 }
 
@@ -61,8 +159,8 @@ h1 {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem;
+  gap: var(--space-3);
+  padding: var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-elevated);
@@ -72,13 +170,13 @@ h1 {
 form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 label {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-1);
   font-weight: 600;
 }
 
@@ -89,12 +187,19 @@ small {
 
 input {
   min-height: var(--touch);
-  padding: 0 0.75rem;
+  padding: 0 var(--space-3);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--bg);
   color: var(--text);
   font: inherit;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--text-subtle);
 }
 
 button,
@@ -104,15 +209,30 @@ button,
   justify-content: center;
   min-height: var(--touch);
   min-width: var(--touch);
-  padding: 0 1rem;
+  padding: 0 var(--space-4);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--text);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+button:not(:disabled):hover,
+.button:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--text-subtle);
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px);
 }
 
 button:disabled {
@@ -120,15 +240,34 @@ button:disabled {
   cursor: not-allowed;
 }
 
-button.primary {
+/* Bouton principal en touche de clavier : bord ambre foncé dessous, qui s'enfonce au clic. */
+button.primary,
+.button.primary {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-text);
+  box-shadow: var(--key-edge);
+}
+
+button.primary:not(:disabled):hover,
+.button.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+button.primary:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--accent-edge);
+}
+
+button.danger {
+  border-color: var(--danger-strong);
+  color: var(--danger);
 }
 
 .button.github {
-  background: #f4f1ea;
-  color: #1b1f2e;
+  background: var(--text);
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -139,17 +278,26 @@ button.primary {
 .tabs,
 .language-switcher {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .tabs button {
   flex: 1;
 }
 
+/* Élément choisi (onglet, bouton bascule) : fond ambre léger et bord ambre, comme les cartes
+   cochées de l'assistant « Créer ton projet ». */
 [aria-selected='true'],
 [aria-pressed='true'] {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+button[aria-selected='true']:not(:disabled):hover,
+button[aria-pressed='true']:not(:disabled):hover {
+  background: rgb(245 185 66 / 22%);
+  border-color: var(--accent);
 }
 
 .error {
@@ -165,19 +313,26 @@ button.primary {
 
 .welcome {
   margin: 0;
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
   font-weight: 700;
 }
 
 .badge {
   align-self: flex-start;
   margin: 0;
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--accent-text);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   font-weight: 700;
+}
+
+/* Icône dessinée (Lucide) : décorative, ne rétrécit pas dans un bouton. */
+.ui-icon {
+  display: block;
+  flex: none;
 }
 
 .visually-hidden {
@@ -196,4 +351,34 @@ button.primary {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Même effet quand le joueur coche « Réduire les animations » dans les options. */
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Barre de progression native, aux couleurs du jeu (piste sombre, remplissage ambre). */
+progress {
+  appearance: none;
+  height: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+progress::-moz-progress-bar {
+  background: var(--accent);
 }

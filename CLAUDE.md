@@ -32,7 +32,7 @@ attente, journal récent, règles de Thomas).
 | Interface : HUD, menus, options, mise à jour PWA, back-office | [`docs/etat/interface.md`](docs/etat/interface.md) + [`docs/architecture/back-office.md`](docs/architecture/back-office.md) |
 | Serveur, base Supabase, déploiement, reste à faire, développement local | [`docs/etat/serveur.md`](docs/etat/serveur.md) + [`README.md`](README.md) (Déploiement) |
 | Conventions techniques (graines à part, champs d'état, demi-case, R&D…) et pièges connus | [`docs/dev/conventions.md`](docs/dev/conventions.md) — **à lire avant tout code de simulation** |
-| Installer, lancer, où sont les choses | [`docs/dev/installer.md`](docs/dev/installer.md), [`ARBORESCENCE.md`](ARBORESCENCE.md) |
+| Installer, lancer, où sont les choses | [`docs/dev/installer.md`](docs/dev/installer.md), [`ARBORESCENCE.md`](ARBORESCENCE.md) ; coffre Obsidian : `python3 scripts/obsidian-vault.py` |
 | Équilibrage (`pnpm balance`) | [`docs/balance.md`](docs/balance.md) |
 | Anciennes passations, historique des PR | [`docs/historique.md`](docs/historique.md) |
 | Archives : partage du travail du 2 novembre, proposition Histoire / arbres | [`docs/PASSATION-THOMAS.md`](docs/PASSATION-THOMAS.md), [`docs/proposition-mode-histoire.md`](docs/proposition-mode-histoire.md) |

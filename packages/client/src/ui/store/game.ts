@@ -11,6 +11,9 @@ import {
   isoDate,
   utcDate,
   careerSeed,
+  PROJECT_MODES,
+  projectSeed,
+  type Project,
   type CareerLegendId,
   type StoryStart,
   type StoryRewardId,
@@ -37,6 +40,7 @@ import type { GameSource } from '../../view/source';
 import type {
   CommandResult,
   GameCommand,
+  ItemHost,
   GameNotification,
   GameView,
   PlacedItemView,
@@ -51,6 +55,8 @@ export const PANELS = [
   'hiring',
   'group',
   'meetings',
+  /** Locaux : sommaire du hall, des serveurs, du ménage, des chats et des abonnements. */
+  'premises',
   /** Appli de tickets « Kanbanana » de la salle de réunion (ouverte depuis le Daily). */
   'tickets',
   'pets',
@@ -83,6 +89,21 @@ export type PanelId = (typeof PANELS)[number];
  *   `cell` (souris, doigt ou flèches du clavier). Après une pose, l'objet reste en main pour
  *   en poser d'autres, jusqu'à « Annuler » ou « Terminer ».
  */
+/**
+ * Dernière action du mode construction, annulable par Ctrl+Z : un déplacement se défait en
+ * reposant l'objet à son ancienne place ; une pose range l'objet dans l'inventaire (il reste
+ * acheté, on peut le reposer gratuitement).
+ */
+export type BuildUndo =
+  | { readonly kind: 'move'; readonly command: GameCommand }
+  | {
+      readonly kind: 'place';
+      readonly item: string;
+      readonly x: number;
+      readonly z: number;
+      readonly host: ItemHost | null;
+    };
+
 export interface BuildState {
   readonly kind: string | null;
   readonly rotation: Rotation;
@@ -214,6 +235,10 @@ export interface StartOptions {
   legend?: CareerLegendId;
   /** Mode Histoire : la mission à jouer. */
   mission?: StoryStart;
+  /** Projet choisi au départ (produit, thème, public…), écrit dans la graine. */
+  project?: Project;
+  /** Nom de la startup choisi par le joueur. */
+  companyName?: string;
   /** Source déjà prête (tests). */
   source?: GameSource;
   /** Reprendre une sauvegarde. */
@@ -245,6 +270,7 @@ interface GameStore {
   panel: PanelId | null;
   selected: PickTarget | null;
   build: BuildState | null;
+  buildUndo: BuildUndo | null;
   toast: Toast | null;
   fps: number;
   /** Pseudo du joueur dont on regarde le replay (null pour une partie jouée). */
@@ -279,6 +305,8 @@ interface GameStore {
    * acheté reste en main (pose en série) ; un objet déplacé ramène au catalogue.
    */
   placeAt(cell?: Cell): Promise<boolean>;
+  /** Annule la dernière pose ou le dernier déplacement (Ctrl+Z en construction). */
+  undoBuild(): Promise<void>;
   notify(key: string, tone?: Toast['tone'], params?: Toast['params']): void;
   setFps(fps: number): void;
   setTeamFilters(filters: TeamFilters): void;
@@ -342,7 +370,9 @@ async function createSource(options: StartOptions): Promise<GameSource> {
       ? await todaySeed()
       : mode === 'CAREER'
         ? careerSeed(options.legend ?? 'pepin', randomSeed())
-        : randomSeed());
+        : options.project && PROJECT_MODES.includes(mode)
+          ? projectSeed(options.project, randomSeed())
+          : randomSeed());
   const set = await cardsModule.currentCards();
   // Récompenses du mode Histoire : seulement dans les modes qui les acceptent.
   const unlocks = UNLOCK_MODES.includes(mode) ? await storyProgress.unlocks().catch(() => []) : [];
@@ -352,10 +382,14 @@ async function createSource(options: StartOptions): Promise<GameSource> {
       mode,
       ...(mode === 'STORY' && options.mission ? { mission: options.mission } : {}),
       ...(unlocks.length > 0 ? { unlocks } : {}),
+      ...(options.companyName ? { companyName: options.companyName } : {}),
     },
     { cards: set.cards, cardsVersion: set.version },
   );
 }
+
+/** Une pose est-elle en cours d'envoi à la simulation ? (voir `placeAt`) */
+let placing = false;
 
 export const useGame = create<GameStore>((set, get) => ({
   source: null,
@@ -364,6 +398,7 @@ export const useGame = create<GameStore>((set, get) => ({
   panel: null,
   selected: null,
   build: null,
+  buildUndo: null,
   toast: null,
   fps: 0,
   replayOf: null,
@@ -451,7 +486,28 @@ export const useGame = create<GameStore>((set, get) => ({
   },
 
   exitBuild() {
-    set({ build: null, selected: null });
+    set({ build: null, selected: null, buildUndo: null });
+  },
+
+  async undoBuild() {
+    const { buildUndo: undo, view, dispatch, notify } = get();
+    if (!undo || !view) return;
+    set({ buildUndo: null });
+    let command: GameCommand | null = undo.kind === 'move' ? undo.command : null;
+    if (undo.kind === 'place') {
+      const { host } = undo;
+      const placed = view.items.find(
+        (item) =>
+          item.kind === undo.item &&
+          (host
+            ? item.host?.id === host.id && item.host?.slot === host.slot
+            : !item.host && item.x === undo.x && item.z === undo.z),
+      );
+      command = placed ? { type: 'storeItem', itemId: placed.id } : null;
+    }
+    if (!command) return;
+    const result = await dispatch(command);
+    if (result.ok) notify(undo.kind === 'move' ? 'build.undoMove' : 'build.undoPlace', 'info');
   },
 
   pickItem(kind) {
@@ -542,6 +598,9 @@ export const useGame = create<GameStore>((set, get) => ({
   },
 
   async placeAt(target) {
+    // Un seul envoi à la fois : un double-clic partirait de l'ancien instantané (case encore
+    // libre, stock et trésorerie d'avant) et finirait en erreur ou en double pose.
+    if (placing) return false;
     const { build, view, dispatch, notify } = get();
     const cell = target ?? build?.cell;
     if (!build?.kind || !view || !cell) return false;
@@ -611,8 +670,33 @@ export const useGame = create<GameStore>((set, get) => ({
               rotation: build.rotation,
               color: build.color,
             };
-    const result = await dispatch(command);
+    const before = moving ? view.items.find((item) => item.id === moving) : undefined;
+    placing = true;
+    const result = await dispatch(command).finally(() => {
+      placing = false;
+    });
     if (!result.ok) return false;
+    set({
+      buildUndo: before
+        ? {
+            kind: 'move',
+            command: before.host
+              ? {
+                  type: 'moveAccessory',
+                  itemId: before.id,
+                  host: before.host,
+                  rotation: before.rotation,
+                }
+              : {
+                  type: 'moveItem',
+                  itemId: before.id,
+                  x: before.x,
+                  z: before.z,
+                  rotation: before.rotation,
+                },
+          }
+        : { kind: 'place', item: build.kind, x: cell.x, z: cell.z, host },
+    });
     const name = localized(def.name, i18n.language);
     notify(moving ? 'build.moved' : 'build.placed', 'success', { item: name });
     if (!get().build) return true; // on a quitté la construction entre-temps

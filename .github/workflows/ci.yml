@@ -30,9 +30,9 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U oss" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -48,7 +48,8 @@ jobs:
 
   e2e:
     name: Tests end-to-end (Playwright)
-    runs-on: ubuntu-latest
+    # Playwright 1.56 ne s'installe pas sur ubuntu-latest (26.04) : on reste sur la 24.04.
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16-alpine
@@ -60,9 +61,9 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U oss" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: pnpm

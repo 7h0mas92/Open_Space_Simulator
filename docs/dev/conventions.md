@@ -39,7 +39,23 @@ Les plus importantes ; le détail est dans `docs/etat/` et le README.
   (`GridPositionSchema`). Murs fins et fenêtres restent entiers (`snapsToHalf`, `canPlace`). Pour
   une emprise, utiliser `itemBounds` (bords) ou `itemCells` (cases chevauchées) de `ai/grid.ts`,
   jamais `x + dx` sur des entiers ; un mur fin ne compte que par son trait (`segmentCrosses`).
-- **Nouveau mode de jeu** : l'ajouter à `GAME_MODES`, à l'enum Prisma `GameMode` (migration
+- **Règles d'un mode** (pause, cartes qui arrêtent le temps, construction, guide, compétences,
+  récompenses Histoire, menu) : toujours via `modeRules(mode)` / `MODE_RULES` (`shared/game.ts`),
+  jamais `mode === 'HARDCORE'`.
+- **Graine annexe** : toujours `sideRng(state.seed, '<flux>', …)` avec un flux de `SIDE_STREAMS`
+  (`simulation/rng.ts`), jamais une graine écrite à la main.
+- **Projet de la partie** (produit et thème, `shared/sim/project.ts`) : écrit dans la graine
+  (`project:<type>-<thème>:…`), lu par `projectOfSeed` / `projectProfileOfSeed`. Tout nouvel effet
+  passe par `ProjectProfile` (1 ou 0 sans projet) pour garder les parties sans projet identiques au
+  bit près. Les modes qui proposent le choix sont dans `PROJECT_MODES` (jamais le Daily).
+  Format : `project:<type>-<thème>-<5 lettres>:…` (public, modèle, stratégie, technique, premier
+  dev ; l'ancien format sans lettres se lit avec les choix par défaut, tous neutres), suivi de
+  deux chiffres : index du choix propre au produit (`PROJECT_FOCUSES[type]`) et du canal
+  (`PROJECT_CHANNELS[type]`). L'option 0 de chaque liste est la référence (`{}`) ; **ne jamais
+  réordonner ces listes** (ajouter en fin seulement), sinon les anciennes graines changent. Graine
+  ≤ 64 caractères. Le nom choisi n'est pas dans la graine mais dans `state.companyName`
+  (nullable, défaut `null`) : la vue l'affiche, les classements gardent le nom tiré de la graine.
+- **Nouveau mode de jeu** : l'ajouter à `GAME_MODES` et à `MODE_RULES`, à l'enum Prisma `GameMode` (migration
   `ALTER TYPE`), à `MODE_ICONS`, à `ALL_BUT` de `lessons.ts` (avec ses étapes `rules`) et au
   test des onglets du classement. Un réglage propre à une partie peut s'écrire dans la graine
   (comme `career:<légende>:<graine>`) : le rejeu serveur le retrouve sans changer l'API.
@@ -57,6 +73,21 @@ Les plus importantes ; le détail est dans `docs/etat/` et le README.
   lirait ; `tests/rls.test.ts` échoue sinon. Ne jamais modifier une migration déjà appliquée
   (somme de contrôle dans `_prisma_migrations`).
 - **Textes** : toujours en FR et EN (`packages/client/src/i18n/fr.json`, `en.json`).
+- **Design tokens (refonte UX/UI, décembre 2026)** : couleurs, tailles de texte, rayons, ombres,
+  espacements et durées sont des variables CSS définies une seule fois dans
+  `packages/client/src/ui/styles.css` (direction « Bureau de nuit » : bleu nuit et ambre). Ne plus
+  écrire de couleur en hexadécimal ni de `font-size` en rem dans les autres fichiers CSS : utiliser
+  `var(--text-md)`, `var(--radius-md)`, `var(--good)`, `var(--hue-violet)`… Les couleurs de sens
+  (`--good`, `--danger`, `--info`) changent avec la palette daltonienne, les teintes `--hue-*`
+  servent aux catégories (modes, métiers, jauges) et ne doivent jamais porter seules une
+  information. Titres (`h1` à `h3`) en Bricolage Grotesque (`--font-display`, police hébergée via
+  `@fontsource-variable`, marche hors ligne). Bouton principal en « touche de clavier »
+  (`button.primary` : bord `--key-edge` qui s'enfonce au clic). Exception : l'appli Kanbanana garde
+  son thème clair entre les commentaires `tokens:keep-start` et `tokens:keep-end` de `game.css`.
+- **Icônes de l'interface** : les boutons (HUD, dock, en-tête de panneau) utilisent les icônes
+  Lucide de `packages/client/src/ui/components/icons.tsx` (`PanelIcon`, `GaugeIcon`), toujours
+  décoratives (`aria-hidden`, le bouton porte son libellé). Un nouveau panneau ajoute son icône
+  dans `PANEL_LUCIDE`. Les emojis restent pour les contenus (cartes, événements, personnages).
 - **Versions figées** : TypeScript 6.0, Prisma 7.10 (`@prisma/adapter-pg`), Zod 4, Fastify 5,
   Vite 8, Vitest 5, Playwright 1.56.1, Node 22, pnpm 10.28, PostgreSQL 16.
 

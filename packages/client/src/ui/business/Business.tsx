@@ -1,4 +1,5 @@
 import {
+  CLIENT_NEED_INFO,
   PRICE_TIERS,
   PRICING_MODEL_INFO,
   PRICING_MODELS,
@@ -46,14 +47,33 @@ function delta(factor: number, language: string): string {
   }).format(percent / 100);
 }
 
+const BUSINESS_TABS = ['pricing', 'clients', 'support'] as const;
+type BusinessTab = (typeof BUSINESS_TABS)[number];
+
+/** Business en trois onglets (prix, clients, support) pour ne pas tout afficher d'un coup. */
 export function Business({ view }: { view: GameView }) {
   const { t } = useTranslation();
+  const [tab, setTab] = useState<BusinessTab>('pricing');
   return (
     <div className="business-panel">
       <p className="hint">{t('business.intro')}</p>
-      <Pricing view={view} />
-      <Support view={view} />
-      <Clients view={view} />
+      <div className="segmented panel-tabs" role="tablist" aria-label={t('panels.business')}>
+        {BUSINESS_TABS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            data-testid={`business-tab-${id}`}
+            onClick={() => setTab(id)}
+          >
+            {t(`business.tabs.${id}`)}
+          </button>
+        ))}
+      </div>
+      {tab === 'pricing' && <Pricing view={view} />}
+      {tab === 'clients' && <Clients view={view} />}
+      {tab === 'support' && <Support view={view} />}
     </div>
   );
 }
@@ -207,8 +227,6 @@ function Preview({ choice }: { choice: PricingChoiceView }) {
   );
 }
 
-const NEED_ICONS = { FEATURE: '✨', INFRA: '🏗️', BUGFIX: '🐛' } as const;
-
 /** Clients B2B : contrats en cours, puis offres à signer. */
 function Clients({ view }: { view: GameView }) {
   const { t, i18n } = useTranslation();
@@ -270,13 +288,16 @@ function DealHeader({ deal }: { deal: ClientDealView }) {
           {localized(deal.sector, i18n.language)} · {t(`business.clients.sizes.${deal.size}`)}
         </span>
       </h4>
-      <p className="client-need">
-        <span aria-hidden="true">{NEED_ICONS[deal.need]} </span>
+      <p className="client-need" title={localized(CLIENT_NEED_INFO[deal.need].ask, i18n.language)}>
+        <span aria-hidden="true">{CLIENT_NEED_INFO[deal.need].icon} </span>
         {t('business.clients.need', {
           count: deal.points,
           type: t(`business.clients.needs.${deal.need}`),
           sprints: deal.sprints,
         })}
+        <span className="hint">
+          {deal.company} {localized(CLIENT_NEED_INFO[deal.need].ask, i18n.language)}
+        </span>
       </p>
     </>
   );
