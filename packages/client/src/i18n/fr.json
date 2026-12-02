@@ -827,7 +827,7 @@
     "title": "Crédits",
     "kenney": "Modèles 3D : Kenney (kenney.nl), packs Furniture Kit et Blocky Characters, licence CC0.",
     "music": "Musiques : compositions originales de l’équipe du projet (tycoon au menu, tycoon 1 en planification, Détente pendant les sprints, aria math en levée de fonds et à la fin), propriété de leur auteur.",
-    "three": "Rendu : Three.js. Interface : React. Traductions : i18next.",
+    "three": "Rendu : Three.js. Interface : React. Traductions : i18next. Police des titres : Bricolage Grotesque (Atelier Triay), licence SIL Open Font License 1.1.",
     "missing": "Assets absents des packs, remplacés par des formes Three.js ou du CSS :",
     "missingItems": {
       "babyfoot": "Babyfoot : caisse en bois, terrain tracé, 8 barres de joueurs, poignées, balle et compteurs",

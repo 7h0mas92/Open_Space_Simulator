@@ -827,7 +827,7 @@
     "title": "Credits",
     "kenney": "3D models: Kenney (kenney.nl), Furniture Kit and Blocky Characters packs, CC0 license.",
     "music": "Music: original tracks by the project team (tycoon in the menu, tycoon 1 while planning, Détente during sprints, aria math for fundraising and the ending), owned by their author.",
-    "three": "Rendering: Three.js. UI: React. Translations: i18next.",
+    "three": "Rendering: Three.js. UI: React. Translations: i18next. Heading font: Bricolage Grotesque (Atelier Triay), SIL Open Font License 1.1.",
     "missing": "Assets missing from the packs, replaced by Three.js shapes or CSS:",
     "missingItems": {
       "babyfoot": "Table football: wooden case, marked pitch, 8 player rods, handles, ball and score counters",
