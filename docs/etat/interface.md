@@ -47,3 +47,10 @@
   ombres, espacements, durées), plus aucune couleur codée en dur hors appli Kanbanana ; titres en
   Bricolage Grotesque hébergée dans le jeu ; boutons avec survol, bouton principal en touche de
   clavier ; élément choisi (onglet, bascule) en fond ambre léger comme l'assistant de projet.
+- Refonte UX/UI, étape 2 (HUD) : icônes dessinées Lucide (`ui/components/icons.tsx`, `PanelIcon`,
+  `GaugeIcon`) pour les boutons du HUD, du dock, l'en-tête des panneaux et les tuiles de Locaux,
+  identiques sur tous les appareils (les emojis restent dans les contenus). Nom de la startup en
+  tête du HUD, phase et projet dessous. Téléphone : les six jauges sur une ligne, bande du haut
+  de 220 à 174 px. Trésorerie mise en avant. Aucun libellé coupé de 375 à 1440 px : deux lignes
+  de 1024 à 1279 px, une bande sans noms de jauges de 1280 à 1439 px, avec noms dès 1440 px.
+  Boutons système en deux groupes (suivi, puis sauvegardes, classements, options).

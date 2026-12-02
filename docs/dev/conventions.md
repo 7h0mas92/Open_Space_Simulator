@@ -81,6 +81,10 @@ Les plus importantes ; le détail est dans `docs/etat/` et le README.
   `@fontsource-variable`, marche hors ligne). Bouton principal en « touche de clavier »
   (`button.primary` : bord `--key-edge` qui s'enfonce au clic). Exception : l'appli Kanbanana garde
   son thème clair entre les commentaires `tokens:keep-start` et `tokens:keep-end` de `game.css`.
+- **Icônes de l'interface** : les boutons (HUD, dock, en-tête de panneau) utilisent les icônes
+  Lucide de `packages/client/src/ui/components/icons.tsx` (`PanelIcon`, `GaugeIcon`), toujours
+  décoratives (`aria-hidden`, le bouton porte son libellé). Un nouveau panneau ajoute son icône
+  dans `PANEL_LUCIDE`. Les emojis restent pour les contenus (cartes, événements, personnages).
 - **Versions figées** : TypeScript 6.0, Prisma 7.10 (`@prisma/adapter-pg`), Zod 4, Fastify 5,
   Vite 8, Vitest 5, Playwright 1.56.1, Node 22, pnpm 10.28, PostgreSQL 16.
 

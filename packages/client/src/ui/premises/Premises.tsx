@@ -4,7 +4,7 @@
  * construction ou la barre du haut. Chaque ligne ouvre le panneau détaillé.
  */
 import { useTranslation } from 'react-i18next';
-import { PANEL_ICONS } from '../game/Hud';
+import { PanelIcon } from '../components/icons';
 import { useGame, type PanelId } from '../store/game';
 
 /** Panneaux ouverts depuis Locaux : leur en-tête propose une flèche retour. */
@@ -23,7 +23,9 @@ export function Premises() {
       {PREMISES_ROOMS.map((id) => (
         <li key={id}>
           <button type="button" data-testid={`premises-${id}`} onClick={() => openPanel(id)}>
-            <span aria-hidden="true">{PANEL_ICONS[id]}</span>
+            <span className="premises-icon" aria-hidden="true">
+              <PanelIcon id={id} size={24} />
+            </span>
             <span>
               <strong>{t(`panels.${id}`)}</strong>
               <span className="hint">{t(`premises.${id}`)}</span>

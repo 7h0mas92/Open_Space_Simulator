@@ -329,6 +329,12 @@ button[aria-pressed='true']:not(:disabled):hover {
   font-weight: 700;
 }
 
+/* Icône dessinée (Lucide) : décorative, ne rétrécit pas dans un bouton. */
+.ui-icon {
+  display: block;
+  flex: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
