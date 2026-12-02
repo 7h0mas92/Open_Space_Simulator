@@ -284,7 +284,15 @@
     "sprintEndless": "Sprint {{sprint}}",
     "day": "{{day}} {{time}}",
     "birthday": "Anniversaire de {{names}} : gâteau au bureau !",
-    "days": ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
+    "days": [
+      "Lun",
+      "Mar",
+      "Mer",
+      "Jeu",
+      "Ven",
+      "Sam",
+      "Dim"
+    ],
     "pause": "Pause",
     "speed": "Vitesse x{{speed}}",
     "speeds": "Vitesse du jeu",
@@ -2831,7 +2839,6 @@
   },
   "project": {
     "title": "Créer ton projet",
-    "intro": "Construis ta startup de A à Z : chaque choix change la partie, des tâches du Kanban à l'argent qui rentre. Les effets s'affichent sur chaque carte et s'additionnent dans la fiche du projet.",
     "modeLine": "Mode {{mode}}",
     "random": "Tout au hasard",
     "start": "Lancer la partie",
@@ -3005,6 +3012,22 @@
     "firstHireRandom": {
       "name": "Au hasard",
       "pitch": "Comme d'habitude : un Senior Barbu, un 10x Developer ou un Rustacé."
-    }
+    },
+    "leverNames": {
+      "growth": "Nouveaux utilisateurs",
+      "churn": "Départs",
+      "arpu": "Revenu par utilisateur",
+      "b2b": "Contrats B2B",
+      "hosting": "Hébergement",
+      "expenses": "Dépenses",
+      "debt": "Dette qui s’accumule",
+      "hypePerDay": "Hype de fond",
+      "stabilityPerDay": "Stabilité par sprint"
+    },
+    "nameIdeas": "Idées :",
+    "showBalance": "Voir le bilan du projet",
+    "hideBalance": "Masquer le bilan du projet",
+    "balanceSummary": "{{good}} atouts, {{bad}} risques",
+    "startNow": "Lancer maintenant"
   }
 }

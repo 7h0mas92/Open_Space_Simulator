@@ -54,9 +54,20 @@ const DAYS_PER_SPRINT = 14;
 
 interface Effect {
   lever: Lever;
+  /** Phrase complète, pour les cartes (« +15 % de nouveaux utilisateurs »). */
   text: string;
+  /** Valeur seule, pour le bilan (« +15 % »). */
+  value: string;
+  /** Bonne nouvelle pour le joueur ? */
   good: boolean;
+  /** Le chiffre monte (▲) ou descend (▼). */
+  up: boolean;
+  /** Ampleur entre 0 et 1, pour la longueur de la barre du bilan. */
+  strength: number;
 }
+
+/** Ampleur qui remplit toute la barre du bilan : ±40 %, ±8 points de hype, ±1,5 de stabilité. */
+const FULL_BAR = { percent: 40, hype: 8, stability: 1.5 };
 
 /**
  * Effets d'un profil, en clair : « +15 % » pour un multiplicateur ; pour la hype, le niveau de
@@ -65,32 +76,38 @@ interface Effect {
 function useEffects(): (profile: Partial<ProjectProfile>) => Effect[] {
   const { t } = useTranslation();
   const signed = (value: number) => `${value > 0 ? '+' : '−'}${Math.abs(value)}`;
+  const effect = (lever: Lever, value: string, good: boolean, up: boolean, strength: number) => ({
+    lever,
+    text: t(`project.levers.${lever}`, { value }),
+    value,
+    good,
+    up,
+    strength: Math.min(1, strength),
+  });
   return (profile) =>
     LEVERS.flatMap((lever): Effect[] => {
       const value = profile[lever];
       if (value === undefined) return [];
       if (lever === 'hypePerDay' || lever === 'stabilityPerDay') {
-        const points =
-          lever === 'hypePerDay'
-            ? Math.round(value / BALANCE.hype.dailyReversion)
-            : Math.round(value * DAYS_PER_SPRINT * 10) / 10;
+        const hype = lever === 'hypePerDay';
+        const points = hype
+          ? Math.round(value / BALANCE.hype.dailyReversion)
+          : Math.round(value * DAYS_PER_SPRINT * 10) / 10;
         if (points === 0) return [];
-        return [
-          {
-            lever,
-            text: t(`project.levers.${lever}`, { value: signed(points) }),
-            good: points > 0,
-          },
-        ];
+        const full = hype ? FULL_BAR.hype : FULL_BAR.stability;
+        return [effect(lever, signed(points), points > 0, points > 0, Math.abs(points) / full)];
       }
       const percent = Math.round((value - 1) * 100);
       if (percent === 0) return [];
+      const good = LOWER_IS_BETTER.has(lever) ? percent < 0 : percent > 0;
       return [
-        {
+        effect(
           lever,
-          text: t(`project.levers.${lever}`, { value: `${signed(percent)} %` }),
-          good: LOWER_IS_BETTER.has(lever) ? percent < 0 : percent > 0,
-        },
+          `${signed(percent)} %`,
+          good,
+          percent > 0,
+          Math.abs(percent) / FULL_BAR.percent,
+        ),
       ];
     });
 }
@@ -101,13 +118,39 @@ function pricingDelta(model: PricingModel): Partial<ProjectProfile> {
   return { growth: info.acquisition, churn: info.churn, arpu: info.arpu };
 }
 
+/** Effets d'une carte : une pastille par levier, verte ou rouge, avec le sens du chiffre. */
 function EffectList({ effects, empty }: { effects: readonly Effect[]; empty?: string }) {
   if (effects.length === 0) return empty ? <p className="project-neutral">{empty}</p> : null;
   return (
     <ul className="project-effects">
       {effects.map((effect) => (
         <li key={effect.lever} className={effect.good ? 'good' : 'bad'}>
-          {effect.text}
+          <span aria-hidden="true">{effect.up ? '▲' : '▼'}</span> {effect.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Bilan du projet : une barre par levier, qui part du centre vers la droite (bonne nouvelle) ou
+ * vers la gauche (mauvaise), plus longue quand l'effet est fort.
+ */
+function Balance({ effects }: { effects: readonly Effect[] }) {
+  const { t } = useTranslation();
+  if (effects.length === 0) return <p className="project-neutral">{t('project.neutral')}</p>;
+  return (
+    <ul className="project-balance">
+      {effects.map((effect) => (
+        <li key={effect.lever} className={effect.good ? 'good' : 'bad'}>
+          <span className="project-balance-label">{t(`project.leverNames.${effect.lever}`)}</span>
+          <span className="project-balance-track" aria-hidden="true">
+            <span
+              className="project-balance-bar"
+              style={{ width: `${Math.max(8, effect.strength * 50)}%` }}
+            />
+          </span>
+          <span className="project-balance-value">{effect.value}</span>
         </li>
       ))}
     </ul>
@@ -181,6 +224,9 @@ function ChoiceGrid<T extends string>({
               {choice.icon}
             </span>
             <strong>{choice.name}</strong>
+            <span className="project-card-check" aria-hidden="true">
+              ✓
+            </span>
           </span>
           <small>{choice.pitch}</small>
           <EffectList effects={choice.effects} empty={t('project.neutral')} />
@@ -214,10 +260,19 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
   const loading = useGame((s) => s.loading);
   const [project, setProject] = useState<Project>(DEFAULT_PROJECT);
   const [name, setName] = useState(randomName);
+  const [ideas, setIdeas] = useState(() => [randomName(), randomName(), randomName()]);
   const [step, setStep] = useState(0);
+  /** Étape la plus loin atteinte : les étapes déjà vues montrent l'icône du choix fait. */
+  const [reached, setReached] = useState(0);
+  /** Bilan déplié (petits écrans ; il est toujours visible sur grand écran). */
+  const [sheetOpen, setSheetOpen] = useState(false);
   const effects = useEffects();
   const current: Step = STEPS[step] ?? 'type';
   const last = step === STEPS.length - 1;
+  const goTo = (index: number) => {
+    setStep(index);
+    setReached((value) => Math.max(value, index));
+  };
   const set =
     <K extends keyof Project>(key: K) =>
     (value: Project[K]) =>
@@ -276,26 +331,16 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
     })),
   };
 
-  /** Les lignes de la fiche du projet : une par étape, avec le choix fait. */
-  const sheet: { step: Step; icon: string; label: string; value: string }[] = [
-    ...(['type', 'theme', 'audience', 'pricing', 'strategy', 'stack', 'firstHire'] as const).map(
-      (key) => {
-        const choice = (choices[key] as readonly Choice<string>[]).find(
-          (c) => c.value === project[key],
-        );
-        return {
-          step: key,
-          icon: choice?.icon ?? '',
-          label: t(`project.steps.${key}.short`),
-          value: choice?.name ?? '',
-        };
-      },
-    ),
-    { step: 'name', icon: '🏷️', label: t('project.steps.name.short'), value: name },
-  ];
+  /** Le choix fait à chaque étape (icône et nom), pour la barre d'étapes et la fiche. */
+  const picked = (key: Exclude<Step, 'name'>) =>
+    (choices[key] as readonly Choice<string>[]).find((c) => c.value === project[key]);
+  const CHOICE_STEPS = STEPS.filter((id): id is Exclude<Step, 'name'> => id !== 'name');
+  const stepIcon = (id: Step) => (id === 'name' ? '🏷️' : (picked(id)?.icon ?? ''));
 
   const total = effects(projectProfile(project));
+  const good = total.filter((effect) => effect.good).length;
   const pricingEffects = effects(pricingDelta(project.pricing));
+  const displayName = name.trim() || t('project.unnamed');
 
   const launch = () =>
     void start({ mode, project, ...(name.trim() ? { companyName: name.trim() } : {}) });
@@ -315,8 +360,25 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
             onChange={(event) => setName(event.target.value)}
             data-testid="project-name"
           />
-          <button type="button" onClick={() => setName(randomName())}>
-            🎲 {t('project.nameRandom')}
+          <span className="project-name-count" aria-hidden="true">
+            {name.length}/{COMPANY_NAME_MAX}
+          </span>
+        </div>
+        <div className="project-name-ideas">
+          <span>{t('project.nameIdeas')}</span>
+          {ideas.map((idea) => (
+            <button key={idea} type="button" onClick={() => setName(idea)}>
+              {idea}
+            </button>
+          ))}
+          <button
+            type="button"
+            className="project-name-reroll"
+            onClick={() => setIdeas([randomName(), randomName(), randomName()])}
+            aria-label={t('project.nameRandom')}
+            title={t('project.nameRandom')}
+          >
+            🎲
           </button>
         </div>
         <small className="hint">{t('project.nameHint')}</small>
@@ -337,24 +399,36 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
 
   return (
     <div className="project-page">
-      <p className="hint">{t('project.intro')}</p>
-
-      <ol className="project-steps" aria-label={t('project.stepsLabel')}>
-        {STEPS.map((id, index) => (
-          <li key={id}>
-            <button
-              type="button"
-              className={`${index === step ? 'current' : ''} ${index < step ? 'done' : ''}`}
-              aria-current={index === step ? 'step' : undefined}
-              onClick={() => setStep(index)}
-              data-testid={`project-step-${id}`}
-            >
-              <span className="project-step-number">{index + 1}</span>
-              <span className="project-step-label">{t(`project.steps.${id}.short`)}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
+      <div className="project-progress">
+        <ol className="project-steps" aria-label={t('project.stepsLabel')}>
+          {STEPS.map((id, index) => {
+            const seen = index <= reached;
+            return (
+              <li key={id}>
+                <button
+                  type="button"
+                  className={`${index === step ? 'current' : ''} ${seen ? 'seen' : ''}`}
+                  aria-current={index === step ? 'step' : undefined}
+                  aria-label={t(`project.steps.${id}.short`)}
+                  title={t(`project.steps.${id}.short`)}
+                  onClick={() => goTo(index)}
+                  data-testid={`project-step-${id}`}
+                >
+                  <span className="project-step-number" aria-hidden="true">
+                    {seen && index !== step ? stepIcon(id) : index + 1}
+                  </span>
+                  <span className="project-step-label" aria-hidden="true">
+                    {t(`project.steps.${id}.short`)}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="project-bar" aria-hidden="true">
+          <span style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
+        </div>
+      </div>
 
       <div className="project-layout">
         <section className="project-step" aria-labelledby="project-step-title">
@@ -367,9 +441,12 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
           </header>
           {body}
           <nav className="project-nav">
-            <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>
-              ← {t('project.previous')}
+            <button type="button" disabled={step === 0} onClick={() => goTo(step - 1)}>
+              ← <span className="project-nav-text">{t('project.previous')}</span>
             </button>
+            <span className="project-nav-count" aria-hidden="true">
+              {step + 1}/{STEPS.length}
+            </span>
             {last ? (
               <button
                 type="button"
@@ -384,7 +461,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
               <button
                 type="button"
                 className="primary"
-                onClick={() => setStep(step + 1)}
+                onClick={() => goTo(step + 1)}
                 data-testid="project-next"
               >
                 {t('project.next')} →
@@ -393,56 +470,89 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
           </nav>
         </section>
 
-        <aside className="project-sheet" aria-labelledby="project-sheet-title">
-          <h2 id="project-sheet-title">
-            {PROJECT_TYPE_ICONS[project.type]} {name.trim() || t('project.unnamed')}
-          </h2>
-          <p className="hint">
-            {MODE_ICONS[mode]} {t('project.modeLine', { mode: t(`modes.${mode}.name`) })}
-          </p>
-          <dl className="project-sheet-list">
-            {sheet.map((row) => (
-              <div key={row.step}>
-                <dt>{row.label}</dt>
-                <dd>
-                  <button type="button" onClick={() => setStep(STEPS.indexOf(row.step))}>
-                    <span aria-hidden="true">{row.icon} </span>
-                    {row.value}
-                  </button>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <h3>{t('project.sheetEffects')}</h3>
-          <EffectList effects={total} empty={t('project.neutral')} />
-          {pricingEffects.length > 0 && (
-            <p className="hint project-sheet-note">
-              {t('project.pricingNote', {
-                model: localized(PRICING_MODEL_INFO[project.pricing].name, i18n.language),
-              })}
+        <aside
+          className={`project-sheet ${sheetOpen ? 'open' : ''}`}
+          aria-labelledby="project-sheet-title"
+        >
+          <div className="project-id">
+            <span className="project-id-icon" aria-hidden="true">
+              {PROJECT_TYPE_ICONS[project.type]}
+            </span>
+            <div className="project-id-text">
+              <h2 id="project-sheet-title">{displayName}</h2>
+              <p>
+                {picked('type')?.name} · {picked('theme')?.name}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="project-sheet-toggle"
+              aria-expanded={sheetOpen}
+              aria-controls="project-sheet-body"
+              onClick={() => setSheetOpen(!sheetOpen)}
+            >
+              <span className="good">▲{good}</span>{' '}
+              <span className="bad">▼{total.length - good}</span>{' '}
+              <span aria-hidden="true">{sheetOpen ? '▴' : '▾'}</span>
+              <span className="visually-hidden">
+                {t(sheetOpen ? 'project.hideBalance' : 'project.showBalance')}
+              </span>
+            </button>
+          </div>
+
+          <div className="project-sheet-body" id="project-sheet-body">
+            <p className="project-sheet-mode">
+              {MODE_ICONS[mode]} {t('project.modeLine', { mode: t(`modes.${mode}.name`) })}
             </p>
-          )}
-          <div className="project-actions">
-            <button
-              type="button"
-              onClick={() => {
-                setProject(randomProject());
-                setName(randomName());
-              }}
-              disabled={loading}
-              data-testid="project-random"
-            >
-              🎲 {t('project.random')}
-            </button>
-            <button
-              type="button"
-              className="primary"
-              disabled={loading}
-              onClick={launch}
-              data-testid="project-start-now"
-            >
-              ▶ {t('project.start')}
-            </button>
+            <ul className="project-tags">
+              {CHOICE_STEPS.map((id) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    className={id === current ? 'current' : ''}
+                    onClick={() => goTo(STEPS.indexOf(id))}
+                    title={t(`project.steps.${id}.short`)}
+                  >
+                    <span aria-hidden="true">{picked(id)?.icon}</span>
+                    {picked(id)?.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <h3>
+              {t('project.sheetEffects')}{' '}
+              <small>{t('project.balanceSummary', { good, bad: total.length - good })}</small>
+            </h3>
+            <Balance effects={total} />
+            {pricingEffects.length > 0 && (
+              <p className="hint project-sheet-note">
+                {t('project.pricingNote', {
+                  model: localized(PRICING_MODEL_INFO[project.pricing].name, i18n.language),
+                })}
+              </p>
+            )}
+            <div className="project-actions">
+              <button
+                type="button"
+                onClick={() => {
+                  setProject(randomProject());
+                  setName(randomName());
+                }}
+                disabled={loading}
+                data-testid="project-random"
+              >
+                🎲 {t('project.random')}
+              </button>
+              <button
+                type="button"
+                className="primary"
+                disabled={loading}
+                onClick={launch}
+                data-testid="project-start-now"
+              >
+                ▶ {t('project.startNow')}
+              </button>
+            </div>
           </div>
         </aside>
       </div>

@@ -1766,7 +1766,11 @@
   color: var(--text-muted);
 }
 
-/* --- Créer ton projet : assistant en 8 étapes, fiche du projet à côté ------------------ */
+/* --- Créer ton projet : assistant en 8 étapes, fiche et bilan du projet à côté ---------- */
+
+.meta-page.meta-wide:has(.project-page) {
+  max-width: 78rem;
+}
 
 .project-page {
   display: flex;
@@ -1779,113 +1783,160 @@
   color: var(--text-muted);
 }
 
-/* Les étapes : une rangée de pastilles cliquables (défilement horizontal sur mobile). */
+/* Barre d'étapes : une pastille par étape (numéro, puis icône du choix fait) et une jauge. */
+.project-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .project-steps {
   display: flex;
-  gap: 0.4rem;
+  justify-content: space-between;
+  gap: 0.35rem;
   margin: 0;
-  padding: 0 0 0.25rem;
-  overflow-x: auto;
+  padding: 0;
   list-style: none;
-  scrollbar-width: thin;
+}
+
+.project-steps li {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .project-steps button {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
   min-height: var(--touch);
-  padding: 0.3rem 0.75rem 0.3rem 0.35rem;
-  border: 1px solid var(--border);
+  padding: 0.25rem 0.5rem 0.25rem 0.3rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--bg-elevated);
+  background: none;
   color: var(--text-muted);
   white-space: nowrap;
 }
 
-.project-steps button.done {
+.project-steps button:hover {
+  border-color: var(--border);
+}
+
+.project-steps button.seen {
   color: inherit;
 }
 
 .project-steps button.current {
   border-color: var(--accent);
+  background: var(--bg-elevated);
   color: inherit;
   font-weight: 700;
 }
 
 .project-step-number {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
   border-radius: 50%;
-  background: var(--bg);
-  font-size: 0.8rem;
+  background: var(--bg-elevated);
+  font-size: 0.85rem;
 }
 
-.project-steps .current .project-step-number,
-.project-steps .done .project-step-number {
+.project-steps .seen .project-step-number {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  font-size: 1rem;
+}
+
+.project-steps .current .project-step-number {
+  border-color: var(--accent);
   background: var(--accent);
-  color: var(--bg);
+  color: var(--accent-text);
 }
 
+.project-step-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+}
+
+.project-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.25s ease-out;
+}
+
+/* Sur téléphone et tablette, les pastilles ne montrent que leur numéro ou leur icône. */
+@media (max-width: 1099px) {
+  .project-step-label {
+    display: none;
+  }
+
+  .project-steps button {
+    padding: 0.25rem;
+  }
+}
+
+/* Deux colonnes sur grand écran : l'étape à gauche, la fiche du projet collée à droite. */
 .project-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  gap: 1.25rem;
   align-items: start;
-}
-
-@media (min-width: 1000px) {
-  .project-layout {
-    grid-template-columns: minmax(0, 1fr) 20rem;
-  }
-
-  .project-sheet {
-    position: sticky;
-    top: 0.5rem;
-  }
 }
 
 .project-step {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 1rem;
   min-width: 0;
 }
 
 .project-step-head h2 {
-  margin: 0.1rem 0 0.25rem;
-  font-size: 1.3rem;
+  margin: 0.15rem 0 0.3rem;
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
 }
 
 .project-step-count {
   margin: 0;
   color: var(--accent);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
+/* Cartes de choix. */
 .project-choices {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: 0.75rem;
 }
 
 .project-choices.compact {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
 }
 
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  gap: 0.4rem;
+  gap: 0.5rem;
   min-height: var(--touch);
-  padding: 0.75rem 0.875rem;
+  padding: 0.9rem 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-elevated);
@@ -1893,69 +1944,112 @@
   text-align: left;
   transition:
     border-color 0.15s ease-out,
-    transform 0.15s ease-out;
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out;
 }
 
 .project-card:hover:not(:disabled) {
-  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+  transform: translateY(-2px);
 }
 
 .project-card.selected {
   border-color: var(--accent);
-  box-shadow: inset 0 0 0 2px var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    0 6px 18px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .project-card-head {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
   font-size: 1.05rem;
+}
+
+.project-card-head .mode-icon {
+  flex: none;
+}
+
+.project-card-head strong {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-card-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: transparent;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.project-card.selected .project-card-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .project-card small {
   color: var(--text-muted);
-  font-size: 0.82rem;
-  line-height: 1.35;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .project-effects {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
-  margin: 0;
+  margin: 0.15rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .project-effects li {
-  padding: 0.1rem 0.45rem;
+  padding: 0.15rem 0.5rem;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
 }
 
-.project-effects .good {
-  background: color-mix(in srgb, var(--good) 18%, transparent);
-  color: var(--good);
+.project-effects .good,
+.project-balance .good {
+  --tone: var(--good);
 }
 
-.project-effects .bad {
-  background: color-mix(in srgb, var(--danger) 18%, transparent);
-  color: var(--danger);
+.project-effects .bad,
+.project-balance .bad {
+  --tone: var(--danger);
+}
+
+.project-effects li {
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--tone);
+}
+
+.project-effects li span {
+  font-size: 0.65rem;
 }
 
 .project-neutral {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-style: italic;
 }
 
+/* Étape du nom : grand champ, compteur, idées en un clic. */
 .project-name {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  max-width: 34rem;
+  gap: 0.6rem;
+  max-width: 36rem;
 }
 
 .project-name label {
@@ -1963,89 +2057,267 @@
 }
 
 .project-name-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  position: relative;
 }
 
 .project-name-row input {
-  flex: 1 1 14rem;
-  min-height: var(--touch);
-  font-size: 1.1rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding-right: 3.5rem;
+  border-color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 700;
 }
 
-.project-name-row button,
-.project-nav button,
-.project-actions button,
-.project-sheet-list button {
-  min-height: var(--touch);
+.project-name-count {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  transform: translateY(-50%);
 }
 
+.project-name-ideas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.project-name-ideas > span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.project-name-ideas button {
+  min-height: var(--touch);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+}
+
+/* Navigation : collée en bas de l'écran pour que « Suivant » reste toujours à portée de pouce. */
 .project-nav {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-/* Fiche du projet : le récapitulatif des choix et leurs effets cumulés. */
-.project-sheet {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.875rem 1rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
-}
-
-.project-sheet h2 {
-  margin: 0;
-  font-size: 1.15rem;
-  overflow-wrap: anywhere;
-}
-
-.project-sheet h3 {
-  margin: 0.25rem 0 0;
-  font-size: 0.95rem;
-}
-
-.project-sheet-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  margin: 0;
-}
-
-.project-sheet-list div {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  margin: 0 -0.25rem;
+  padding: 0.6rem 0.25rem max(0.6rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
 }
 
-.project-sheet-list dt {
+.project-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--touch);
+  padding-inline: 1.1rem;
+}
+
+.project-nav .primary {
+  min-width: 9rem;
+}
+
+.project-nav-count {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.project-sheet-list dd {
-  margin: 0;
+/* Fiche du projet : carte d'identité, choix, bilan des effets, actions. */
+.project-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.project-id {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.project-id-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  font-size: 1.6rem;
+}
+
+.project-id-text {
+  flex: 1;
   min-width: 0;
 }
 
-.project-sheet-list button {
-  padding: 0.2rem 0.4rem;
-  border: none;
-  background: none;
-  color: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-align: right;
-  gap: 0.35rem;
+.project-id-text h2 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.2rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.project-sheet-list button:hover {
-  color: var(--accent);
+.project-id-text p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-sheet-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  min-height: var(--touch);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.project-sheet-toggle .good {
+  color: var(--good);
+}
+
+.project-sheet-toggle .bad {
+  color: var(--danger);
+}
+
+.project-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-sheet-mode {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.project-sheet h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+.project-sheet h3 small {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tags button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: inherit;
+  font-size: 0.8rem;
+}
+
+.project-tags button:hover,
+.project-tags button.current {
+  border-color: var(--accent);
+}
+
+/* Bilan : barres qui partent du centre, à droite si c'est un atout, à gauche si c'est un risque. */
+.project-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-balance li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem 3.2rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.project-balance-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-balance-track {
+  position: relative;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.project-balance-track::after {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 50%;
+  width: 1px;
+  background: var(--border);
+  content: '';
+}
+
+.project-balance-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--tone);
+}
+
+.project-balance .good .project-balance-bar {
+  left: 50%;
+}
+
+.project-balance .bad .project-balance-bar {
+  right: 50%;
+}
+
+.project-balance-value {
+  color: var(--tone);
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .project-sheet-note {
@@ -2060,4 +2332,71 @@
 
 .project-actions button {
   flex: 1 1 auto;
+  min-height: var(--touch);
+}
+
+/* Petits écrans : la fiche passe en haut, repliée en bandeau ; le bouton ▲▼ déplie le bilan. */
+@media (max-width: 999px) {
+  .project-sheet {
+    order: -1;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .project-sheet:not(.open) .project-sheet-body {
+    display: none;
+  }
+
+  .project-id-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.35rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .project-layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+
+  .project-sheet {
+    position: sticky;
+    top: 0.75rem;
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  }
+
+  .project-sheet-toggle {
+    display: none;
+  }
+
+  .project-id-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.9rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .project-nav-text {
+    display: none;
+  }
+
+  .project-nav .primary {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .project-nav-count {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-bar span {
+    transition: none;
+  }
+
+  .project-card:hover:not(:disabled) {
+    transform: none;
+  }
 }
