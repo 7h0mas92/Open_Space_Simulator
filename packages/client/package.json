@@ -20,6 +20,7 @@
     "balance:campaign": "tsx scripts/campaign-check.ts"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@oss/shared": "workspace:*",
     "howler": "^2.2.4",
     "i18next": "^26.4.2",

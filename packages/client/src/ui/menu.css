@@ -38,7 +38,7 @@
 }
 
 .account-bar .welcome {
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .home-main {
@@ -66,7 +66,7 @@
 }
 
 .home-hero .pitch {
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
 }
 
 .home-kicker {
@@ -78,11 +78,11 @@
   margin: 0;
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--bg-elevated);
   color: var(--text-muted);
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .home-dot {
@@ -90,7 +90,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ff7a59;
+  background: var(--hue-coral);
   animation: home-blink 1.6s ease-in-out infinite;
 }
 
@@ -112,10 +112,10 @@ button.cta {
   justify-content: flex-start;
   gap: 0.875rem;
   padding: 0.5rem 1.25rem;
-  border-radius: 12px;
-  font-size: 1.25rem;
+  border-radius: var(--radius);
+  font-size: var(--text-xl);
   text-align: left;
-  box-shadow: 0 4px 0 #a8761c;
+  box-shadow: var(--key-edge);
   transition:
     transform 0.1s ease-out,
     box-shadow 0.1s ease-out;
@@ -123,7 +123,7 @@ button.cta {
 
 button.cta:active:not(:disabled) {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #a8761c;
+  box-shadow: 0 1px 0 var(--accent-edge);
 }
 
 .cta-text {
@@ -133,14 +133,14 @@ button.cta:active:not(:disabled) {
 
 button.cta small {
   color: inherit;
-  font-size: 0.85rem;
+  font-size: var(--text-md);
   opacity: 0.85;
 }
 
 /* Nouvelle partie à côté de Continuer : même forme, en retrait. */
 button.cta-secondary {
   min-height: 3.25rem;
-  font-size: 1.05rem;
+  font-size: var(--text-lg);
   box-shadow: 0 3px 0 rgb(0 0 0 / 35%);
 }
 
@@ -175,19 +175,19 @@ button.cta-secondary:active:not(:disabled) {
   gap: 0.5rem;
   padding: 1.25rem;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: rgb(38 43 63 / 85%);
 }
 
 .home-modes h2 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: var(--text-xl);
 }
 
 .home-modes .hint {
   margin: 0 0 0.5rem;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: var(--text-md);
 }
 
 .mode-grid {
@@ -207,7 +207,7 @@ button.cta-secondary:active:not(:disabled) {
   gap: 0.875rem;
   padding: 0.875rem 1rem;
   border-left: 4px solid var(--mode-color);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--bg);
   text-align: left;
   transition:
@@ -221,32 +221,32 @@ button.cta-secondary:active:not(:disabled) {
 }
 
 .mode-easy {
-  --mode-color: #7bd88f;
+  --mode-color: var(--hue-green);
 }
 
 .mode-normal {
-  --mode-color: #f5b942;
+  --mode-color: var(--hue-amber);
 }
 
 .mode-hardcore {
-  --mode-color: #ff8a70;
+  --mode-color: var(--hue-coral);
 }
 
 .mode-interns_only {
-  --mode-color: #6cc4ff;
+  --mode-color: var(--hue-blue);
 }
 
 .mode-ship_in_3 {
-  --mode-color: #c9a8ff;
+  --mode-color: var(--hue-violet);
 }
 
 .mode-daily {
-  --mode-color: #ffd966;
+  --mode-color: var(--hue-yellow);
 }
 
 /* Carte du mode Histoire, au-dessus des autres modes : elle ouvre la campagne. */
 .mode-story {
-  --mode-color: #ff9ecf;
+  --mode-color: var(--hue-pink);
 
   margin-bottom: 0.75rem;
 }
@@ -257,9 +257,9 @@ button.cta-secondary:active:not(:disabled) {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: rgb(255 255 255 / 6%);
-  font-size: 1.5rem;
+  font-size: var(--text-2xl);
 }
 
 .mode-text {
@@ -279,9 +279,9 @@ button.cta-secondary:active:not(:disabled) {
 .mode-tag {
   padding: 0 0.5rem;
   border: 1px solid var(--mode-color);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--mode-color);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -313,7 +313,7 @@ button.cta-secondary:active:not(:disabled) {
 /* Version sans serveur : un encadré sobre à la place du formulaire. */
 .auth-offline h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.05rem;
+  font-size: var(--text-lg);
   color: var(--accent);
 }
 
@@ -329,7 +329,7 @@ button.cta-secondary:active:not(:disabled) {
     max-height: calc(100dvh - 32px);
     margin: auto;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
   }
 
   .home-sheet .sheet-grip {
@@ -364,11 +364,11 @@ button.cta-secondary:active:not(:disabled) {
 
 .home-version {
   text-align: center;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .mode-career {
-  --mode-color: #5fd4c4;
+  --mode-color: var(--hue-teal);
 }

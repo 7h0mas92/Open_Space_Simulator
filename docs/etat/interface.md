@@ -42,3 +42,8 @@
   droite, risques à gauche) : collée à droite sur grand écran, bandeau repliable en haut sur
   mobile et tablette. « Tout au hasard » et « Lancer maintenant » à tout moment ; le nom choisi
   s'affiche dans le HUD et l'écran de fin.
+- Refonte UX/UI, étape 1 (fondations) : design tokens « Bureau de nuit » dans `ui/styles.css`
+  (surfaces, texte, accent, couleurs de sens, teintes de catégorie, 10 tailles de texte, rayons,
+  ombres, espacements, durées), plus aucune couleur codée en dur hors appli Kanbanana ; titres en
+  Bricolage Grotesque hébergée dans le jeu ; boutons avec survol, bouton principal en touche de
+  clavier ; élément choisi (onglet, bascule) en fond ambre léger comme l'assistant de projet.

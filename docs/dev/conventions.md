@@ -70,6 +70,17 @@ Les plus importantes ; le détail est dans `docs/etat/` et le README.
   lirait ; `tests/rls.test.ts` échoue sinon. Ne jamais modifier une migration déjà appliquée
   (somme de contrôle dans `_prisma_migrations`).
 - **Textes** : toujours en FR et EN (`packages/client/src/i18n/fr.json`, `en.json`).
+- **Design tokens (refonte UX/UI, décembre 2026)** : couleurs, tailles de texte, rayons, ombres,
+  espacements et durées sont des variables CSS définies une seule fois dans
+  `packages/client/src/ui/styles.css` (direction « Bureau de nuit » : bleu nuit et ambre). Ne plus
+  écrire de couleur en hexadécimal ni de `font-size` en rem dans les autres fichiers CSS : utiliser
+  `var(--text-md)`, `var(--radius-md)`, `var(--good)`, `var(--hue-violet)`… Les couleurs de sens
+  (`--good`, `--danger`, `--info`) changent avec la palette daltonienne, les teintes `--hue-*`
+  servent aux catégories (modes, métiers, jauges) et ne doivent jamais porter seules une
+  information. Titres (`h1` à `h3`) en Bricolage Grotesque (`--font-display`, police hébergée via
+  `@fontsource-variable`, marche hors ligne). Bouton principal en « touche de clavier »
+  (`button.primary` : bord `--key-edge` qui s'enfonce au clic). Exception : l'appli Kanbanana garde
+  son thème clair entre les commentaires `tokens:keep-start` et `tokens:keep-end` de `game.css`.
 - **Versions figées** : TypeScript 6.0, Prisma 7.10 (`@prisma/adapter-pg`), Zod 4, Fastify 5,
   Vite 8, Vitest 5, Playwright 1.56.1, Node 22, pnpm 10.28, PostgreSQL 16.
 
