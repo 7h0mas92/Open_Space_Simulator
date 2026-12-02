@@ -16,6 +16,12 @@
   `main` en merge commit ; migration `endless_mode` appliquée sur Supabase au démarrage de Render.
   Vercel, Render et GitHub Pages servent désormais tout ce qui précède.
 
+- Cache Vercel (2 décembre 2026) : `vercel.json` ne met plus `Cache-Control: immutable` d'un an
+  sur `/assets/*`. Vercel l'appliquait aussi aux 404 : un fichier demandé pendant un déploiement
+  et répondu 404 restait en cache un an (écran noir jusqu'au vidage du cache). Il visait aussi des
+  fichiers non hachés (`public/assets/kenney`, `sounds`). Le service worker garde les fichiers du
+  jeu après la première visite ; test `tests/unit/vercel-config.test.ts`.
+
 ## Reste à faire
 
 - Connexion GitHub : créer l'application GitHub OAuth (callback
