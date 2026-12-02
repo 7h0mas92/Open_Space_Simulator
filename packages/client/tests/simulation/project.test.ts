@@ -1,5 +1,7 @@
 import {
   DEFAULT_PROJECT,
+  PROJECT_CHANNELS,
+  PROJECT_FOCUSES,
   PROJECT_THEMES,
   PROJECT_TYPES,
   TASK_TYPES,
@@ -8,7 +10,11 @@ import {
   type Project,
 } from '@oss/shared';
 import { describe, expect, it } from 'vitest';
-import { PROJECT_THEME_TITLES, PROJECT_TYPE_TITLES } from '../../src/simulation/data/projectTasks';
+import {
+  PROJECT_THEME_TITLES,
+  PROJECT_TYPE_TITLES,
+  PROJECT_VARIANT_TITLES,
+} from '../../src/simulation/data/projectTasks';
 import { arpuMonthly, hostingCost, monthlyExpenses } from '../../src/simulation/economy';
 import { createBot, playWithBot } from '../../src/simulation/bots';
 import { createTask } from '../../src/simulation/tasks';
@@ -40,6 +46,37 @@ describe('Projet : effets en jeu', () => {
       for (const theme of PROJECT_THEMES)
         expect(PROJECT_THEME_TITLES[theme][type].length).toBeGreaterThanOrEqual(1);
     }
+  });
+
+  it('a des titres pour chaque choix propre au produit, dans les deux langues', () => {
+    for (const product of PROJECT_TYPES)
+      for (const variant of [...PROJECT_FOCUSES[product], ...PROJECT_CHANNELS[product]]) {
+        const titles = Object.values(PROJECT_VARIANT_TITLES[product][variant.id] ?? {}).flat();
+        expect(titles.length, `${product}.${variant.id}`).toBeGreaterThanOrEqual(1);
+        for (const [fr, en] of titles) expect(fr && en).toBeTruthy();
+      }
+  });
+
+  it('met dans le Kanban les tâches du genre et de la plateforme choisis', () => {
+    const project = p({ type: 'game', focus: 'rpg', channel: 'console', theme: 'sport' });
+    const tasks = backlog(newSimulation(projectSeed(project, BASE)).state, 80);
+    const own = (id: string) =>
+      new Set(
+        Object.values(PROJECT_VARIANT_TITLES.game[id] ?? {})
+          .flat()
+          .map((title) => title[0]),
+      );
+    const rpg = own('rpg');
+    const consoleTitles = own('console');
+    expect(tasks.some((task) => rpg.has(task.title.fr) || consoleTitles.has(task.title.fr))).toBe(
+      true,
+    );
+    // Un jeu d'action sur PC n'a pas les quêtes du jeu de rôle.
+    const action = backlog(
+      newSimulation(projectSeed(p({ type: 'game', focus: 'action', channel: 'pc' }), BASE)).state,
+      80,
+    );
+    expect(action.filter((task) => rpg.has(task.title.fr))).toHaveLength(0);
   });
 
   it('met des tâches du produit et du thème dans le Kanban', () => {

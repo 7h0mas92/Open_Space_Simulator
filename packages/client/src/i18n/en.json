@@ -2834,7 +2834,7 @@
     "modeLine": "{{mode}} mode",
     "random": "Randomise everything",
     "start": "Start the game",
-    "hud": "Project: {{type}} · {{theme}}",
+    "hud": "Project: {{type}} ({{focus}}, {{channel}}) · {{theme}}",
     "levers": {
       "growth": "{{value}} new users",
       "churn": "{{value}} churn",
@@ -2953,6 +2953,60 @@
         "short": "Name",
         "title": "What is your startup called?",
         "hint": "Last step: name it, check the sheet, and off you go."
+      },
+      "focus": {
+        "app": {
+          "short": "Use",
+          "title": "What does your app do?",
+          "hint": "The main use changes growth, loyalty and tasks."
+        },
+        "game": {
+          "short": "Genre",
+          "title": "What kind of game?",
+          "hint": "The genre changes player loyalty, revenue and the content to build."
+        },
+        "web": {
+          "short": "Site",
+          "title": "What kind of website?",
+          "hint": "The site type changes where the money comes from and what you build."
+        },
+        "saas": {
+          "short": "Target",
+          "title": "Who buys your software?",
+          "hint": "Customer size changes how fast you sell and how much contracts are worth."
+        },
+        "ai": {
+          "short": "AI product",
+          "title": "What does your AI do?",
+          "hint": "The product changes the server bill, the buzz and contracts."
+        }
+      },
+      "channel": {
+        "app": {
+          "short": "Platforms",
+          "title": "On which phones?",
+          "hint": "One store, both, or one shared codebase."
+        },
+        "game": {
+          "short": "Platform",
+          "title": "On which platform?",
+          "hint": "Each platform has its own players, prices and bugs."
+        },
+        "web": {
+          "short": "Acquisition",
+          "title": "How do visitors find you?",
+          "hint": "The acquisition channel changes speed, loyalty and budget."
+        },
+        "saas": {
+          "short": "Sales",
+          "title": "How do you sell?",
+          "hint": "Self-serve, with a sales team, through resellers or as open source."
+        },
+        "ai": {
+          "short": "AI engine",
+          "title": "Which model powers your AI?",
+          "hint": "Rent, host, train or ship on device: bills and debt change everything."
+        }
       }
     },
     "audiences": {
@@ -3020,6 +3074,783 @@
     "showBalance": "Show the project summary",
     "hideBalance": "Hide the project summary",
     "balanceSummary": "{{good}} strengths, {{bad}} risks",
-    "startNow": "Start now"
+    "startNow": "Start now",
+    "focuses": {
+      "app": {
+        "utility": {
+          "name": "Everyday tool",
+          "pitch": "An app people open ten times a day. The reference choice."
+        },
+        "community": {
+          "name": "Community",
+          "pitch": "Friends, groups, messages: it grows fast and costs servers."
+        },
+        "matching": {
+          "name": "Matching",
+          "pitch": "Connect two sides (customers and pros): fewer users who pay more."
+        },
+        "habits": {
+          "name": "Habits and tracking",
+          "pitch": "Fitness, sleep, budget: people come back daily and stay."
+        },
+        "camera": {
+          "name": "Photo and video",
+          "pitch": "Filters and short videos: viral, but storage is expensive."
+        }
+      },
+      "game": {
+        "action": {
+          "name": "Action",
+          "pitch": "Fights, reflexes and bosses. The reference choice."
+        },
+        "rpg": {
+          "name": "Role-playing",
+          "pitch": "Quests and skill trees: loyal players, lots of content to write."
+        },
+        "casual": {
+          "name": "Casual and puzzle",
+          "pitch": "Two-minute sessions: everyone plays, few pay."
+        },
+        "cozy": {
+          "name": "Cozy",
+          "pitch": "Gardens, decor and cats: a gentle, loyal community."
+        },
+        "online": {
+          "name": "Online multiplayer",
+          "pitch": "Thousands playing together: you need solid servers."
+        }
+      },
+      "web": {
+        "shop": {
+          "name": "Online shop",
+          "pitch": "Products, a cart, a checkout. The reference choice."
+        },
+        "media": {
+          "name": "Media and content",
+          "pitch": "Lots of readers, little revenue per reader."
+        },
+        "marketplace": {
+          "name": "Marketplace",
+          "pitch": "Sellers and buyers: professionals pay well."
+        },
+        "comparator": {
+          "name": "Comparison site",
+          "pitch": "People come to compare and leave fast."
+        },
+        "forum": {
+          "name": "Forum and community",
+          "pitch": "Loyal members, threads that load the servers."
+        }
+      },
+      "saas": {
+        "smb": {
+          "name": "Small businesses",
+          "pitch": "Small teams who sign up on their own. The reference choice."
+        },
+        "enterprise": {
+          "name": "Enterprise",
+          "pitch": "Long sales cycles, huge contracts, lots of requirements."
+        },
+        "developers": {
+          "name": "Developers",
+          "pitch": "An API devs adopt fast, and servers running hot."
+        },
+        "freelancers": {
+          "name": "Freelancers",
+          "pitch": "Lots of sign-ups, small budgets, quick to leave."
+        }
+      },
+      "ai": {
+        "assistant": {
+          "name": "Chat assistant",
+          "pitch": "Ask a question, the AI answers. The reference choice."
+        },
+        "images": {
+          "name": "Images and video",
+          "pitch": "Impressive, but every image costs GPU time."
+        },
+        "agents": {
+          "name": "Autonomous agents",
+          "pitch": "The AI acts for the user: companies love it, it sometimes breaks."
+        },
+        "copilot": {
+          "name": "Industry copilot",
+          "pitch": "An AI for one job: fewer users who pay more."
+        }
+      }
+    },
+    "channels": {
+      "app": {
+        "both": {
+          "name": "Both big stores",
+          "pitch": "Two stores, two codebases. The reference choice."
+        },
+        "ios": {
+          "name": "Premium store first",
+          "pitch": "Fewer users who spend more."
+        },
+        "android": {
+          "name": "Open store first",
+          "pitch": "More users, thousands of phone models to test."
+        },
+        "cross": {
+          "name": "Cross-platform code",
+          "pitch": "One codebase for everything: cheaper, but more fragile."
+        }
+      },
+      "game": {
+        "pc": {
+          "name": "PC",
+          "pitch": "The classic ground. The reference choice."
+        },
+        "console": {
+          "name": "Consoles",
+          "pitch": "Players who pay full price, and a certification to pass."
+        },
+        "mobile": {
+          "name": "Mobile",
+          "pitch": "Millions of players who pay little and move on fast."
+        },
+        "vr": {
+          "name": "Virtual reality",
+          "pitch": "Small audience, big buzz, high prices."
+        }
+      },
+      "web": {
+        "wordOfMouth": {
+          "name": "Word of mouth",
+          "pitch": "You count on users to spread the word. The reference choice."
+        },
+        "seo": {
+          "name": "Search ranking",
+          "pitch": "Slow to start, but visitors who stay."
+        },
+        "social": {
+          "name": "Social media",
+          "pitch": "Buzz, and fickle visitors."
+        },
+        "ads": {
+          "name": "Paid ads",
+          "pitch": "Speeds everything up, and costs money every month."
+        }
+      },
+      "saas": {
+        "selfServe": {
+          "name": "Self-serve",
+          "pitch": "Sign up online without talking to anyone. The reference choice."
+        },
+        "sales": {
+          "name": "Sales team",
+          "pitch": "Salespeople who close big deals, and extra salaries."
+        },
+        "partners": {
+          "name": "Resellers",
+          "pitch": "Partners sell for you and take their cut."
+        },
+        "openSource": {
+          "name": "Open source",
+          "pitch": "The code is public: fast adoption, lower revenue."
+        }
+      },
+      "ai": {
+        "labApi": {
+          "name": "Big lab API",
+          "pitch": "You rent someone else’s model. The reference choice."
+        },
+        "openModel": {
+          "name": "Hosted open model",
+          "pitch": "Cheaper to run, but needs close watching."
+        },
+        "inHouse": {
+          "name": "In-house model",
+          "pitch": "Train your own model: big buzz, big bill."
+        },
+        "onDevice": {
+          "name": "On device",
+          "pitch": "The AI runs on the phone: almost no servers, more bugs."
+        }
+      }
+    },
+    "audienceByType": {
+      "app": {
+        "public": {
+          "name": "Everyone",
+          "pitch": "The widest market."
+        },
+        "business": {
+          "name": "Company teams",
+          "pitch": "Licenses for whole teams."
+        },
+        "niche": {
+          "name": "Enthusiasts",
+          "pitch": "A small community that never lets go."
+        }
+      },
+      "game": {
+        "public": {
+          "name": "Casual players",
+          "pitch": "Everyone plays a bit."
+        },
+        "business": {
+          "name": "Studios and esports",
+          "pitch": "Licenses for tournaments and studios."
+        },
+        "niche": {
+          "name": "Hardcore gamers",
+          "pitch": "Demanding, loyal, loud on forums."
+        }
+      },
+      "web": {
+        "public": {
+          "name": "General public",
+          "pitch": "Every web user."
+        },
+        "business": {
+          "name": "Professionals",
+          "pitch": "Pro accounts on a subscription."
+        },
+        "niche": {
+          "name": "Niche community",
+          "pitch": "A narrow topic, loyal visitors."
+        }
+      },
+      "saas": {
+        "public": {
+          "name": "Small teams",
+          "pitch": "Five-person teams getting organized."
+        },
+        "business": {
+          "name": "Large companies",
+          "pitch": "Contracts that pay and last."
+        },
+        "niche": {
+          "name": "One trade",
+          "pitch": "Notaries, vets, architects: a narrow, loyal market."
+        }
+      },
+      "ai": {
+        "public": {
+          "name": "General public",
+          "pitch": "Everyone wants to try AI."
+        },
+        "business": {
+          "name": "Companies",
+          "pitch": "Contracts to automate their teams."
+        },
+        "niche": {
+          "name": "Researchers and experts",
+          "pitch": "A sharp audience that builds the product’s reputation."
+        }
+      }
+    },
+    "stackByType": {
+      "app": {
+        "proven": {
+          "name": "Classic native",
+          "pitch": "Each phone’s native code, no surprises."
+        },
+        "modern": {
+          "name": "Recent mobile framework",
+          "pitch": "Today’s sensible compromise."
+        },
+        "bleeding": {
+          "name": "Framework released last month",
+          "pitch": "It shines, it breaks."
+        }
+      },
+      "game": {
+        "proven": {
+          "name": "Proven commercial engine",
+          "pitch": "An engine everyone knows, nothing breaks."
+        },
+        "modern": {
+          "name": "Modern engine",
+          "pitch": "The sensible compromise."
+        },
+        "bleeding": {
+          "name": "Homemade engine",
+          "pitch": "Everything is yours, including every bug."
+        }
+      },
+      "web": {
+        "proven": {
+          "name": "Old-school monolith",
+          "pitch": "One server, one database, it holds."
+        },
+        "modern": {
+          "name": "Web framework of the day",
+          "pitch": "The sensible compromise."
+        },
+        "bleeding": {
+          "name": "All serverless",
+          "pitch": "Scales on its own, when it works."
+        }
+      },
+      "saas": {
+        "proven": {
+          "name": "Monolith and relational database",
+          "pitch": "Solid, boring, profitable."
+        },
+        "modern": {
+          "name": "A few well-cut services",
+          "pitch": "The sensible compromise."
+        },
+        "bleeding": {
+          "name": "A hundred microservices",
+          "pitch": "Each team its service, each service its outages."
+        }
+      },
+      "ai": {
+        "proven": {
+          "name": "Classic models",
+          "pitch": "Known, predictable models."
+        },
+        "modern": {
+          "name": "Recent models",
+          "pitch": "The sensible compromise."
+        },
+        "bleeding": {
+          "name": "Cutting-edge research",
+          "pitch": "Yesterday’s paper, in production tomorrow."
+        }
+      }
+    },
+    "recommended": "Recommended",
+    "recommendedHint": "Recommended for this product",
+    "stepsByType": {
+      "app": {
+        "theme": {
+          "title": "What is your app about?",
+          "hint": "The domain adds its own tasks and shades the app’s economy."
+        },
+        "audience": {
+          "title": "Who downloads your app?",
+          "hint": "Everyone, teams at work, or a community of fans."
+        },
+        "pricing": {
+          "title": "How does your app make money?",
+          "hint": "Free with ads, premium upgrade, subscription or a paid download."
+        },
+        "strategy": {
+          "title": "What pace for your app?",
+          "hint": "Ship updates fast, or polish every release."
+        },
+        "stack": {
+          "title": "Which tools for your app?",
+          "hint": "Proven, modern or experimental tools: debt, stability and buzz."
+        },
+        "firstHire": {
+          "title": "Who do you hire to launch the app?",
+          "hint": "Your first dev, with their strengths and quirks."
+        },
+        "name": {
+          "title": "What is your app called?",
+          "hint": "Your startup’s name, and your app’s name on the stores."
+        }
+      },
+      "game": {
+        "theme": {
+          "title": "What world is your game set in?",
+          "hint": "The setting adds its tasks and changes who plays and what they pay."
+        },
+        "audience": {
+          "title": "For which players?",
+          "hint": "Casual players, studios and esports, or hardcore players."
+        },
+        "pricing": {
+          "title": "How does your game make money?",
+          "hint": "Free-to-play, in-game purchases, monthly pass or a paid game."
+        },
+        "strategy": {
+          "title": "How do you run the studio?",
+          "hint": "Ship fast, stay on budget, or polish down to the last pixel."
+        },
+        "stack": {
+          "title": "Which game engine?",
+          "hint": "A solid in-house engine, an off-the-shelf one, or experimental rendering."
+        },
+        "firstHire": {
+          "title": "Who joins the studio first?",
+          "hint": "The studio’s first member, with their strengths and quirks."
+        },
+        "name": {
+          "title": "What is your studio called?",
+          "hint": "Your studio’s name, on your game’s title screen."
+        }
+      },
+      "web": {
+        "theme": {
+          "title": "Which field does your site cover?",
+          "hint": "The field changes visitors, advertisers and tasks."
+        },
+        "audience": {
+          "title": "Who visits your site?",
+          "hint": "Millions of browsers, pros who buy, or enthusiasts."
+        },
+        "pricing": {
+          "title": "How does your site make money?",
+          "hint": "Ads, paid content, subscription or commissions."
+        },
+        "strategy": {
+          "title": "What strategy for your site?",
+          "hint": "Grow fast, stay profitable or build a site that lasts."
+        },
+        "stack": {
+          "title": "Which tech for your site?",
+          "hint": "A proven CMS, a modern framework or the latest trend."
+        },
+        "firstHire": {
+          "title": "Who builds the site with you?",
+          "hint": "Your right hand, with their strengths and quirks."
+        },
+        "name": {
+          "title": "What is your site called?",
+          "hint": "Your startup’s name, and soon your site’s."
+        }
+      },
+      "saas": {
+        "theme": {
+          "title": "For which industry?",
+          "hint": "Your customers’ industry changes their budgets and demands."
+        },
+        "audience": {
+          "title": "Who are your customers?",
+          "hint": "Individuals, companies, or one very specific trade."
+        },
+        "pricing": {
+          "title": "How do you bill your software?",
+          "hint": "Free tier, trial plan, per-seat subscription or licence."
+        },
+        "strategy": {
+          "title": "What strategy for your SaaS?",
+          "hint": "Grab the market, balance, turn a profit or aim for reliability."
+        },
+        "stack": {
+          "title": "On which architecture?",
+          "hint": "A solid monolith, modern services, or all serverless."
+        },
+        "firstHire": {
+          "title": "Who is your first hire?",
+          "hint": "Your SaaS’s first dev, with their strengths and quirks."
+        },
+        "name": {
+          "title": "What is your SaaS called?",
+          "hint": "Your startup’s name on your customers’ invoices."
+        }
+      },
+      "ai": {
+        "theme": {
+          "title": "Which field does your AI take on?",
+          "hint": "The field changes the data to handle and public trust."
+        },
+        "audience": {
+          "title": "Who uses your AI?",
+          "hint": "The general public, companies, or demanding experts."
+        },
+        "pricing": {
+          "title": "How does your AI get paid?",
+          "hint": "Free with ads, credits, subscription or an enterprise licence."
+        },
+        "strategy": {
+          "title": "What strategy for your AI?",
+          "hint": "Ship models fast, control costs, or aim for reliable answers."
+        },
+        "stack": {
+          "title": "Which tech choices for your AI?",
+          "hint": "Known, recent or cutting-edge models: debt, stability and buzz."
+        },
+        "firstHire": {
+          "title": "Who joins the lab first?",
+          "hint": "Your lab’s first hire, with their strengths and quirks."
+        },
+        "name": {
+          "title": "What is your lab called?",
+          "hint": "Your AI lab’s name, and your first model’s."
+        }
+      }
+    },
+    "pricingByType": {
+      "app": {
+        "FREE_ADS": {
+          "name": "Free with ads",
+          "pitch": "Everyone downloads it, ads pay a little."
+        },
+        "FREEMIUM": {
+          "name": "Premium upgrade",
+          "pitch": "Free, with paid extras for fans."
+        },
+        "SUBSCRIPTION": {
+          "name": "Monthly subscription",
+          "pitch": "A small price every month: steady revenue."
+        },
+        "ONE_TIME": {
+          "name": "Paid download",
+          "pitch": "Bought once: fewer downloads."
+        }
+      },
+      "game": {
+        "FREE_ADS": {
+          "name": "Free-to-play with ads",
+          "pitch": "Free, an ad between rounds."
+        },
+        "FREEMIUM": {
+          "name": "In-game purchases",
+          "pitch": "Free, with outfits and boosts for sale."
+        },
+        "SUBSCRIPTION": {
+          "name": "Monthly pass",
+          "pitch": "A pass every month for new content."
+        },
+        "ONE_TIME": {
+          "name": "Paid game",
+          "pitch": "Players buy the game once, like in a store."
+        }
+      },
+      "web": {
+        "FREE_ADS": {
+          "name": "Advertising",
+          "pitch": "The site is free, advertisers pay."
+        },
+        "FREEMIUM": {
+          "name": "Premium content",
+          "pitch": "Free, with members-only articles or tools."
+        },
+        "SUBSCRIPTION": {
+          "name": "Membership",
+          "pitch": "Members pay every month."
+        },
+        "ONE_TIME": {
+          "name": "Commissions and sales",
+          "pitch": "You earn on every purchase made on the site."
+        }
+      },
+      "saas": {
+        "FREE_ADS": {
+          "name": "Free, ad-funded",
+          "pitch": "Rare for SaaS: many sign-ups, little revenue."
+        },
+        "FREEMIUM": {
+          "name": "Limited free tier",
+          "pitch": "The free plan attracts, teams upgrade."
+        },
+        "SUBSCRIPTION": {
+          "name": "Per-seat subscription",
+          "pitch": "Every user pays every month."
+        },
+        "ONE_TIME": {
+          "name": "Lifetime licence",
+          "pitch": "The customer pays once and self-hosts."
+        }
+      },
+      "ai": {
+        "FREE_ADS": {
+          "name": "Free with ads",
+          "pitch": "Everyone tries it, but every answer costs servers."
+        },
+        "FREEMIUM": {
+          "name": "Free credits, then paid",
+          "pitch": "A few free requests, heavy users pay."
+        },
+        "SUBSCRIPTION": {
+          "name": "Pro subscription",
+          "pitch": "A monthly plan for unlimited use."
+        },
+        "ONE_TIME": {
+          "name": "Enterprise licence",
+          "pitch": "A big licence sold once to each customer."
+        }
+      }
+    },
+    "strategyByType": {
+      "app": {
+        "growth": {
+          "name": "Weekly updates",
+          "pitch": "Ship fast, test everything: more features, and debt follows."
+        },
+        "balanced": {
+          "name": "Steady pace",
+          "pitch": "An update when it is ready: the usual way to play."
+        },
+        "profit": {
+          "name": "Profitable early",
+          "pitch": "Low spending, monetise early, growth waits."
+        },
+        "quality": {
+          "name": "Perfect store rating",
+          "pitch": "Every release is polished: fewer bugs, 5-star reviews."
+        }
+      },
+      "game": {
+        "growth": {
+          "name": "Early access",
+          "pitch": "Release early and keep adding content: debt piles up."
+        },
+        "balanced": {
+          "name": "Controlled launch",
+          "pitch": "A release date kept without madness: the usual way to play."
+        },
+        "profit": {
+          "name": "Small budget",
+          "pitch": "A short game, a small team, every sale counts."
+        },
+        "quality": {
+          "name": "Polish to the end",
+          "pitch": "Delay the launch if needed: a bug-free game."
+        }
+      },
+      "web": {
+        "growth": {
+          "name": "Traffic at any cost",
+          "pitch": "Lots of pages, lots of ads: you grow, debt follows."
+        },
+        "balanced": {
+          "name": "Balance",
+          "pitch": "Traffic and care: the usual way to play."
+        },
+        "profit": {
+          "name": "Profitability",
+          "pitch": "Low spending, every visitor must pay off."
+        },
+        "quality": {
+          "name": "Fast, reliable site",
+          "pitch": "Light pages, zero downtime: a site that lasts."
+        }
+      },
+      "saas": {
+        "growth": {
+          "name": "Market grab",
+          "pitch": "Sign everyone, ship fast: debt follows."
+        },
+        "balanced": {
+          "name": "Healthy growth",
+          "pitch": "Customers and tidy books: the usual way to play."
+        },
+        "profit": {
+          "name": "Profitable from day one",
+          "pitch": "Low spending, every contract must pay."
+        },
+        "quality": {
+          "name": "Enterprise reliability",
+          "pitch": "Uptime and security first: software that lasts."
+        }
+      },
+      "ai": {
+        "growth": {
+          "name": "A model a month",
+          "pitch": "Ship fast, get talked about: debt follows."
+        },
+        "balanced": {
+          "name": "Balance",
+          "pitch": "Regular, tested releases: the usual way to play."
+        },
+        "profit": {
+          "name": "Server costs in check",
+          "pitch": "Every request must earn more than it costs."
+        },
+        "quality": {
+          "name": "Reliable answers",
+          "pitch": "Fewer errors and hallucinations: an AI that lasts."
+        }
+      }
+    },
+    "themeByType": {
+      "app": {
+        "health": "Appointments, medicine reminders: slow to start, people stay.",
+        "finance": "Budget and payments in your pocket: pays more, security costs.",
+        "education": "Revision and quizzes on the go: many students, small budgets.",
+        "food": "Delivery and recipes: shared fast, left fast.",
+        "travel": "Tickets and offline maps: dreamy, seasonal users.",
+        "green": "Daily carbon footprint: good press, reluctant payers.",
+        "social": "Stories and friend groups: viral, but hard to monetise.",
+        "sport": "Workouts and friend leaderboards: a loyal community."
+      },
+      "game": {
+        "health": "A wellness or rehab game: niche, but loyal.",
+        "finance": "A tycoon and stock-market game: players who count everything.",
+        "education": "An educational game: schools buy, students play.",
+        "food": "A rush cooking game: easy to pick up, quickly forgotten.",
+        "travel": "A world-exploration game: lots of scenery to build.",
+        "green": "An eco city-builder: good press, small budgets.",
+        "social": "A game to play with friends: viral, but needs servers.",
+        "sport": "A sports and league game: a loyal community."
+      },
+      "web": {
+        "health": "A health info and booking site: people come back.",
+        "finance": "A bank and loan comparison site: generous advertisers.",
+        "education": "Online courses: many students, small budgets.",
+        "food": "Recipes and delivery: shared fast, left fast.",
+        "travel": "A travel and deals site: seasonal traffic.",
+        "green": "A second-hand and zero-waste site: good press, small margins.",
+        "social": "A forum or network: viral, but hard to monetise.",
+        "sport": "Scores and sports gear: a loyal community."
+      },
+      "saas": {
+        "health": "Software for practices and clinics: slow to sell, loyal.",
+        "finance": "Accounting and payments for companies: pays well, security costs.",
+        "education": "Software for schools and trainers: many users, small budgets.",
+        "food": "POS and orders for restaurants: adopted fast, left fast.",
+        "travel": "Bookings for hotels and agencies: seasonal customers.",
+        "green": "Carbon reporting for companies: good press, tight budgets.",
+        "social": "A community tool for brands: viral, hard to sell.",
+        "sport": "Club and gym management: loyal customers."
+      },
+      "ai": {
+        "health": "A diagnosis-assist AI: sensitive data, trust earned slowly.",
+        "finance": "A fraud-detection AI: rich customers, costly security.",
+        "education": "An AI tutor: many students, small budgets.",
+        "food": "A recipe and meal-plan AI: fun, but wears off.",
+        "travel": "An AI travel agent: dreamy, seasonal users.",
+        "green": "An AI that cuts energy bills: good press.",
+        "social": "An AI that makes posts and avatars: viral, low revenue.",
+        "sport": "An AI sports coach: a loyal community."
+      }
+    },
+    "firstHireByType": {
+      "app": {
+        "SENIOR_BEARD": "Has seen three generations of phones: nothing crashes.",
+        "TEN_X": "Ships a feature a day, debt follows.",
+        "RUSTACEAN": "Rewrites the app core so it never crashes.",
+        "FULLSTACK": "Builds the app and the server: the safe pick to launch.",
+        "DESIGNER": "Screens everyone gets at first glance.",
+        "PRODUCT_OWNER": "Knows what users want before they do.",
+        "AI_AGENT": "Codes day and night, never sleeps."
+      },
+      "game": {
+        "SENIOR_BEARD": "Shipped games on tape: the engine holds.",
+        "TEN_X": "A level a night, and a few bugs by morning.",
+        "RUSTACEAN": "A fast engine with no memory leaks.",
+        "FULLSTACK": "Gameplay, menus and servers: a jack of all trades.",
+        "DESIGNER": "Characters and scenery that make people want to play.",
+        "PRODUCT_OWNER": "A game designer at heart: knows what makes a game fun.",
+        "AI_AGENT": "Generates levels and dialogue nonstop."
+      },
+      "web": {
+        "SENIOR_BEARD": "Knew the early web: the site never goes down.",
+        "TEN_X": "A page an hour, debt follows.",
+        "RUSTACEAN": "A server that takes every traffic spike.",
+        "FULLSTACK": "Front, back and database: the safe pick for a site.",
+        "DESIGNER": "Clear pages that make people stay.",
+        "PRODUCT_OWNER": "Watches the traffic numbers and decides fast.",
+        "AI_AGENT": "Writes pages and tests nonstop."
+      },
+      "saas": {
+        "SENIOR_BEARD": "Knows what big accounts demand: nothing breaks.",
+        "TEN_X": "Ships customer requests in a day.",
+        "RUSTACEAN": "A fast, safe API, ready for security audits.",
+        "FULLSTACK": "The dashboard and the API: a jack of all trades.",
+        "DESIGNER": "Business software customers enjoy opening.",
+        "PRODUCT_OWNER": "Talks to customers and owns the roadmap: the recommended pick.",
+        "AI_AGENT": "Automates support and tests."
+      },
+      "ai": {
+        "SENIOR_BEARD": "Trained neural nets before it was cool.",
+        "TEN_X": "A prototype a day, demos that wow.",
+        "RUSTACEAN": "Cuts response time and the server bill.",
+        "FULLSTACK": "Wires the model into a real app.",
+        "DESIGNER": "Makes the AI easy for everyone.",
+        "PRODUCT_OWNER": "Finds the real problem your AI solves.",
+        "AI_AGENT": "An AI that codes an AI: the obvious pick here."
+      }
+    }
   }
 }

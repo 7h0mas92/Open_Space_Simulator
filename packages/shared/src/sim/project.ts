@@ -5,12 +5,14 @@ import { PRICING_MODELS, type PricingModel } from './pricing.js';
 
 /**
  * Projet de la startup, créé étape par étape au début d'une partie : le produit (application
- * mobile, jeu vidéo, site web…), son thème (santé, finance…), le public visé, le modèle
- * économique de départ, la stratégie, les choix techniques et le premier dev embauché.
+ * mobile, jeu vidéo, site web…), deux choix propres à ce produit (genre et plateforme d'un jeu,
+ * usage et plateformes d'une app, modèle d'une IA…), son thème (santé, finance…), le public
+ * visé, le modèle économique de départ, la stratégie, les choix techniques et le premier dev.
  *
- * Le projet est écrit dans la graine (`project:<type>-<thème>-<5 lettres>:<graine>`), comme la
- * légende du mode Carrière : le serveur le retrouve en rejouant la partie, sans changer l'API ni
- * la base. Le nom de la startup, lui, n'a aucun effet : il vit dans l'état (`companyName`).
+ * Le projet est écrit dans la graine (`project:<type>-<thème>-<5 lettres><2 chiffres>:<graine>`),
+ * comme la légende du mode Carrière : le serveur le retrouve en rejouant la partie, sans changer
+ * l'API ni la base. Le nom de la startup, lui, n'a aucun effet : il vit dans l'état
+ * (`companyName`).
  *
  * Effets en jeu, tous sans tirage de plus (multiplicateurs, ajouts fixes, autres poids) :
  * - croissance, départs, revenu par utilisateur, contrats B2B, hébergement, dépenses ;
@@ -78,6 +80,10 @@ export type ProjectFirstHire = z.infer<typeof ProjectFirstHireSchema>;
 /** Le projet complet, choisi étape par étape avant la partie. */
 export interface Project {
   type: ProjectType;
+  /** Choix propre au produit (genre d'un jeu, usage d'une app…) : un id de `PROJECT_FOCUSES`. */
+  focus: string;
+  /** Second choix propre au produit (plateforme, acquisition, modèle…) : un id de `PROJECT_CHANNELS`. */
+  channel: string;
   theme: ProjectTheme;
   audience: ProjectAudience;
   /** Modèle économique de départ (modifiable ensuite dans Business, comme d'habitude). */
@@ -154,6 +160,143 @@ export const PROJECT_TYPE_EFFECTS: Record<ProjectType, ProfileDelta> = {
   ai: { growth: 1.05, arpu: 1.1, b2b: 1.1, hosting: 1.4, hypePerDay: 0.08 },
 };
 
+type TaskShift = Partial<Record<TaskType, number>>;
+
+/** Une option propre à un produit : ses effets et son poids en plus dans le Kanban. */
+export interface ProjectVariant {
+  id: string;
+  effects: ProfileDelta;
+  tasks?: TaskShift;
+}
+
+/**
+ * Premier choix propre au produit : le genre d'un jeu, l'usage d'une app, le type de site, la
+ * cible d'un SaaS, le produit d'une IA. La première option de chaque liste est la référence
+ * (aucun effet). L'ordre ne doit plus changer : l'index est écrit dans la graine.
+ */
+export const PROJECT_FOCUSES: Record<ProjectType, readonly ProjectVariant[]> = {
+  app: [
+    { id: 'utility', effects: {} },
+    { id: 'community', effects: { growth: 1.1, churn: 1.05, hosting: 1.1 } },
+    { id: 'matching', effects: { growth: 0.9, arpu: 1.15, b2b: 1.1 }, tasks: { FEATURE: 1 } },
+    { id: 'habits', effects: { churn: 0.88, arpu: 1.05 } },
+    { id: 'camera', effects: { growth: 1.15, hosting: 1.2, hypePerDay: 0.02 } },
+  ],
+  game: [
+    { id: 'action', effects: {} },
+    {
+      id: 'rpg',
+      effects: { growth: 0.9, churn: 0.85, arpu: 1.1, debt: 1.1 },
+      tasks: { FEATURE: 1 },
+    },
+    { id: 'casual', effects: { growth: 1.15, churn: 1.1, arpu: 0.85 } },
+    { id: 'cozy', effects: { growth: 0.95, churn: 0.85, hypePerDay: 0.01 } },
+    {
+      id: 'online',
+      effects: { growth: 1.1, hosting: 1.3, stabilityPerDay: -0.04 },
+      tasks: { INFRA: 2 },
+    },
+  ],
+  web: [
+    { id: 'shop', effects: {} },
+    { id: 'media', effects: { growth: 1.15, arpu: 0.85, hypePerDay: 0.01 } },
+    { id: 'marketplace', effects: { growth: 0.9, b2b: 1.2 }, tasks: { FEATURE: 1 } },
+    { id: 'comparator', effects: { growth: 1.1, churn: 1.1 } },
+    { id: 'forum', effects: { churn: 0.9, hosting: 1.1 } },
+  ],
+  saas: [
+    { id: 'smb', effects: {} },
+    { id: 'enterprise', effects: { growth: 0.8, churn: 0.85, b2b: 1.4 }, tasks: { REFACTO: 1 } },
+    { id: 'developers', effects: { growth: 1.1, hosting: 1.15 }, tasks: { INFRA: 1 } },
+    { id: 'freelancers', effects: { growth: 1.15, churn: 1.1, arpu: 0.85 } },
+  ],
+  ai: [
+    { id: 'assistant', effects: {} },
+    { id: 'images', effects: { hosting: 1.2, hypePerDay: 0.02 } },
+    { id: 'agents', effects: { b2b: 1.2, debt: 1.1, stabilityPerDay: -0.03 } },
+    { id: 'copilot', effects: { growth: 0.9, arpu: 1.15 } },
+  ],
+};
+
+/**
+ * Second choix propre au produit : la plateforme d'un jeu ou d'une app, l'acquisition d'un site,
+ * la vente d'un SaaS, le modèle d'une IA. Même règle : la première option est la référence.
+ */
+export const PROJECT_CHANNELS: Record<ProjectType, readonly ProjectVariant[]> = {
+  app: [
+    { id: 'both', effects: {} },
+    { id: 'ios', effects: { growth: 0.9, arpu: 1.15 } },
+    { id: 'android', effects: { growth: 1.1, arpu: 0.9 }, tasks: { BUGFIX: 1 } },
+    { id: 'cross', effects: { expenses: 0.92, debt: 1.1, stabilityPerDay: -0.03 } },
+  ],
+  game: [
+    { id: 'pc', effects: {} },
+    { id: 'console', effects: { growth: 0.9, arpu: 1.2, expenses: 1.05 }, tasks: { BUGFIX: 1 } },
+    { id: 'mobile', effects: { growth: 1.2, churn: 1.1, arpu: 0.8 } },
+    { id: 'vr', effects: { growth: 0.8, arpu: 1.15, hypePerDay: 0.04 } },
+  ],
+  web: [
+    { id: 'wordOfMouth', effects: {} },
+    { id: 'seo', effects: { growth: 0.9, churn: 0.9 } },
+    { id: 'social', effects: { churn: 1.1, hypePerDay: 0.02 } },
+    { id: 'ads', effects: { growth: 1.2, expenses: 1.08 } },
+  ],
+  saas: [
+    { id: 'selfServe', effects: {} },
+    { id: 'sales', effects: { growth: 0.9, b2b: 1.25, expenses: 1.1 } },
+    { id: 'partners', effects: { growth: 1.05, arpu: 0.9, b2b: 1.1 } },
+    { id: 'openSource', effects: { growth: 1.2, arpu: 0.85, hypePerDay: 0.02 } },
+  ],
+  ai: [
+    { id: 'labApi', effects: {} },
+    { id: 'openModel', effects: { hosting: 0.85, stabilityPerDay: -0.03 }, tasks: { INFRA: 1 } },
+    {
+      id: 'inHouse',
+      effects: { hosting: 1.25, expenses: 1.1, hypePerDay: 0.04 },
+      tasks: { INFRA: 2 },
+    },
+    { id: 'onDevice', effects: { growth: 0.9, hosting: 0.7 }, tasks: { BUGFIX: 1 } },
+  ],
+};
+
+/** Option d'une liste par son id (la référence si l'id n'existe pas pour ce produit). */
+function variantOf(list: readonly ProjectVariant[], id: string): ProjectVariant {
+  return list.find((variant) => variant.id === id) ?? list[0] ?? { id: '', effects: {} };
+}
+
+/** Option de référence (la première) de chaque choix propre au produit. */
+export function defaultVariants(type: ProjectType): { focus: string; channel: string } {
+  return {
+    focus: PROJECT_FOCUSES[type][0]?.id ?? '',
+    channel: PROJECT_CHANNELS[type][0]?.id ?? '',
+  };
+}
+
+/**
+ * Choix conseillés pour chaque produit, affichés dans l'assistant (une étoile). Ce ne sont que
+ * des conseils : tous les choix restent possibles.
+ */
+export const PROJECT_RECOMMENDED: Record<
+  ProjectType,
+  {
+    audience: ProjectAudience;
+    pricing: PricingModel;
+    stack: ProjectStack;
+    firstHire: ProjectFirstHire;
+  }
+> = {
+  app: { audience: 'public', pricing: 'FREEMIUM', stack: 'modern', firstHire: 'FULLSTACK' },
+  game: { audience: 'public', pricing: 'ONE_TIME', stack: 'modern', firstHire: 'DESIGNER' },
+  web: { audience: 'public', pricing: 'FREE_ADS', stack: 'proven', firstHire: 'FULLSTACK' },
+  saas: {
+    audience: 'business',
+    pricing: 'SUBSCRIPTION',
+    stack: 'proven',
+    firstHire: 'PRODUCT_OWNER',
+  },
+  ai: { audience: 'business', pricing: 'SUBSCRIPTION', stack: 'bleeding', firstHire: 'AI_AGENT' },
+};
+
 /** Le thème nuance un peu le type (moins de 15 %). */
 export const PROJECT_THEME_EFFECTS: Record<ProjectTheme, ProfileDelta> = {
   /** Santé : on y vient doucement, on y reste. */
@@ -219,6 +362,8 @@ export const PROJECT_MODES: readonly GameMode[] = [
  */
 export const DEFAULT_PROJECT: Readonly<Project> = {
   type: 'app',
+  focus: 'utility',
+  channel: 'both',
   theme: 'health',
   audience: 'public',
   pricing: 'FREEMIUM',
@@ -258,13 +403,26 @@ function decode<K extends CodedChoice>(key: K, letter: string | undefined): Proj
   return index < 0 ? null : (list[index] as Project[K]);
 }
 
-/** `project:<type>-<thème>-<5 lettres>:` ; l'ancien format sans les lettres reste lisible. */
-const PROJECT_SEED = /^project:([a-z]+)-([a-z]+)(?:-([a-z0-9]{5}))?:/;
+/**
+ * `project:<type>-<thème>-<5 lettres><2 chiffres>:` ; les chiffres sont l'index des deux choix
+ * propres au produit. Les anciens formats (sans chiffres, sans lettres) restent lisibles, avec
+ * les choix de référence.
+ */
+const PROJECT_SEED = /^project:([a-z]+)-([a-z]+)(?:-([a-z0-9]{5})([0-9]{2})?)?:/;
 
 /** Graine d'une partie avec un projet : le projet, puis la graine habituelle. */
 export function projectSeed(project: Project, base: string): string {
   const codes = CODED_CHOICES.map((key) => encode(key, project[key])).join('');
-  return `project:${project.type}-${project.theme}-${codes}:${base}`;
+  const index = (list: readonly ProjectVariant[], id: string) =>
+    Math.max(
+      0,
+      list.findIndex((variant) => variant.id === id),
+    );
+  const variants = `${index(PROJECT_FOCUSES[project.type], project.focus)}${index(
+    PROJECT_CHANNELS[project.type],
+    project.channel,
+  )}`;
+  return `project:${project.type}-${project.theme}-${codes}${variants}:${base}`;
 }
 
 /** Projet écrit dans la graine, ou null (graine sans projet, ou projet inconnu). */
@@ -274,7 +432,12 @@ export function projectOfSeed(seed: string): Project | null {
   const type = ProjectTypeSchema.safeParse(match[1]);
   const theme = ProjectThemeSchema.safeParse(match[2]);
   if (!type.success || !theme.success) return null;
-  const project: Project = { ...DEFAULT_PROJECT, type: type.data, theme: theme.data };
+  const project: Project = {
+    ...DEFAULT_PROJECT,
+    ...defaultVariants(type.data),
+    type: type.data,
+    theme: theme.data,
+  };
   const codes = match[3];
   if (codes === undefined) return project;
   const audience = decode('audience', codes[0]);
@@ -283,13 +446,28 @@ export function projectOfSeed(seed: string): Project | null {
   const stack = decode('stack', codes[3]);
   const firstHire = decode('firstHire', codes[4]);
   if (!audience || !pricing || !strategy || !stack || !firstHire) return null;
-  return { ...project, audience, pricing, strategy, stack, firstHire };
+  const digits = match[4];
+  const focus = PROJECT_FOCUSES[type.data][Number(digits?.[0] ?? 0)];
+  const channel = PROJECT_CHANNELS[type.data][Number(digits?.[1] ?? 0)];
+  if (!focus || !channel) return null;
+  return {
+    ...project,
+    focus: focus.id,
+    channel: channel.id,
+    audience,
+    pricing,
+    strategy,
+    stack,
+    firstHire,
+  };
 }
 
 /** Effets de chaque choix du projet, dans l'ordre des étapes. */
 export function projectDeltas(project: Project): ProfileDelta[] {
   return [
     PROJECT_TYPE_EFFECTS[project.type],
+    variantOf(PROJECT_FOCUSES[project.type], project.focus).effects,
+    variantOf(PROJECT_CHANNELS[project.type], project.channel).effects,
     PROJECT_THEME_EFFECTS[project.theme],
     PROJECT_AUDIENCE_EFFECTS[project.audience],
     PROJECT_STRATEGY_EFFECTS[project.strategy],
@@ -342,24 +520,32 @@ export const PROJECT_TASK_WEIGHTS: Record<ProjectType, Readonly<Record<TaskType,
 };
 
 /** La stratégie et les choix techniques déplacent un peu le mélange des tâches. */
-const STRATEGY_TASK_SHIFT: Record<ProjectStrategy, Partial<Record<TaskType, number>>> = {
+const STRATEGY_TASK_SHIFT: Record<ProjectStrategy, TaskShift> = {
   growth: { FEATURE: 1 },
   balanced: {},
   profit: {},
   quality: { REFACTO: 1, BUGFIX: 1 },
 };
-const STACK_TASK_SHIFT: Record<ProjectStack, Partial<Record<TaskType, number>>> = {
+const STACK_TASK_SHIFT: Record<ProjectStack, TaskShift> = {
   proven: {},
   modern: {},
   bleeding: { BUGFIX: 1, INFRA: 1 },
 };
 
-/** Poids des types de tâche de code pour un projet (produit, stratégie, choix techniques). */
+/**
+ * Poids des types de tâche de code pour un projet (produit et ses deux choix propres, stratégie,
+ * choix techniques).
+ */
 export function projectTaskWeights(project: Project): Record<TaskType, number> {
   const base = PROJECT_TASK_WEIGHTS[project.type];
-  const strategy = STRATEGY_TASK_SHIFT[project.strategy];
-  const stack = STACK_TASK_SHIFT[project.stack];
-  const weight = (type: TaskType) => base[type] + (strategy[type] ?? 0) + (stack[type] ?? 0);
+  const shifts: TaskShift[] = [
+    variantOf(PROJECT_FOCUSES[project.type], project.focus).tasks ?? {},
+    variantOf(PROJECT_CHANNELS[project.type], project.channel).tasks ?? {},
+    STRATEGY_TASK_SHIFT[project.strategy],
+    STACK_TASK_SHIFT[project.stack],
+  ];
+  const weight = (type: TaskType) =>
+    shifts.reduce((sum, shift) => sum + (shift[type] ?? 0), base[type]);
   return {
     FEATURE: weight('FEATURE'),
     REFACTO: weight('REFACTO'),
