@@ -77,6 +77,11 @@ export function App() {
     if (status === 'authenticated') void syncOfflineProgress();
   }, [status]);
 
+  // Une partie lancée depuis « Créer ton projet » ramène à l'accueil, pas à l'assistant.
+  useEffect(() => {
+    if (inGame) setScreen((current) => (current === 'project' ? 'home' : current));
+  }, [inGame]);
+
   if (inGame) {
     return (
       <Suspense fallback={<p className="loading">{t('auth.loading')}</p>}>
