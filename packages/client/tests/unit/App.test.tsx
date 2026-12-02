@@ -191,16 +191,28 @@ describe('App', () => {
     render(<App />);
     await userEvent.click(await screen.findByTestId('mode-NORMAL'));
     expect(screen.getByRole('heading', { level: 1, name: 'Créer ton projet' })).toBeInTheDocument();
-    expect(screen.getByText('Étape 1 sur 8')).toBeInTheDocument();
+    expect(screen.getByText('Étape 1 sur 10')).toBeInTheDocument();
     const game = screen.getByRole('radio', { name: /Jeu vidéo/ });
     await userEvent.click(game);
     expect(game).toHaveAttribute('aria-checked', 'true');
+    // Les deux étapes suivantes sont propres au jeu vidéo : le genre, puis la plateforme.
+    await userEvent.click(screen.getByTestId('project-next'));
+    expect(screen.getByRole('heading', { name: 'Quel genre de jeu ?' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /Jeu de rôle/ }));
+    await userEvent.click(screen.getByTestId('project-next'));
+    expect(screen.getByRole('heading', { name: 'Sur quelle plateforme ?' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /Consoles/ }));
     await userEvent.click(screen.getByTestId('project-next'));
     await userEvent.click(screen.getByRole('radio', { name: /Sport/ }));
+    // Le public parle de joueurs, et le modèle conseillé pour un jeu porte une étoile.
+    await userEvent.click(screen.getByTestId('project-next'));
+    expect(screen.getByRole('radio', { name: /Joueurs hardcore/ })).toBeInTheDocument();
     // La fiche du projet suit les choix.
     const sheet = screen.getByRole('complementary');
     expect(sheet).toHaveTextContent('Jeu vidéo');
     expect(sheet).toHaveTextContent('Sport');
+    expect(sheet).toHaveTextContent('Jeu de rôle');
+    expect(sheet).toHaveTextContent('Consoles');
     // Dernière étape : le nom, puis le lancement.
     await userEvent.click(screen.getByTestId('project-step-name'));
     const name = screen.getByTestId('project-name');

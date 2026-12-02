@@ -1801,7 +1801,7 @@
 
 .project-steps li {
   flex: 1 1 0;
-  min-width: 0;
+  min-width: var(--touch);
 }
 
 .project-steps button {
@@ -1878,9 +1878,16 @@
 }
 
 /* Sur téléphone et tablette, les pastilles ne montrent que leur numéro ou leur icône. */
-@media (max-width: 1099px) {
+/* Dix étapes : sous 1280 px, les pastilles ne montrent que leur numéro ou leur icône, et la
+   rangée défile sur les plus petits écrans. */
+@media (max-width: 1279px) {
   .project-step-label {
     display: none;
+  }
+
+  .project-steps {
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .project-steps button {
@@ -1975,6 +1982,17 @@
 .project-card-head strong {
   flex: 1;
   min-width: 0;
+}
+
+.project-card-advice {
+  flex: none;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .project-card-check {

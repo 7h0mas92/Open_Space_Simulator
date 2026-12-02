@@ -49,7 +49,10 @@ Les plus importantes ; le détail est dans `docs/etat/` et le README.
   passe par `ProjectProfile` (1 ou 0 sans projet) pour garder les parties sans projet identiques au
   bit près. Les modes qui proposent le choix sont dans `PROJECT_MODES` (jamais le Daily).
   Format : `project:<type>-<thème>-<5 lettres>:…` (public, modèle, stratégie, technique, premier
-  dev ; l'ancien format sans lettres se lit avec les choix par défaut, tous neutres). Graine
+  dev ; l'ancien format sans lettres se lit avec les choix par défaut, tous neutres), suivi de
+  deux chiffres : index du choix propre au produit (`PROJECT_FOCUSES[type]`) et du canal
+  (`PROJECT_CHANNELS[type]`). L'option 0 de chaque liste est la référence (`{}`) ; **ne jamais
+  réordonner ces listes** (ajouter en fin seulement), sinon les anciennes graines changent. Graine
   ≤ 64 caractères. Le nom choisi n'est pas dans la graine mais dans `state.companyName`
   (nullable, défaut `null`) : la vue l'affiche, les classements gardent le nom tiré de la graine.
 - **Nouveau mode de jeu** : l'ajouter à `GAME_MODES` et à `MODE_RULES`, à l'enum Prisma `GameMode` (migration

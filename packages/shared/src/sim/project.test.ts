@@ -6,27 +6,38 @@ import {
   DEFAULT_PROJECT,
   NEUTRAL_PROJECT_PROFILE,
   PROJECT_AUDIENCES,
+  PROJECT_CHANNELS,
+  PROJECT_FOCUSES,
+  PROJECT_RECOMMENDED,
   PROJECT_FIRST_HIRES,
   PROJECT_STACKS,
   PROJECT_STRATEGIES,
   PROJECT_TASK_WEIGHTS,
   PROJECT_THEMES,
   PROJECT_TYPES,
+  defaultVariants,
   projectOfSeed,
   projectProfile,
   projectProfileOfSeed,
   projectSeed,
+  projectTaskWeights,
 } from './project.js';
 
 describe('Projet choisi en début de partie', () => {
   it('écrit le projet dans la graine et le relit', () => {
     for (const type of PROJECT_TYPES)
       for (const theme of PROJECT_THEMES)
-        expect(projectOfSeed(projectSeed({ ...DEFAULT_PROJECT, type, theme }, 'x'))).toEqual({
-          ...DEFAULT_PROJECT,
-          type,
-          theme,
-        });
+        expect(
+          projectOfSeed(
+            projectSeed({ ...DEFAULT_PROJECT, ...defaultVariants(type), type, theme }, 'x'),
+          ),
+        ).toEqual({ ...DEFAULT_PROJECT, ...defaultVariants(type), type, theme });
+    for (const type of PROJECT_TYPES)
+      for (const focus of PROJECT_FOCUSES[type])
+        for (const channel of PROJECT_CHANNELS[type]) {
+          const project = { ...DEFAULT_PROJECT, type, focus: focus.id, channel: channel.id };
+          expect(projectOfSeed(projectSeed(project, 'x'))).toEqual(project);
+        }
     const all = [
       ...PROJECT_AUDIENCES.map((audience) => ({ ...DEFAULT_PROJECT, audience })),
       ...PRICING_MODELS.map((pricing) => ({ ...DEFAULT_PROJECT, pricing })),
@@ -40,8 +51,22 @@ describe('Projet choisi en début de partie', () => {
   it('relit l’ancien format (produit et thème seuls) avec les choix de référence', () => {
     expect(projectOfSeed('project:game-sport:2026-12-02.abc')).toEqual({
       ...DEFAULT_PROJECT,
+      focus: 'action',
+      channel: 'pc',
       type: 'game',
       theme: 'sport',
+    });
+    // Format de l'assistant en 8 étapes (5 lettres, sans les deux chiffres du produit).
+    expect(projectOfSeed('project:ai-food-bfqp5:2026-12-02.abc')).toEqual({
+      ...DEFAULT_PROJECT,
+      type: 'ai',
+      theme: 'food',
+      focus: 'assistant',
+      channel: 'labApi',
+      audience: 'business',
+      strategy: 'quality',
+      stack: 'proven',
+      firstHire: 'DESIGNER',
     });
   });
 
@@ -49,6 +74,8 @@ describe('Projet choisi en début de partie', () => {
     expect(projectOfSeed('2026-12-02.abc')).toBeNull();
     expect(projectOfSeed('project:robot-health:2026-12-02.abc')).toBeNull();
     expect(projectOfSeed('project:app-food-zzzzz:2026-12-02.abc')).toBeNull();
+    // Index d'un choix propre au produit hors de la liste (le SaaS n'a que 4 cibles).
+    expect(projectOfSeed('project:saas-food-pfbm090:2026-12-02.abc')).toBeNull();
     expect(projectOfSeed(careerSeed('pepin', '2026-12-02.abc'))).toBeNull();
     expect(careerLegendOfSeed(projectSeed(DEFAULT_PROJECT, 'x'))).toBeNull();
   });
@@ -60,10 +87,38 @@ describe('Projet choisi en début de partie', () => {
 
   it('tient dans la longueur de graine acceptée par le serveur (64)', () => {
     const longest = projectSeed(
-      { ...DEFAULT_PROJECT, type: 'saas', theme: 'education' },
+      {
+        ...DEFAULT_PROJECT,
+        type: 'saas',
+        focus: 'freelancers',
+        channel: 'openSource',
+        theme: 'education',
+      },
       '2026-12-02.zzzzzz',
     );
     expect(longest.length).toBeLessThanOrEqual(64);
+  });
+
+  it('donne à chaque produit ses propres choix, la référence en premier', () => {
+    for (const type of PROJECT_TYPES) {
+      for (const list of [PROJECT_FOCUSES[type], PROJECT_CHANNELS[type]]) {
+        expect(list.length).toBeGreaterThanOrEqual(4);
+        expect(list.length).toBeLessThanOrEqual(10);
+        expect(list[0]?.effects).toEqual({});
+        expect(new Set(list.map((variant) => variant.id)).size).toBe(list.length);
+      }
+      const advice = PROJECT_RECOMMENDED[type];
+      expect(PROJECT_AUDIENCES).toContain(advice.audience);
+      expect(PRICING_MODELS).toContain(advice.pricing);
+    }
+    // Le genre d'un jeu et sa plateforme changent la partie.
+    const game = { ...DEFAULT_PROJECT, type: 'game' as const, focus: 'online', channel: 'console' };
+    const profile = projectProfile(game);
+    const base = projectProfile({ ...game, ...defaultVariants('game') });
+    expect(profile.hosting).toBeCloseTo(base.hosting * 1.3);
+    expect(profile.arpu).toBeCloseTo(base.arpu * 1.2);
+    expect(projectTaskWeights(game).INFRA).toBe(PROJECT_TASK_WEIGHTS.game.INFRA + 2);
+    expect(projectTaskWeights(game).BUGFIX).toBe(PROJECT_TASK_WEIGHTS.game.BUGFIX + 1);
   });
 
   it('laisse les parties sans projet au profil neutre (1 partout, 0 de hype)', () => {

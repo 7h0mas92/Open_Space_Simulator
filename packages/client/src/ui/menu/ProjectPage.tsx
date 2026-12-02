@@ -6,6 +6,9 @@ import {
   PRICING_MODELS,
   PROJECT_AUDIENCE_EFFECTS,
   PROJECT_AUDIENCES,
+  PROJECT_CHANNELS,
+  PROJECT_FOCUSES,
+  PROJECT_RECOMMENDED,
   PROJECT_FIRST_HIRES,
   PROJECT_STACK_EFFECTS,
   PROJECT_STACKS,
@@ -16,6 +19,7 @@ import {
   PROJECT_TYPE_EFFECTS,
   PROJECT_TYPES,
   companyName,
+  defaultVariants,
   projectProfile,
   type GameMode,
   type PricingModel,
@@ -29,7 +33,9 @@ import { useGame } from '../store/game';
 import { MODE_ICONS } from './ModePicker';
 import {
   PROJECT_AUDIENCE_ICONS,
+  PROJECT_CHANNEL_ICONS,
   PROJECT_FIRST_HIRE_ICONS,
+  PROJECT_FOCUS_ICONS,
   PROJECT_STACK_ICONS,
   PROJECT_STRATEGY_ICONS,
   PROJECT_THEME_ICONS,
@@ -163,8 +169,12 @@ function randomOf<T>(items: readonly T[], fallback: T): T {
 }
 
 function randomProject(): Project {
+  const type = randomOf(PROJECT_TYPES, DEFAULT_PROJECT.type);
+  const variantId = (list: readonly { id: string }[]) => randomOf(list, { id: '' }).id;
   return {
-    type: randomOf(PROJECT_TYPES, DEFAULT_PROJECT.type),
+    type,
+    focus: variantId(PROJECT_FOCUSES[type]),
+    channel: variantId(PROJECT_CHANNELS[type]),
     theme: randomOf(PROJECT_THEMES, DEFAULT_PROJECT.theme),
     audience: randomOf(PROJECT_AUDIENCES, DEFAULT_PROJECT.audience),
     pricing: randomOf(PRICING_MODELS, DEFAULT_PROJECT.pricing),
@@ -186,6 +196,8 @@ interface Choice<T extends string> {
   name: string;
   pitch: string;
   effects: Effect[];
+  /** Choix conseillé pour le produit choisi (une étoile sur la carte). */
+  recommended?: boolean;
 }
 
 /** Grille de cartes à choix unique (boutons radio accessibles). */
@@ -224,6 +236,11 @@ function ChoiceGrid<T extends string>({
               {choice.icon}
             </span>
             <strong>{choice.name}</strong>
+            {choice.recommended && (
+              <span className="project-card-advice" title={t('project.recommendedHint')}>
+                ★ {t('project.recommended')}
+              </span>
+            )}
             <span className="project-card-check" aria-hidden="true">
               ✓
             </span>
@@ -238,6 +255,8 @@ function ChoiceGrid<T extends string>({
 
 const STEPS = [
   'type',
+  'focus',
+  'channel',
   'theme',
   'audience',
   'pricing',
@@ -272,11 +291,35 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
   const goTo = (index: number) => {
     setStep(index);
     setReached((value) => Math.max(value, index));
+    // Nouvelle étape : on remonte en haut de l'assistant, et la pastille de l'étape reste visible
+    // dans la rangée qui défile sur mobile.
+    requestAnimationFrame(() =>
+      document
+        .querySelector(`[data-testid="project-step-${STEPS[index] ?? 'type'}"]`)
+        ?.scrollIntoView?.({ block: 'nearest', inline: 'center' }),
+    );
   };
   const set =
     <K extends keyof Project>(key: K) =>
     (value: Project[K]) =>
-      setProject({ ...project, [key]: value });
+      setProject(
+        key === 'type' && value !== project.type
+          ? // Un autre produit : ses deux choix propres repartent de la référence.
+            {
+              ...project,
+              type: value as Project['type'],
+              ...defaultVariants(value as Project['type']),
+            }
+          : { ...project, [key]: value },
+      );
+  /** Texte d'une clé calculée (les ids des choix propres au produit sont de simples chaînes). */
+  const text = (key: string): string => t(key as never);
+  const advice = PROJECT_RECOMMENDED[project.type];
+  /** Titre, sous-titre et nom court d'une étape (les étapes du produit changent avec lui). */
+  const stepText = (id: Step, field: 'short' | 'title' | 'hint') =>
+    id === 'focus' || id === 'channel'
+      ? t(`project.steps.${id}.${project.type}.${field}`)
+      : t(`project.steps.${id}.${field}`);
 
   const choices = {
     type: PROJECT_TYPES.map((value) => ({
@@ -293,12 +336,27 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
       pitch: t(`project.themes.${value}.pitch`),
       effects: effects(PROJECT_THEME_EFFECTS[value]),
     })),
+    focus: PROJECT_FOCUSES[project.type].map((variant) => ({
+      value: variant.id,
+      icon: PROJECT_FOCUS_ICONS[project.type][variant.id] ?? '',
+      name: text(`project.focuses.${project.type}.${variant.id}.name`),
+      pitch: text(`project.focuses.${project.type}.${variant.id}.pitch`),
+      effects: effects(variant.effects),
+    })),
+    channel: PROJECT_CHANNELS[project.type].map((variant) => ({
+      value: variant.id,
+      icon: PROJECT_CHANNEL_ICONS[project.type][variant.id] ?? '',
+      name: text(`project.channels.${project.type}.${variant.id}.name`),
+      pitch: text(`project.channels.${project.type}.${variant.id}.pitch`),
+      effects: effects(variant.effects),
+    })),
     audience: PROJECT_AUDIENCES.map((value) => ({
       value,
       icon: PROJECT_AUDIENCE_ICONS[value],
-      name: t(`project.audiences.${value}.name`),
-      pitch: t(`project.audiences.${value}.pitch`),
+      name: t(`project.audienceByType.${project.type}.${value}.name`),
+      pitch: t(`project.audienceByType.${project.type}.${value}.pitch`),
       effects: effects(PROJECT_AUDIENCE_EFFECTS[value]),
+      recommended: value === advice.audience,
     })),
     pricing: PRICING_MODELS.map((value) => ({
       value,
@@ -306,6 +364,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
       name: localized(PRICING_MODEL_INFO[value].name, i18n.language),
       pitch: localized(PRICING_MODEL_INFO[value].description, i18n.language),
       effects: effects(pricingDelta(value)),
+      recommended: value === advice.pricing,
     })),
     strategy: PROJECT_STRATEGIES.map((value) => ({
       value,
@@ -317,9 +376,10 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
     stack: PROJECT_STACKS.map((value) => ({
       value,
       icon: PROJECT_STACK_ICONS[value],
-      name: t(`project.stacks.${value}.name`),
-      pitch: t(`project.stacks.${value}.pitch`),
+      name: t(`project.stackByType.${project.type}.${value}.name`),
+      pitch: t(`project.stackByType.${project.type}.${value}.pitch`),
       effects: effects(PROJECT_STACK_EFFECTS[value]),
+      recommended: value === advice.stack,
     })),
     firstHire: PROJECT_FIRST_HIRES.map((value) => ({
       value,
@@ -328,6 +388,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
       pitch:
         value === 'random' ? t('project.firstHireRandom.pitch') : t(`roleDescriptions.${value}`),
       effects: [],
+      recommended: value === advice.firstHire,
     })),
   };
 
@@ -388,7 +449,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
     const key = current;
     body = (
       <ChoiceGrid
-        label={t(`project.steps.${key}.title`)}
+        label={stepText(key, 'title')}
         choices={choices[key] as readonly Choice<Project[typeof key]>[]}
         value={project[key]}
         onPick={set(key) as (value: Project[typeof key]) => void}
@@ -409,8 +470,8 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
                   type="button"
                   className={`${index === step ? 'current' : ''} ${seen ? 'seen' : ''}`}
                   aria-current={index === step ? 'step' : undefined}
-                  aria-label={t(`project.steps.${id}.short`)}
-                  title={t(`project.steps.${id}.short`)}
+                  aria-label={stepText(id, 'short')}
+                  title={stepText(id, 'short')}
                   onClick={() => goTo(index)}
                   data-testid={`project-step-${id}`}
                 >
@@ -418,7 +479,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
                     {seen && index !== step ? stepIcon(id) : index + 1}
                   </span>
                   <span className="project-step-label" aria-hidden="true">
-                    {t(`project.steps.${id}.short`)}
+                    {stepText(id, 'short')}
                   </span>
                 </button>
               </li>
@@ -436,8 +497,8 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
             <p className="project-step-count">
               {t('project.stepCount', { step: step + 1, total: STEPS.length })}
             </p>
-            <h2 id="project-step-title">{t(`project.steps.${current}.title`)}</h2>
-            <p className="hint">{t(`project.steps.${current}.hint`)}</p>
+            <h2 id="project-step-title">{stepText(current, 'title')}</h2>
+            <p className="hint">{stepText(current, 'hint')}</p>
           </header>
           {body}
           <nav className="project-nav">
@@ -481,7 +542,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
             <div className="project-id-text">
               <h2 id="project-sheet-title">{displayName}</h2>
               <p>
-                {picked('type')?.name} · {picked('theme')?.name}
+                {picked('type')?.name} · {picked('focus')?.name} · {picked('theme')?.name}
               </p>
             </div>
             <button
@@ -511,7 +572,7 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
                     type="button"
                     className={id === current ? 'current' : ''}
                     onClick={() => goTo(STEPS.indexOf(id))}
-                    title={t(`project.steps.${id}.short`)}
+                    title={stepText(id, 'short')}
                   >
                     <span aria-hidden="true">{picked(id)?.icon}</span>
                     {picked(id)?.name}

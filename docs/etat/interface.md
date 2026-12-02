@@ -42,6 +42,11 @@
   droite, risques à gauche) : collée à droite sur grand écran, bandeau repliable en haut sur
   mobile et tablette. « Tout au hasard » et « Lancer maintenant » à tout moment ; le nom choisi
   s'affiche dans le HUD et l'écran de fin.
+- Assistant passé à 10 étapes : après le produit, deux étapes dont le titre, l'aide et les cartes
+  changent selon le produit (« Quel genre de jeu ? », « Sur quelle plateforme ? »…). Public et
+  technique renommés selon le produit (« Joueurs hardcore », « Modèles récents »), badge
+  « ★ Conseillé » sur les choix adaptés au produit. Barre d'étapes défilante en dessous de 1280 px
+  (étape active centrée). Le HUD affiche le genre et la plateforme.
 - Refonte UX/UI, étape 1 (fondations) : design tokens « Bureau de nuit » dans `ui/styles.css`
   (surfaces, texte, accent, couleurs de sens, teintes de catégorie, 10 tailles de texte, rayons,
   ombres, espacements, durées), plus aucune couleur codée en dur hors appli Kanbanana ; titres en
