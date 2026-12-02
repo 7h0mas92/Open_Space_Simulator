@@ -7,6 +7,7 @@ import { CareerPanel } from '../career/CareerPanel';
 import { SelectionBar } from '../build/SelectionBar';
 import { Dashboard } from '../dashboard/Dashboard';
 import { Kanban } from '../kanban/Kanban';
+import { PanelIcon } from '../components/icons';
 import { Credits } from '../settings/Credits';
 import { Leaderboard } from '../meta/Leaderboard';
 import { SaveSlots } from '../menu/SaveSlots';
@@ -35,16 +36,7 @@ import { CampaignPanel } from '../story/CampaignPanel';
 import { ResearchPanel } from '../story/ResearchPanel';
 import { MarketPanel } from '../story/MarketPanel';
 import { MissionPanel } from '../story/MissionPanel';
-import {
-  ActionBar,
-  Alerts,
-  PANEL_ICONS,
-  Clock,
-  Company,
-  Gauges,
-  StepControls,
-  SystemButtons,
-} from './Hud';
+import { ActionBar, Alerts, Clock, Company, Gauges, StepControls, SystemButtons } from './Hud';
 import { Scene } from './Scene';
 import { Sheet } from './Sheet';
 import { StageScreens, stageScreen } from './StageScreens';
@@ -288,7 +280,7 @@ export function GameScreen() {
       {panel && (
         <Sheet
           title={t(`panels.${panel}`)}
-          icon={PANEL_ICONS[panel]}
+          icon={<PanelIcon id={panel} />}
           onClose={() => openPanel(null)}
           {...((PREMISES_ROOMS as readonly string[]).includes(panel)
             ? { onBack: () => openPanel('premises'), backLabel: t('premises.back') }

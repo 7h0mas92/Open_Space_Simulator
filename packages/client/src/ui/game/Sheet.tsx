@@ -16,7 +16,7 @@ export function Sheet({
 }: {
   title: string;
   /** Icône décorative devant le titre (celle du bouton qui a ouvert le panneau). */
-  icon?: string;
+  icon?: ReactNode;
   onClose: () => void;
   /** Flèche retour vers le panneau parent (ex. Locaux), affichée avant le titre. */
   onBack?: () => void;
