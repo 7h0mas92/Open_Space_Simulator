@@ -77,10 +77,13 @@ export function App() {
     if (status === 'authenticated') void syncOfflineProgress();
   }, [status]);
 
-  // Une partie lancée depuis « Créer ton projet » ramène à l'accueil, pas à l'assistant.
-  useEffect(() => {
-    if (inGame) setScreen((current) => (current === 'project' ? 'home' : current));
-  }, [inGame]);
+  // Une partie lancée depuis « Créer ton projet » ramène à l'accueil, pas à l'assistant
+  // (état ajusté pendant le rendu, quand la partie démarre, plutôt que dans un effet).
+  const [wasInGame, setWasInGame] = useState(inGame);
+  if (inGame !== wasInGame) {
+    setWasInGame(inGame);
+    if (inGame && screen === 'project') setScreen('home');
+  }
 
   if (inGame) {
     return (
