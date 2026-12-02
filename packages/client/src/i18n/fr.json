@@ -31,15 +31,6 @@
       "#random · Le Rustacé propose de tout réécrire. Encore."
     ],
     "backdrop": {
-      "news": [
-        "Le CTO propose de tout réécrire en Rust",
-        "Un concurrent lève 40 M€",
-        "Panne de la machine à café au 3e",
-        "Hype record après la démo",
-        "La prod est tombée un vendredi à 17 h",
-        "Le stagiaire a découvert git push --force"
-      ],
-      "columns": ["À faire", "En cours", "Revue", "Fait"],
       "commits": [
         "fix: ça marchait hier",
         "feat: le bouton qui fait tout",
@@ -47,8 +38,6 @@
         "chore: on verra demain",
         "docs: README à jour (presque)"
       ],
-      "months_one": "{{count}} mois",
-      "months_other": "{{count}} mois",
       "ciPassed": "CI ✓ verte",
       "ciFailed": "CI ✗ rouge"
     }

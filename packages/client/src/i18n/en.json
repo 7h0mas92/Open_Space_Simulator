@@ -31,15 +31,6 @@
       "#random · The Rustacean wants to rewrite everything. Again."
     ],
     "backdrop": {
-      "news": [
-        "The CTO wants to rewrite everything in Rust",
-        "A competitor raises €40M",
-        "Coffee machine down on the 3rd floor",
-        "Record hype after the demo",
-        "Prod went down on a Friday at 5 pm",
-        "The intern discovered git push --force"
-      ],
-      "columns": ["To do", "In progress", "Review", "Done"],
       "commits": [
         "fix: it worked yesterday",
         "feat: the button that does everything",
@@ -47,8 +38,6 @@
         "chore: we'll see tomorrow",
         "docs: README up to date (almost)"
       ],
-      "months_one": "{{count}} month",
-      "months_other": "{{count}} months",
       "ciPassed": "CI ✓ green",
       "ciFailed": "CI ✗ red"
     }

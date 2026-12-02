@@ -22,7 +22,7 @@ function readPalette(): BackdropPalette {
 }
 
 /**
- * Fond animé de l'écran d'accueil : une scène parmi quatre, tirée au hasard à chaque chargement
+ * Fond animé de l'écran d'accueil : New York ou le mur de code, tiré au hasard à chaque chargement
  * (`Math.random`, jamais le RNG de la partie). Canvas 2D derrière le menu, décoratif (masqué
  * aux lecteurs d'écran). Économe : 30 images/s au plus, résolution plafonnée sur téléphone,
  * pause quand l'onglet est caché, image fixe avec « Réduire les animations ».
@@ -43,10 +43,7 @@ export function MenuBackdrop() {
       return Array.isArray(value) ? value.map(String) : [];
     };
     const texts: BackdropTexts = {
-      news: list('menu.backdrop.news'),
-      columns: list('menu.backdrop.columns'),
       commits: list('menu.backdrop.commits'),
-      months: (count) => String(t('menu.backdrop.months', { count })),
       ciPassed: String(t('menu.backdrop.ciPassed')),
       ciFailed: String(t('menu.backdrop.ciFailed')),
     };

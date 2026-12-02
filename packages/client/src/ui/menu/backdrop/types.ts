@@ -1,9 +1,9 @@
 /**
- * Fond animé du menu principal : types communs aux quatre scènes (New York, tableau de bord,
- * Kanban, mur de code). Chaque scène est dessinée en Canvas 2D, sans Three.js ni image : le menu
+ * Fond animé du menu principal : types communs aux deux scènes (New York, mur de
+ * code). Chaque scène est dessinée en Canvas 2D, sans Three.js ni image : le menu
  * reste léger et s'affiche avant le chargement du moteur 3D.
  *
- * Le hasard d'une scène (immeubles, tickets, lignes de code) vient d'un générateur passé en
+ * Le hasard d'une scène (immeubles, lignes de code) vient d'un générateur passé en
  * paramètre, jamais du RNG de la partie : le fond est purement décoratif.
  */
 
@@ -20,16 +20,10 @@ export interface BackdropPalette {
   readonly text: string;
 }
 
-/** Textes traduits affichés dans les scènes (bandeau, colonnes, commits…). */
+/** Textes traduits du mur de code (commits, badge de CI). */
 export interface BackdropTexts {
-  /** Brèves du bandeau défilant du tableau de bord. */
-  readonly news: readonly string[];
-  /** Les quatre colonnes du Kanban. */
-  readonly columns: readonly string[];
   /** Messages de commit du mur de code. */
   readonly commits: readonly string[];
-  /** Compte à rebours du tableau de bord : « 18 mois », « 18 months »… */
-  readonly months: (count: number) => string;
   readonly ciPassed: string;
   readonly ciFailed: string;
 }
@@ -39,7 +33,7 @@ export interface BackdropFrame {
   /** Taille du canvas en pixels physiques. */
   readonly width: number;
   readonly height: number;
-  /** Pixels physiques par pixel CSS : garde les bandeaux à la même taille sur tous les écrans. */
+  /** Pixels physiques par pixel CSS : garde les textes à la même taille sur tous les écrans. */
   readonly pixelRatio: number;
   /** Temps écoulé en millisecondes ; figé à 0 quand les animations sont réduites. */
   readonly time: number;

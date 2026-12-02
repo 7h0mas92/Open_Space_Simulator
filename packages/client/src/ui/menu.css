@@ -18,8 +18,7 @@
 }
 
 /*
- * Fond animé : une scène Canvas 2D tirée au hasard (New York, tableau de bord, Kanban, mur de
- * code), fixée derrière le menu. Un voile sombre à gauche garde le titre et le bouton Jouer
+ * Fond animé : une scène Canvas 2D tirée au hasard (New York ou mur de code), fixée derrière le menu. Un voile sombre à gauche garde le titre et le bouton Jouer
  * lisibles, quelle que soit la scène.
  */
 .home-backdrop {
@@ -42,12 +41,6 @@
   background:
     linear-gradient(90deg, rgb(20 24 38 / 78%), rgb(20 24 38 / 35%) 55%, rgb(20 24 38 / 15%)),
     radial-gradient(50rem 30rem at 20% 40%, rgb(245 185 66 / 8%), transparent 70%);
-}
-
-/* Le tableau de bord et le mur de code ont un bandeau de 32 px en bas : le pied de page passe au-dessus. */
-.home:has(.home-backdrop[data-backdrop='dashboard'], .home-backdrop[data-backdrop='code'])
-  .home-version {
-  margin-bottom: 32px;
 }
 
 .home > :not(.home-backdrop) {

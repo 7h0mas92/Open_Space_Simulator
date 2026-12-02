@@ -36,7 +36,7 @@ export function nightShare(time: number, animate: boolean): number {
   return (1 - Math.cos((time / 60000) * Math.PI * 2)) / 2;
 }
 
-/** Piste B : New York du soir à la nuit, fenêtres qui s'allument une à une, taxis dans la rue. */
+/** New York du soir à la nuit, fenêtres qui s'allument une à une, taxis dans la rue. */
 export const skylineScene: BackdropFactory = (random, palette) => {
   const buildings = planSkyline(random);
   const cars = Array.from({ length: 6 }, (_, i) => ({

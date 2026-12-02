@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { codeScene, planCode } from '../../../src/ui/menu/backdrop/code';
-import { countdownMonths, dashboardScene } from '../../../src/ui/menu/backdrop/dashboard';
 import { BACKDROP_IDS, BACKDROPS, pickBackdrop } from '../../../src/ui/menu/backdrop/index';
-import { kanbanScene, STEP_MS, ticketColumn } from '../../../src/ui/menu/backdrop/kanban';
 import { nightShare, planSkyline, skylineScene } from '../../../src/ui/menu/backdrop/skyline';
 import {
   seededRandom,
@@ -20,10 +18,7 @@ const palette: BackdropPalette = {
   text: '#f4f1ea',
 };
 const texts: BackdropTexts = {
-  news: ['A', 'B'],
-  columns: ['1', '2', '3', '4'],
   commits: ['fix', 'feat'],
-  months: (count) => `${count} mois`,
   ciPassed: 'ok',
   ciFailed: 'ko',
 };
@@ -51,11 +46,11 @@ function fakeContext() {
 }
 
 describe('Fond animé du menu', () => {
-  it('tire chacune des quatre scènes selon le hasard', () => {
-    expect(BACKDROP_IDS).toEqual(['skyline', 'dashboard', 'kanban', 'code']);
+  it('tire New York ou le mur de code selon le hasard', () => {
+    expect(BACKDROP_IDS).toEqual(['skyline', 'code']);
     expect(pickBackdrop(() => 0)).toBe('skyline');
-    expect(pickBackdrop(() => 0.3)).toBe('dashboard');
-    expect(pickBackdrop(() => 0.6)).toBe('kanban');
+    expect(pickBackdrop(() => 0.49)).toBe('skyline');
+    expect(pickBackdrop(() => 0.5)).toBe('code');
     expect(pickBackdrop(() => 0.99)).toBe('code');
   });
 
@@ -74,7 +69,7 @@ describe('Fond animé du menu', () => {
   });
 
   it('une image figée ne dépend pas du temps (« Réduire les animations »)', () => {
-    for (const factory of [skylineScene, dashboardScene, kanbanScene, codeScene]) {
+    for (const factory of [skylineScene, codeScene]) {
       const record = (time: number) => {
         const scene = factory(seededRandom(7), palette, texts);
         const { ctx, calls } = fakeContext();
@@ -94,22 +89,6 @@ describe('Fond animé du menu', () => {
     expect(nightShare(0, false)).toBe(1);
     expect(nightShare(0, true)).toBe(0);
     expect(nightShare(30_000, true)).toBeCloseTo(1);
-  });
-
-  it('le compte à rebours va de 18 à 1 mois puis recommence', () => {
-    expect(countdownMonths(0, true)).toBe(18);
-    expect(countdownMonths(1500 * 17, true)).toBe(1);
-    expect(countdownMonths(1500 * 18, true)).toBe(18);
-    expect(countdownMonths(1500 * 5, false)).toBe(18);
-  });
-
-  it('un ticket reste dans sa colonne puis glisse vers la suivante', () => {
-    const ticket = { column: 1, phase: 0, row: 0.5, bug: false };
-    expect(ticketColumn(ticket, 0, true)).toBe(1);
-    expect(ticketColumn(ticket, STEP_MS * 0.5, true)).toBe(1);
-    expect(ticketColumn(ticket, STEP_MS * 0.9, true)).toBeCloseTo(1.7);
-    expect(ticketColumn(ticket, STEP_MS * 3, true)).toBe(0);
-    expect(ticketColumn(ticket, STEP_MS * 0.9, false)).toBe(1);
   });
 
   it('prépare des lignes de code et des couleurs translucides', () => {
