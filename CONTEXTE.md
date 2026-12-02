@@ -1,6 +1,6 @@
 # Contexte de passation
 
-> **Dernière mise à jour : 2 décembre 2026**, par Claude (projet de Thomas) : **choix propres à chaque produit** dans la création du projet (genre et plateforme pour un jeu, usage et stores pour une app, etc. ; assistant en 10 étapes, en PR). Avant : refonte UX/UI de tout le jeu : refonte terminée en 6 PR (#180 tokens, #181 HUD, #182 panneaux et Kanban, #183 équipe et économie, #184 menus et méta, étape 6 écrans de scène et accessibilité). Avant : **création du
+> **Dernière mise à jour : 2 décembre 2026**, par Claude (projet de Thomas) : **choix propres à chaque produit** dans la création du projet (genre et plateforme pour un jeu, usage et stores pour une app, etc. ; chaque étape reformulée par produit ; assistant en 10 étapes, en PR). Avant : refonte UX/UI de tout le jeu : refonte terminée en 6 PR (#180 tokens, #181 HUD, #182 panneaux et Kanban, #183 équipe et économie, #184 menus et méta, #185 écrans de scène et accessibilité), toutes fusionnées dans `develop`. Avant : **création du
 > projet de A à Z** (assistant en 8 étapes : produit, thème, public, modèle, stratégie, technique,
 > premier dev, nom ; #178, validée par Thomas sur la preview et fusionnée dans `develop`). Avant : choix du
 > **type de projet et du thème** en début de partie (#176). Avant :
@@ -96,7 +96,7 @@ identifiants cités sont ceux de développement local, déjà publics dans le d�
 | Économie : modèle, B2B, support (M3)                | Melvin + Claude | Fusionné dans `develop` le 3 novembre            |
 | Économie : marketing (M3)                           | Melvin          | Idée, rien de codé                               |
 | Type de projet et thème en début de partie          | Thomas + Claude | Fusionnée dans `develop` le 2 décembre (PR #176) |
-| **Refonte UX/UI** de tout le jeu (6 étapes)         | Thomas + Claude | 6 étapes sur 6 (#180-#184 + étape 6)             |
+| **Refonte UX/UI** de tout le jeu (6 étapes)         | Thomas + Claude | Terminée (#180-#185 dans `develop`)              |
 
 **Partage du 2 novembre** : Melvin garde les abonnements, le bureau et l'économie ; Thomas prend la
 progression et la vie de l'équipe. Détail, dépendances, fichiers à éviter et prompts prêts à coller
