@@ -9,6 +9,7 @@ import { useGame } from '../store/game';
 import { useSession } from '../store/session';
 import { useSettings } from '../store/settings';
 import { AccountBar } from './AccountBar';
+import { MenuBackdrop } from './backdrop/MenuBackdrop';
 import { MODE_ICONS, ModePicker } from './ModePicker';
 import { useLatestSave } from './useLatestSave';
 
@@ -85,6 +86,7 @@ export function HomeMenu({
 
   return (
     <div className="home">
+      <MenuBackdrop />
       <header className="home-topbar">
         <LanguageSwitcher />
         <AccountBar />

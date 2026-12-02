@@ -29,7 +29,18 @@
       "#general · Réunion de 2h pour choisir la couleur d'un bouton.",
       "#incidents · « Ça marche sur ma machine. »",
       "#random · Le Rustacé propose de tout réécrire. Encore."
-    ]
+    ],
+    "backdrop": {
+      "commits": [
+        "fix: ça marchait hier",
+        "feat: le bouton qui fait tout",
+        "revert: « fix: ça marchait hier »",
+        "chore: on verra demain",
+        "docs: README à jour (presque)"
+      ],
+      "ciPassed": "CI ✓ verte",
+      "ciFailed": "CI ✗ rouge"
+    }
   },
   "language": {
     "label": "Langue",
