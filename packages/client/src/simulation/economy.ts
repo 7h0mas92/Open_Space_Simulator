@@ -92,7 +92,9 @@ export function monthlyExpenses(state: GameState): number {
       hostingCost(state) +
       supportMonthly(state) +
       loanPayment(state)) *
-    difficultyOf(state.mode).expenses
+    difficultyOf(state.mode).expenses *
+    // Stratégie du projet : la croissance à tout prix coûte, la rentabilité économise.
+    projectProfileOfSeed(state.seed).expenses
   );
 }
 

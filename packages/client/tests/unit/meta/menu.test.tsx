@@ -1,4 +1,5 @@
 import {
+  DEFAULT_PROJECT,
   ACHIEVEMENTS,
   companyName,
   type LeaderboardEntry,
@@ -405,10 +406,11 @@ describe('Accueil avec une partie en cours', () => {
       expect(await screen.findByRole('button', { name: /Continuer.*sprint 1/ })).toBeVisible();
       await userEvent.click(screen.getByRole('button', { name: /Nouvelle partie/ }));
       // On choisit d'abord le projet (produit et thème), puis la partie démarre.
-      await userEvent.click(await screen.findByTestId('project-start'));
+      await userEvent.click(await screen.findByTestId('project-start-now'));
       expect(start).toHaveBeenCalledWith({
         mode: 'EASY',
-        project: { type: 'app', theme: 'health' },
+        project: DEFAULT_PROJECT,
+        companyName: expect.any(String),
       });
     } finally {
       useGame.setState({ start: original });

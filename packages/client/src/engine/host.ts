@@ -242,5 +242,6 @@ function gameConfig(game: GameSetup): GameConfig {
     mode: game.mode,
     ...(game.mission ? { mission: game.mission } : {}),
     ...(game.unlocks ? { unlocks: game.unlocks } : {}),
+    ...(game.companyName ? { companyName: game.companyName } : {}),
   };
 }

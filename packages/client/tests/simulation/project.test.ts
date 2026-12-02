@@ -1,4 +1,5 @@
 import {
+  DEFAULT_PROJECT,
   PROJECT_THEMES,
   PROJECT_TYPES,
   TASK_TYPES,
@@ -8,7 +9,7 @@ import {
 } from '@oss/shared';
 import { describe, expect, it } from 'vitest';
 import { PROJECT_THEME_TITLES, PROJECT_TYPE_TITLES } from '../../src/simulation/data/projectTasks';
-import { arpuMonthly, hostingCost } from '../../src/simulation/economy';
+import { arpuMonthly, hostingCost, monthlyExpenses } from '../../src/simulation/economy';
 import { createBot, playWithBot } from '../../src/simulation/bots';
 import { createTask } from '../../src/simulation/tasks';
 import { replay } from '../../src/simulation/replay';
@@ -17,6 +18,9 @@ import { CardLibrary } from '../../src/events/library';
 import { makeContext, newSimulation } from './fixtures';
 
 const BASE = '2026-12-02.test';
+
+/** Projet de référence, avec seulement les choix donnés. */
+const p = (choices: Partial<Project>): Project => ({ ...DEFAULT_PROJECT, ...choices });
 
 function backlog(state: GameState, count: number) {
   const ctx = makeContext(state);
@@ -39,7 +43,7 @@ describe('Projet : effets en jeu', () => {
   });
 
   it('met des tâches du produit et du thème dans le Kanban', () => {
-    const project: Project = { type: 'game', theme: 'sport' };
+    const project = p({ type: 'game', theme: 'sport' });
     const state = newSimulation(projectSeed(project, BASE)).state;
     const own = new Set(
       TASK_TYPES.flatMap((type) => [
@@ -60,15 +64,15 @@ describe('Projet : effets en jeu', () => {
       backlog(newSimulation(projectSeed(project, BASE)).state, 200).filter(
         (task) => task.type === 'INFRA',
       ).length;
-    expect(count({ type: 'ai', theme: 'health' })).toBeGreaterThan(
-      2 * count({ type: 'web', theme: 'health' }),
+    expect(count(p({ type: 'ai', theme: 'health' }))).toBeGreaterThan(
+      2 * count(p({ type: 'web', theme: 'health' })),
     );
   });
 
   it('change le revenu par utilisateur et l’hébergement', () => {
     const plain = newSimulation(BASE).state;
-    const saas = newSimulation(projectSeed({ type: 'saas', theme: 'finance' }, BASE)).state;
-    const ai = newSimulation(projectSeed({ type: 'ai', theme: 'finance' }, BASE)).state;
+    const saas = newSimulation(projectSeed(p({ type: 'saas', theme: 'finance' }), BASE)).state;
+    const ai = newSimulation(projectSeed(p({ type: 'ai', theme: 'finance' }), BASE)).state;
     for (const state of [plain, saas, ai]) state.gauges.users = 10_000;
     expect(arpuMonthly(saas)).toBeGreaterThan(arpuMonthly(plain));
     expect(hostingCost(ai)).toBeGreaterThan(hostingCost(plain) * 1.3);
@@ -81,8 +85,8 @@ describe('Projet : effets en jeu', () => {
       playWithBot(simulation, createBot('balanced', seed), cards);
       return { simulation, cards, seed };
     };
-    const app = play(projectSeed({ type: 'app', theme: 'social' }, BASE));
-    const saas = play(projectSeed({ type: 'saas', theme: 'health' }, BASE));
+    const app = play(projectSeed(p({ type: 'app', theme: 'social' }), BASE));
+    const saas = play(projectSeed(p({ type: 'saas', theme: 'health' }), BASE));
     expect(app.simulation.state.result).not.toEqual(saas.simulation.state.result);
     const again = replay({
       seed: app.seed,
@@ -92,4 +96,40 @@ describe('Projet : effets en jeu', () => {
     });
     expect(again.state.result).toEqual(app.simulation.state.result);
   }, 120_000);
+
+  it('embauche le premier dev choisi, et le modèle économique de départ', () => {
+    for (const firstHire of ['DESIGNER', 'PRODUCT_OWNER', 'AI_AGENT'] as const) {
+      const state = newSimulation(
+        projectSeed(p({ firstHire, pricing: 'SUBSCRIPTION' }), BASE),
+      ).state;
+      const roles = Object.values(state.components.identity).map((identity) => identity.role);
+      expect(roles).toEqual([firstHire]);
+      expect(state.pricing.model).toBe('SUBSCRIPTION');
+    }
+  });
+
+  it('applique la stratégie et les choix techniques', () => {
+    const balanced = newSimulation(projectSeed(p({}), BASE)).state;
+    const growth = newSimulation(projectSeed(p({ strategy: 'growth' }), BASE)).state;
+    const profit = newSimulation(projectSeed(p({ strategy: 'profit' }), BASE)).state;
+    expect(monthlyExpenses(growth)).toBeGreaterThan(monthlyExpenses(balanced));
+    expect(monthlyExpenses(profit)).toBeLessThan(monthlyExpenses(balanced));
+    const infra = (project: Project) =>
+      backlog(newSimulation(projectSeed(project, BASE)).state, 200).filter(
+        (task) => task.type === 'BUGFIX' || task.type === 'INFRA',
+      ).length;
+    expect(infra(p({ stack: 'bleeding' }))).toBeGreaterThan(infra(p({ stack: 'modern' })));
+  });
+
+  it('garde le nom choisi pour la startup, sans changer la partie', () => {
+    const seed = projectSeed(p({}), BASE);
+    const named = Simulation.create(
+      { seed, mode: 'NORMAL', companyName: '  Les   Licornes  ' },
+      new CardLibrary([]),
+    ).state;
+    const plain = Simulation.create({ seed, mode: 'NORMAL' }, new CardLibrary([])).state;
+    expect(named.companyName).toBe('Les Licornes');
+    expect(plain.companyName).toBeNull();
+    expect({ ...named, companyName: null }).toEqual(plain);
+  });
 });

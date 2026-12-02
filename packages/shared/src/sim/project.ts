@@ -1,19 +1,22 @@
 import { z } from 'zod';
 import type { GameMode } from '../game.js';
-import type { TaskType } from './components.js';
+import type { DevRole, TaskType } from './components.js';
+import { PRICING_MODELS, type PricingModel } from './pricing.js';
 
 /**
- * Projet de la startup, choisi au début d'une partie : le type de produit (application mobile,
- * jeu vidéo, site web…) et son thème (santé, finance…).
+ * Projet de la startup, créé étape par étape au début d'une partie : le produit (application
+ * mobile, jeu vidéo, site web…), son thème (santé, finance…), le public visé, le modèle
+ * économique de départ, la stratégie, les choix techniques et le premier dev embauché.
  *
- * Le choix est écrit dans la graine (`project:<type>-<thème>:<graine>`), comme la légende du
- * mode Carrière : le serveur le retrouve en rejouant la partie, sans changer l'API ni la base.
+ * Le projet est écrit dans la graine (`project:<type>-<thème>-<5 lettres>:<graine>`), comme la
+ * légende du mode Carrière : le serveur le retrouve en rejouant la partie, sans changer l'API ni
+ * la base. Le nom de la startup, lui, n'a aucun effet : il vit dans l'état (`companyName`).
  *
- * Effets en jeu, tous sans tirage (multiplicateurs ou ajouts fixes) :
- * - la croissance, les départs et le revenu par utilisateur ;
- * - les contrats des clients B2B et la facture d'hébergement ;
- * - un peu de hype chaque jour pour les produits qui font parler d'eux ;
- * - les titres des tâches du Kanban (titres propres au produit et au thème).
+ * Effets en jeu, tous sans tirage de plus (multiplicateurs, ajouts fixes, autres poids) :
+ * - croissance, départs, revenu par utilisateur, contrats B2B, hébergement, dépenses ;
+ * - dette technique et stabilité au quotidien, hype de fond ;
+ * - mélange et titres des tâches du Kanban ;
+ * - modèle économique de départ et premier dev du garage.
  *
  * Sans projet (anciennes parties, Daily, Carrière, Histoire), le profil neutre vaut 1 partout
  * et 0 pour la hype : multiplier par 1 ou ajouter 0 ne change aucun nombre, donc ces parties
@@ -37,12 +40,54 @@ export const PROJECT_THEMES = [
 export const ProjectThemeSchema = z.enum(PROJECT_THEMES);
 export type ProjectTheme = z.infer<typeof ProjectThemeSchema>;
 
+/** Longueur maximale du nom de startup choisi par le joueur. */
+export const COMPANY_NAME_MAX = 32;
+
+/** Public visé : le grand public (référence), les entreprises ou une niche de passionnés. */
+export const PROJECT_AUDIENCES = ['public', 'business', 'niche'] as const;
+export const ProjectAudienceSchema = z.enum(PROJECT_AUDIENCES);
+export type ProjectAudience = z.infer<typeof ProjectAudienceSchema>;
+
+/** Stratégie de la direction : croissance à tout prix, équilibre (référence), rentabilité, qualité. */
+export const PROJECT_STRATEGIES = ['growth', 'balanced', 'profit', 'quality'] as const;
+export const ProjectStrategySchema = z.enum(PROJECT_STRATEGIES);
+export type ProjectStrategy = z.infer<typeof ProjectStrategySchema>;
+
+/** Choix techniques : éprouvés, modernes (référence) ou expérimentaux. */
+export const PROJECT_STACKS = ['proven', 'modern', 'bleeding'] as const;
+export const ProjectStackSchema = z.enum(PROJECT_STACKS);
+export type ProjectStack = z.infer<typeof ProjectStackSchema>;
+
+/**
+ * Premier dev embauché au garage (le bras droit du fondateur). `random` garde le tirage
+ * d'origine entre le Senior Barbu, le 10x Developer et le Rustacé.
+ */
+export const PROJECT_FIRST_HIRES = [
+  'random',
+  'SENIOR_BEARD',
+  'TEN_X',
+  'RUSTACEAN',
+  'FULLSTACK',
+  'DESIGNER',
+  'PRODUCT_OWNER',
+  'AI_AGENT',
+] as const satisfies readonly ('random' | DevRole)[];
+export const ProjectFirstHireSchema = z.enum(PROJECT_FIRST_HIRES);
+export type ProjectFirstHire = z.infer<typeof ProjectFirstHireSchema>;
+
+/** Le projet complet, choisi étape par étape avant la partie. */
 export interface Project {
   type: ProjectType;
   theme: ProjectTheme;
+  audience: ProjectAudience;
+  /** Modèle économique de départ (modifiable ensuite dans Business, comme d'habitude). */
+  pricing: PricingModel;
+  strategy: ProjectStrategy;
+  stack: ProjectStack;
+  firstHire: ProjectFirstHire;
 }
 
-/** Leviers de la simulation touchés par le projet (1 = sans effet, 0 pour la hype). */
+/** Leviers de la simulation touchés par le projet (1 = sans effet, 0 pour les ajouts). */
 export interface ProjectProfile {
   /** Multiplicateur de la croissance organique des utilisateurs. */
   growth: number;
@@ -54,8 +99,14 @@ export interface ProjectProfile {
   b2b: number;
   /** Multiplicateur de la facture d'hébergement. */
   hosting: number;
-  /** Hype gagnée chaque jour (s'ajoute à la dérive naturelle). */
+  /** Multiplicateur de toutes les dépenses mensuelles (salaires, frais, loyer…). */
+  expenses: number;
+  /** Multiplicateur de la dette technique qui s'accumule chaque jour. */
+  debt: number;
+  /** Hype gagnée (ou perdue) chaque jour, en plus de la dérive naturelle. */
   hypePerDay: number;
+  /** Stabilité gagnée (ou perdue) chaque jour, en plus de la récupération naturelle. */
+  stabilityPerDay: number;
 }
 
 export const NEUTRAL_PROJECT_PROFILE: Readonly<ProjectProfile> = {
@@ -64,8 +115,25 @@ export const NEUTRAL_PROJECT_PROFILE: Readonly<ProjectProfile> = {
   arpu: 1,
   b2b: 1,
   hosting: 1,
+  expenses: 1,
+  debt: 1,
   hypePerDay: 0,
+  stabilityPerDay: 0,
 };
+
+/** Leviers additifs (0 = sans effet) ; tous les autres se multiplient (1 = sans effet). */
+const ADDITIVE_LEVERS = ['hypePerDay', 'stabilityPerDay'] as const;
+type AdditiveLever = (typeof ADDITIVE_LEVERS)[number];
+type FactorLever = Exclude<keyof ProjectProfile, AdditiveLever>;
+const FACTOR_LEVERS: readonly FactorLever[] = [
+  'growth',
+  'churn',
+  'arpu',
+  'b2b',
+  'hosting',
+  'expenses',
+  'debt',
+];
 
 type ProfileDelta = Partial<ProjectProfile>;
 
@@ -106,6 +174,35 @@ export const PROJECT_THEME_EFFECTS: Record<ProjectTheme, ProfileDelta> = {
   sport: { growth: 1.05, churn: 0.95 },
 };
 
+/** Public visé : le grand public sert de référence. */
+export const PROJECT_AUDIENCE_EFFECTS: Record<ProjectAudience, ProfileDelta> = {
+  public: {},
+  /** Entreprises : peu de clients, mais des contrats qui paient et qui durent. */
+  business: { growth: 0.85, churn: 0.9, arpu: 1.1, b2b: 1.3 },
+  /** Niche de passionnés : petite communauté, très fidèle, qui fait du bruit. */
+  niche: { growth: 0.8, churn: 0.8, arpu: 1.15, hypePerDay: 0.02 },
+};
+
+/** Stratégie de la direction : l'équilibre sert de référence. */
+export const PROJECT_STRATEGY_EFFECTS: Record<ProjectStrategy, ProfileDelta> = {
+  /** Croissance à tout prix : on recrute, on dépense, on livre vite et on s'endette. */
+  growth: { growth: 1.2, expenses: 1.15, debt: 1.15, hypePerDay: 0.02 },
+  balanced: {},
+  /** Rentabilité : chaque euro compte, la croissance attend. */
+  profit: { growth: 0.9, expenses: 0.88 },
+  /** Qualité : on prend le temps de bien faire, le produit tient. */
+  quality: { growth: 0.92, debt: 0.75, stabilityPerDay: 0.08 },
+};
+
+/** Choix techniques : les outils modernes servent de référence. */
+export const PROJECT_STACK_EFFECTS: Record<ProjectStack, ProfileDelta> = {
+  /** Éprouvés : rien ne casse, personne n'en parle. */
+  proven: { debt: 0.85, stabilityPerDay: 0.05, hypePerDay: -0.02 },
+  modern: {},
+  /** Expérimentaux : la tech fait le buzz, mais tout bouge sous les pieds. */
+  bleeding: { debt: 1.25, stabilityPerDay: -0.08, hypePerDay: 0.04, hosting: 0.95 },
+};
+
 /** Modes où l'on choisit son projet (le Daily, la Carrière et l'Histoire ont le leur). */
 export const PROJECT_MODES: readonly GameMode[] = [
   'EASY',
@@ -116,13 +213,58 @@ export const PROJECT_MODES: readonly GameMode[] = [
   'ENDLESS',
 ];
 
-export const DEFAULT_PROJECT: Readonly<Project> = { type: 'app', theme: 'health' };
+/**
+ * Projet proposé par défaut : les choix « de référence » (grand public, freemium, équilibre,
+ * outils modernes, premier dev tiré au hasard) ne changent rien au jeu d'origine.
+ */
+export const DEFAULT_PROJECT: Readonly<Project> = {
+  type: 'app',
+  theme: 'health',
+  audience: 'public',
+  pricing: 'FREEMIUM',
+  strategy: 'balanced',
+  stack: 'modern',
+  firstHire: 'random',
+};
 
-const PROJECT_SEED = /^project:([a-z]+)-([a-z]+):/;
+/**
+ * Les choix après le type et le thème tiennent en une lettre chacun dans la graine (elle est
+ * limitée à 64 caractères). L'ordre des listes ne doit plus changer : il fixe ces lettres.
+ */
+const CODES = {
+  audience: { list: PROJECT_AUDIENCES, letters: 'pbn' },
+  pricing: { list: PRICING_MODELS, letters: 'afso' },
+  strategy: { list: PROJECT_STRATEGIES, letters: 'gbpq' },
+  stack: { list: PROJECT_STACKS, letters: 'pmx' },
+  firstHire: { list: PROJECT_FIRST_HIRES, letters: '01234567' },
+} as const;
+type CodedChoice = keyof typeof CODES;
+const CODED_CHOICES: readonly CodedChoice[] = [
+  'audience',
+  'pricing',
+  'strategy',
+  'stack',
+  'firstHire',
+];
+
+function encode<K extends CodedChoice>(key: K, value: Project[K]): string {
+  const { list, letters } = CODES[key];
+  return letters[(list as readonly string[]).indexOf(value)] ?? letters.charAt(0);
+}
+
+function decode<K extends CodedChoice>(key: K, letter: string | undefined): Project[K] | null {
+  const { list, letters } = CODES[key];
+  const index = letter === undefined ? -1 : letters.indexOf(letter);
+  return index < 0 ? null : (list[index] as Project[K]);
+}
+
+/** `project:<type>-<thème>-<5 lettres>:` ; l'ancien format sans les lettres reste lisible. */
+const PROJECT_SEED = /^project:([a-z]+)-([a-z]+)(?:-([a-z0-9]{5}))?:/;
 
 /** Graine d'une partie avec un projet : le projet, puis la graine habituelle. */
 export function projectSeed(project: Project, base: string): string {
-  return `project:${project.type}-${project.theme}:${base}`;
+  const codes = CODED_CHOICES.map((key) => encode(key, project[key])).join('');
+  return `project:${project.type}-${project.theme}-${codes}:${base}`;
 }
 
 /** Projet écrit dans la graine, ou null (graine sans projet, ou projet inconnu). */
@@ -131,24 +273,39 @@ export function projectOfSeed(seed: string): Project | null {
   if (!match) return null;
   const type = ProjectTypeSchema.safeParse(match[1]);
   const theme = ProjectThemeSchema.safeParse(match[2]);
-  return type.success && theme.success ? { type: type.data, theme: theme.data } : null;
+  if (!type.success || !theme.success) return null;
+  const project: Project = { ...DEFAULT_PROJECT, type: type.data, theme: theme.data };
+  const codes = match[3];
+  if (codes === undefined) return project;
+  const audience = decode('audience', codes[0]);
+  const pricing = decode('pricing', codes[1]);
+  const strategy = decode('strategy', codes[2]);
+  const stack = decode('stack', codes[3]);
+  const firstHire = decode('firstHire', codes[4]);
+  if (!audience || !pricing || !strategy || !stack || !firstHire) return null;
+  return { ...project, audience, pricing, strategy, stack, firstHire };
 }
 
-/** Leviers d'un projet : ceux du type multipliés par ceux du thème (hype additionnée). */
+/** Effets de chaque choix du projet, dans l'ordre des étapes. */
+export function projectDeltas(project: Project): ProfileDelta[] {
+  return [
+    PROJECT_TYPE_EFFECTS[project.type],
+    PROJECT_THEME_EFFECTS[project.theme],
+    PROJECT_AUDIENCE_EFFECTS[project.audience],
+    PROJECT_STRATEGY_EFFECTS[project.strategy],
+    PROJECT_STACK_EFFECTS[project.stack],
+  ];
+}
+
+/** Leviers d'un projet : les multiplicateurs de chaque choix se multiplient, les ajouts s'ajoutent. */
 export function projectProfile(project: Project | null): ProjectProfile {
   if (!project) return NEUTRAL_PROJECT_PROFILE;
-  const type = PROJECT_TYPE_EFFECTS[project.type];
-  const theme = PROJECT_THEME_EFFECTS[project.theme];
-  const factor = (key: Exclude<keyof ProjectProfile, 'hypePerDay'>) =>
-    (type[key] ?? 1) * (theme[key] ?? 1);
-  return {
-    growth: factor('growth'),
-    churn: factor('churn'),
-    arpu: factor('arpu'),
-    b2b: factor('b2b'),
-    hosting: factor('hosting'),
-    hypePerDay: (type.hypePerDay ?? 0) + (theme.hypePerDay ?? 0),
-  };
+  const profile: ProjectProfile = { ...NEUTRAL_PROJECT_PROFILE };
+  for (const delta of projectDeltas(project)) {
+    for (const lever of FACTOR_LEVERS) profile[lever] *= delta[lever] ?? 1;
+    for (const lever of ADDITIVE_LEVERS) profile[lever] += delta[lever] ?? 0;
+  }
+  return profile;
 }
 
 let cachedSeed: string | null = null;
@@ -171,7 +328,7 @@ export function projectProfileOfSeed(seed: string): ProjectProfile {
  * même appel (`rng.weighted`) avec d'autres poids : aucun tirage de plus ni de moins. Sans
  * projet, ce sont les poids habituels (5 fonctionnalités, 2 refactos, 2 bugs, 1 infra).
  */
-export const PROJECT_TASK_WEIGHTS: Record<ProjectType, Record<TaskType, number>> = {
+export const PROJECT_TASK_WEIGHTS: Record<ProjectType, Readonly<Record<TaskType, number>>> = {
   /** Mobile : des écrans à n'en plus finir, et des bugs sur chaque modèle de téléphone. */
   app: { FEATURE: 5, REFACTO: 1, BUGFIX: 3, INFRA: 1 },
   /** Jeu vidéo : du contenu et beaucoup de bugs (les joueurs trouvent tout). */
@@ -183,3 +340,30 @@ export const PROJECT_TASK_WEIGHTS: Record<ProjectType, Record<TaskType, number>>
   /** IA : des GPU, des pipelines, de l'infra partout. */
   ai: { FEATURE: 4, REFACTO: 1, BUGFIX: 1, INFRA: 4 },
 };
+
+/** La stratégie et les choix techniques déplacent un peu le mélange des tâches. */
+const STRATEGY_TASK_SHIFT: Record<ProjectStrategy, Partial<Record<TaskType, number>>> = {
+  growth: { FEATURE: 1 },
+  balanced: {},
+  profit: {},
+  quality: { REFACTO: 1, BUGFIX: 1 },
+};
+const STACK_TASK_SHIFT: Record<ProjectStack, Partial<Record<TaskType, number>>> = {
+  proven: {},
+  modern: {},
+  bleeding: { BUGFIX: 1, INFRA: 1 },
+};
+
+/** Poids des types de tâche de code pour un projet (produit, stratégie, choix techniques). */
+export function projectTaskWeights(project: Project): Record<TaskType, number> {
+  const base = PROJECT_TASK_WEIGHTS[project.type];
+  const strategy = STRATEGY_TASK_SHIFT[project.strategy];
+  const stack = STACK_TASK_SHIFT[project.stack];
+  const weight = (type: TaskType) => base[type] + (strategy[type] ?? 0) + (stack[type] ?? 0);
+  return {
+    FEATURE: weight('FEATURE'),
+    REFACTO: weight('REFACTO'),
+    BUGFIX: weight('BUGFIX'),
+    INFRA: weight('INFRA'),
+  };
+}

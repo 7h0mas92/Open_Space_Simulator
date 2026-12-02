@@ -235,8 +235,10 @@ export interface StartOptions {
   legend?: CareerLegendId;
   /** Mode Histoire : la mission à jouer. */
   mission?: StoryStart;
-  /** Projet choisi au départ (type de produit et thème), écrit dans la graine. */
+  /** Projet choisi au départ (produit, thème, public…), écrit dans la graine. */
   project?: Project;
+  /** Nom de la startup choisi par le joueur. */
+  companyName?: string;
   /** Source déjà prête (tests). */
   source?: GameSource;
   /** Reprendre une sauvegarde. */
@@ -380,6 +382,7 @@ async function createSource(options: StartOptions): Promise<GameSource> {
       mode,
       ...(mode === 'STORY' && options.mission ? { mission: options.mission } : {}),
       ...(unlocks.length > 0 ? { unlocks } : {}),
+      ...(options.companyName ? { companyName: options.companyName } : {}),
     },
     { cards: set.cards, cardsVersion: set.version },
   );

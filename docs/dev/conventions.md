@@ -48,6 +48,10 @@ Les plus importantes ; le détail est dans `docs/etat/` et le README.
   (`project:<type>-<thème>:…`), lu par `projectOfSeed` / `projectProfileOfSeed`. Tout nouvel effet
   passe par `ProjectProfile` (1 ou 0 sans projet) pour garder les parties sans projet identiques au
   bit près. Les modes qui proposent le choix sont dans `PROJECT_MODES` (jamais le Daily).
+  Format : `project:<type>-<thème>-<5 lettres>:…` (public, modèle, stratégie, technique, premier
+  dev ; l'ancien format sans lettres se lit avec les choix par défaut, tous neutres). Graine
+  ≤ 64 caractères. Le nom choisi n'est pas dans la graine mais dans `state.companyName`
+  (nullable, défaut `null`) : la vue l'affiche, les classements gardent le nom tiré de la graine.
 - **Nouveau mode de jeu** : l'ajouter à `GAME_MODES` et à `MODE_RULES`, à l'enum Prisma `GameMode` (migration
   `ALTER TYPE`), à `MODE_ICONS`, à `ALL_BUT` de `lessons.ts` (avec ses étapes `rules`) et au
   test des onglets du classement. Un réglage propre à une partie peut s'écrire dans la graine

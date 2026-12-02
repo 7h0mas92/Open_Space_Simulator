@@ -467,6 +467,8 @@ export const RECENT_TASK_TITLES_MAX = 150;
 export const GameStateSchema = z.object({
   version: z.literal(STATE_VERSION),
   seed: z.string(),
+  /** Nom de la startup choisi par le joueur (null : nom tiré de la graine, `companyName`). */
+  companyName: z.string().max(64).nullable().default(null),
   mode: GameModeSchema,
   /** État interne du générateur aléatoire (4 entiers 32 bits). */
   rng: z.tuple([z.number(), z.number(), z.number(), z.number()]),

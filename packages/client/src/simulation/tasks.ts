@@ -5,7 +5,7 @@ import {
   TASK_TRADES,
   TASK_FLOW,
   TASK_TYPES,
-  PROJECT_TASK_WEIGHTS,
+  projectTaskWeights,
   projectOfSeed,
   taskTrade,
   wrongSide,
@@ -58,9 +58,10 @@ export function createTask(
   trade: TaskTrade = 'DEV',
 ): EntityId {
   const template = trade === 'DEV' ? null : rng.pick(TRADE_TASKS[trade]);
-  // Le produit choisi change la part de chaque type de tâche (même tirage, autres poids).
+  // Le projet (produit, stratégie, choix techniques) change la part de chaque type de tâche :
+  // même tirage, autres poids.
   const project = projectOfSeed(state.seed);
-  const weights = project ? PROJECT_TASK_WEIGHTS[project.type] : TASK_TYPE_WEIGHTS;
+  const weights = project ? projectTaskWeights(project) : TASK_TYPE_WEIGHTS;
   const taskType =
     template?.type ?? type ?? rng.weighted(TASK_TYPES, (t) => weights[t]) ?? 'FEATURE';
   const size = rng.weighted(TASK_SIZES, (s) => s.weight)?.size ?? 3;

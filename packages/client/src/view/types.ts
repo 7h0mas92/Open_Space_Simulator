@@ -1204,6 +1204,8 @@ export interface CalendarView {
 
 export interface GameView {
   readonly seed: string;
+  /** Nom de la startup : celui choisi par le joueur, sinon le nom tiré de la graine. */
+  readonly companyName: string;
   readonly mode: GameMode;
   /** Numéro du tick de simulation ayant produit cet instantané. */
   readonly tick: number;

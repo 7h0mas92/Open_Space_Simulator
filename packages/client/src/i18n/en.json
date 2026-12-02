@@ -2830,13 +2830,10 @@
     "back": "Back to premises"
   },
   "project": {
-    "title": "New project",
-    "intro": "What will your startup build? The product changes the Kanban tasks, growth, revenue and costs of the game. The theme adds its own twist and its own tasks.",
-    "typeHeading": "The product",
-    "themeHeading": "The theme",
-    "summary": "{{type}} · {{theme}}",
+    "title": "Create your project",
+    "intro": "Build your startup from A to Z: every choice changes the game, from the Kanban tasks to the money coming in. Each card shows its effects, and they add up in the project sheet.",
     "modeLine": "{{mode}} mode",
-    "random": "Surprise me",
+    "random": "Randomise everything",
     "start": "Start the game",
     "hud": "Project: {{type}} · {{theme}}",
     "levers": {
@@ -2845,7 +2842,10 @@
       "arpu": "{{value}} revenue per user",
       "b2b": "{{value}} on B2B contracts",
       "hosting": "{{value}} hosting",
-      "hypePerDay": "+{{value}} background hype"
+      "hypePerDay": "{{value}} background hype",
+      "expenses": "{{value}} expenses",
+      "debt": "{{value}} debt build-up",
+      "stabilityPerDay": "{{value}} stability per sprint"
     },
     "types": {
       "app": {
@@ -2871,29 +2871,140 @@
     },
     "themes": {
       "health": {
-        "name": "Health"
+        "name": "Health",
+        "pitch": "Appointments, reminders, sensitive data: slow to join, slow to leave."
       },
       "finance": {
-        "name": "Finance"
+        "name": "Finance",
+        "pitch": "Payments and transfers: people pay more, security costs hosting."
       },
       "education": {
-        "name": "Education"
+        "name": "Education",
+        "pitch": "Quizzes and courses: lots of students, small budgets."
       },
       "food": {
-        "name": "Food"
+        "name": "Food",
+        "pitch": "Delivery and recipes: shared fast, dropped fast."
       },
       "travel": {
-        "name": "Travel"
+        "name": "Travel",
+        "pitch": "Tickets and trip maps: a daily dose of dreams, seasonal customers."
       },
       "green": {
-        "name": "Green"
+        "name": "Green",
+        "pitch": "Carbon footprint and zero waste: good press, customers less willing to pay."
       },
       "social": {
-        "name": "Social network"
+        "name": "Social network",
+        "pitch": "Stories and friend groups: viral, but hard to monetise."
       },
       "sport": {
-        "name": "Sport"
+        "name": "Sport",
+        "pitch": "Training plans and leaderboards: a loyal community."
       }
+    },
+    "stepsLabel": "Project creation steps",
+    "stepCount": "Step {{step}} of {{total}}",
+    "previous": "Back",
+    "next": "Next",
+    "unnamed": "Unnamed startup",
+    "neutral": "The reference choice: no bonus, no penalty.",
+    "sheetEffects": "Effects on the game",
+    "pricingNote": "On top of that, the \"{{model}}\" model changes sign-ups, churn and revenue per user (you can change it in game, in Business).",
+    "nameLabel": "Startup name",
+    "nameRandom": "Another name",
+    "nameHint": "Shown in the game and on the end screen. Leaderboards keep the name drawn from the game.",
+    "steps": {
+      "type": {
+        "short": "Product",
+        "title": "What is your startup building?",
+        "hint": "The product sets the Kanban task mix and the base economy."
+      },
+      "theme": {
+        "short": "Theme",
+        "title": "In which field?",
+        "hint": "The theme adds its own tasks and tweaks the economy."
+      },
+      "audience": {
+        "short": "Audience",
+        "title": "Who is it for?",
+        "hint": "The general public, businesses or a niche of enthusiasts."
+      },
+      "pricing": {
+        "short": "Model",
+        "title": "How do you make money?",
+        "hint": "Your starting business model. You can change it in game, in Business."
+      },
+      "strategy": {
+        "short": "Strategy",
+        "title": "Which strategy?",
+        "hint": "How the leadership trades off speed, money and quality."
+      },
+      "stack": {
+        "short": "Tech",
+        "title": "Which tech choices?",
+        "hint": "Proven, modern or experimental tools: debt, stability and buzz."
+      },
+      "firstHire": {
+        "short": "First hire",
+        "title": "Who do you hire first?",
+        "hint": "Your right hand in the garage, with their strengths and quirks."
+      },
+      "name": {
+        "short": "Name",
+        "title": "What is your startup called?",
+        "hint": "Last step: name it, check the sheet, and off you go."
+      }
+    },
+    "audiences": {
+      "public": {
+        "name": "General public",
+        "pitch": "The widest market: anyone can become a user."
+      },
+      "business": {
+        "name": "Businesses",
+        "pitch": "Few customers, but contracts that pay well and last."
+      },
+      "niche": {
+        "name": "Enthusiast niche",
+        "pitch": "A small, very loyal community that talks about you everywhere."
+      }
+    },
+    "strategies": {
+      "growth": {
+        "name": "Growth at all costs",
+        "pitch": "Hire, spend, ship fast. More features on the Kanban, and debt follows."
+      },
+      "balanced": {
+        "name": "Balanced",
+        "pitch": "Not too fast, not too slow: the usual way to play."
+      },
+      "profit": {
+        "name": "Profitability",
+        "pitch": "Every euro counts: lower costs, slower growth."
+      },
+      "quality": {
+        "name": "Quality first",
+        "pitch": "Take your time: more refactors and fixes, a product that holds up."
+      }
+    },
+    "stacks": {
+      "proven": {
+        "name": "Proven tools",
+        "pitch": "Nothing breaks, but nobody talks about it."
+      },
+      "modern": {
+        "name": "Modern tools",
+        "pitch": "The sensible middle ground, no surprises."
+      },
+      "bleeding": {
+        "name": "Experimental tech",
+        "pitch": "It makes buzz, but the ground keeps moving: more bugs and infra."
+      }
+    },
+    "firstHireRandom": {
+      "name": "Random",
+      "pitch": "As usual: a Senior Greybeard, a 10x Developer or a Rustacean."
     }
   }
 }

@@ -35,3 +35,8 @@
   ou Illimité (`ui/menu/ProjectPage.tsx`) : cartes des 5 produits avec leurs effets chiffrés,
   8 thèmes, résumé du projet, bouton « Au hasard » ; le projet s'affiche en icônes dans le HUD
   sous la phase, et en clair dans son infobulle.
+- « Créer ton projet » en assistant de 8 étapes (produit, thème, public, modèle, stratégie,
+  technique, premier dev, nom) : barre d'étapes cliquable, cartes avec effets chiffrés, fiche du
+  projet qui additionne les effets (à droite sur grand écran, en dessous sur mobile), « Tout au
+  hasard » et « Lancer la partie » à tout moment ; le nom choisi s'affiche dans le HUD et l'écran
+  de fin.

@@ -23,6 +23,8 @@ export interface GameSetup {
   mode: GameMode;
   mission?: StoryStart;
   unlocks?: readonly StoryRewardId[];
+  /** Nom de la startup choisi par le joueur. */
+  companyName?: string;
 }
 
 export type GameStart =

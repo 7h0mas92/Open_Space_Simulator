@@ -2830,13 +2830,10 @@
     "back": "Retour aux locaux"
   },
   "project": {
-    "title": "Nouveau projet",
-    "intro": "Que va construire ta startup ? Le produit change les tâches du Kanban, la croissance, les revenus et les coûts de la partie. Le thème ajoute sa nuance et ses propres tâches.",
-    "typeHeading": "Le produit",
-    "themeHeading": "Le thème",
-    "summary": "{{type}} · {{theme}}",
+    "title": "Créer ton projet",
+    "intro": "Construis ta startup de A à Z : chaque choix change la partie, des tâches du Kanban à l'argent qui rentre. Les effets s'affichent sur chaque carte et s'additionnent dans la fiche du projet.",
     "modeLine": "Mode {{mode}}",
-    "random": "Au hasard",
+    "random": "Tout au hasard",
     "start": "Lancer la partie",
     "hud": "Projet : {{type}} · {{theme}}",
     "levers": {
@@ -2845,7 +2842,10 @@
       "arpu": "{{value}} de revenu par utilisateur",
       "b2b": "{{value}} sur les contrats B2B",
       "hosting": "{{value}} d’hébergement",
-      "hypePerDay": "+{{value}} de hype de fond"
+      "hypePerDay": "{{value}} de hype de fond",
+      "expenses": "{{value}} de dépenses",
+      "debt": "{{value}} de dette qui s’accumule",
+      "stabilityPerDay": "{{value}} de stabilité par sprint"
     },
     "types": {
       "app": {
@@ -2871,29 +2871,140 @@
     },
     "themes": {
       "health": {
-        "name": "Santé"
+        "name": "Santé",
+        "pitch": "Rendez-vous, rappels, données sensibles : on y vient doucement, on y reste."
       },
       "finance": {
-        "name": "Finance"
+        "name": "Finance",
+        "pitch": "Paiements et virements : on paie plus cher, la sécurité coûte en hébergement."
       },
       "education": {
-        "name": "Éducation"
+        "name": "Éducation",
+        "pitch": "Quiz et cours : beaucoup d'élèves, de petits budgets."
       },
       "food": {
-        "name": "Food"
+        "name": "Food",
+        "pitch": "Livraison et recettes : ça se partage vite, ça se quitte vite."
       },
       "travel": {
-        "name": "Voyage"
+        "name": "Voyage",
+        "pitch": "Billets et cartes de voyage : un peu de rêve chaque jour, des clients saisonniers."
       },
       "green": {
-        "name": "Écologie"
+        "name": "Écologie",
+        "pitch": "Empreinte carbone et zéro déchet : bonne presse, clients moins prêts à payer."
       },
       "social": {
-        "name": "Réseau social"
+        "name": "Réseau social",
+        "pitch": "Stories et groupes d'amis : viral, mais difficile à monétiser."
       },
       "sport": {
-        "name": "Sport"
+        "name": "Sport",
+        "pitch": "Entraînements et classements : une communauté fidèle."
       }
+    },
+    "stepsLabel": "Étapes de la création du projet",
+    "stepCount": "Étape {{step}} sur {{total}}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "unnamed": "Startup sans nom",
+    "neutral": "Le choix de référence : aucun bonus, aucun malus.",
+    "sheetEffects": "Effets sur la partie",
+    "pricingNote": "En plus, le modèle « {{model}} » change les arrivées, les départs et le revenu par utilisateur (modifiable en jeu dans Business).",
+    "nameLabel": "Nom de la startup",
+    "nameRandom": "Un autre nom",
+    "nameHint": "Il s'affiche dans le jeu et sur l'écran de fin. Les classements gardent le nom tiré de la partie.",
+    "steps": {
+      "type": {
+        "short": "Produit",
+        "title": "Que construit ta startup ?",
+        "hint": "Le produit fixe le mélange des tâches du Kanban et l'économie de base."
+      },
+      "theme": {
+        "short": "Thème",
+        "title": "Dans quel domaine ?",
+        "hint": "Le thème ajoute ses propres tâches et nuance l'économie."
+      },
+      "audience": {
+        "short": "Public",
+        "title": "Pour qui ?",
+        "hint": "Le grand public, les entreprises ou une niche de passionnés."
+      },
+      "pricing": {
+        "short": "Modèle",
+        "title": "Comment gagnes-tu de l'argent ?",
+        "hint": "Le modèle économique de départ. Tu pourras en changer en jeu, dans Business."
+      },
+      "strategy": {
+        "short": "Stratégie",
+        "title": "Quelle stratégie ?",
+        "hint": "Comment la direction arbitre entre vitesse, argent et qualité."
+      },
+      "stack": {
+        "short": "Technique",
+        "title": "Quels choix techniques ?",
+        "hint": "Des outils éprouvés, modernes ou expérimentaux : dette, stabilité et buzz."
+      },
+      "firstHire": {
+        "short": "Premier dev",
+        "title": "Qui embauches-tu en premier ?",
+        "hint": "Ton bras droit au garage, avec ses forces et ses manies."
+      },
+      "name": {
+        "short": "Nom",
+        "title": "Comment s'appelle ta startup ?",
+        "hint": "Dernière étape : donne-lui un nom, vérifie la fiche, et c'est parti."
+      }
+    },
+    "audiences": {
+      "public": {
+        "name": "Grand public",
+        "pitch": "Le marché le plus large : tout le monde peut devenir utilisateur."
+      },
+      "business": {
+        "name": "Entreprises",
+        "pitch": "Peu de clients, mais des contrats qui paient bien et qui durent."
+      },
+      "niche": {
+        "name": "Niche de passionnés",
+        "pitch": "Une petite communauté très fidèle, qui parle de toi partout."
+      }
+    },
+    "strategies": {
+      "growth": {
+        "name": "Croissance à tout prix",
+        "pitch": "On recrute, on dépense, on livre vite. Plus de fonctionnalités au Kanban, et la dette suit."
+      },
+      "balanced": {
+        "name": "Équilibre",
+        "pitch": "Ni trop vite, ni trop lentement : la façon de jouer habituelle."
+      },
+      "profit": {
+        "name": "Rentabilité",
+        "pitch": "Chaque euro compte : moins de dépenses, une croissance plus lente."
+      },
+      "quality": {
+        "name": "Qualité avant tout",
+        "pitch": "On prend le temps : plus de refactos et de corrections, un produit qui tient."
+      }
+    },
+    "stacks": {
+      "proven": {
+        "name": "Outils éprouvés",
+        "pitch": "Rien ne casse, mais personne n'en parle."
+      },
+      "modern": {
+        "name": "Outils modernes",
+        "pitch": "Le bon compromis, sans surprise."
+      },
+      "bleeding": {
+        "name": "Tech expérimentale",
+        "pitch": "Ça fait le buzz, mais tout bouge sous les pieds : plus de bugs et d'infra."
+      }
+    },
+    "firstHireRandom": {
+      "name": "Au hasard",
+      "pitch": "Comme d'habitude : un Senior Barbu, un 10x Developer ou un Rustacé."
     }
   }
 }
