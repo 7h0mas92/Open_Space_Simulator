@@ -37,7 +37,7 @@ const AdminPage = lazy(() =>
   import('./admin/AdminPage').then((module) => ({ default: module.AdminPage })),
 );
 
-/** Applique la taille de texte choisie dans les options à toute l'interface. */
+/** Applique les réglages d'affichage des options (taille du texte, palette, animations) à toute l'interface. */
 function useTextScale() {
   const textScale = useSettings((s) => s.textScale);
   useEffect(() => {
@@ -48,6 +48,12 @@ function useTextScale() {
     if (colorBlind) document.documentElement.dataset.palette = 'colorblind';
     else delete document.documentElement.dataset.palette;
   }, [colorBlind]);
+  // « Réduire les animations » coupe aussi les animations CSS de l'interface, pas seulement la 3D.
+  const reducedMotion = useSettings((s) => s.reducedMotion);
+  useEffect(() => {
+    if (reducedMotion) document.documentElement.dataset.motion = 'reduced';
+    else delete document.documentElement.dataset.motion;
+  }, [reducedMotion]);
 }
 
 /** Écrans du menu (hors partie) ; `project` : choix du projet avant une partie. */
