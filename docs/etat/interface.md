@@ -54,3 +54,6 @@
   de 220 à 174 px. Trésorerie mise en avant. Aucun libellé coupé de 375 à 1440 px : deux lignes
   de 1024 à 1279 px, une bande sans noms de jauges de 1280 à 1439 px, avec noms dès 1440 px.
   Boutons système en deux groupes (suivi, puis sauvegardes, classements, options).
+- Refonte UX/UI, étape 3 (panneaux et Kanban) : en-tête de panneau sans dégradé, titre plus grand ;
+  textes d'aide plus discrets ; cartes du Kanban plus compactes (titre, bord coloré, assignation
+  en petit texte, cibles tactiles de 44 px gardées).
