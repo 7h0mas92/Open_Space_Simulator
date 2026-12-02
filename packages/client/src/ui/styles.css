@@ -353,6 +353,14 @@ button[aria-pressed='true']:not(:disabled):hover {
   }
 }
 
+/* Même effet quand le joueur coche « Réduire les animations » dans les options. */
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
 /* Barre de progression native, aux couleurs du jeu (piste sombre, remplissage ambre). */
 progress {
   appearance: none;
