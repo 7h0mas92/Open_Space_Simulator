@@ -5,6 +5,7 @@ import {
   SPEEDS,
   companyName,
   isEndless,
+  projectOfSeed,
   type Phase,
   type Speed,
   modeRules,
@@ -13,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { GAUGES, isFridayFive, weekday, type GameView, type GaugeName } from '../../view/types';
 import { useSlack } from '../../slack/store';
 import { MODE_ICONS } from '../menu/ModePicker';
+import { PROJECT_THEME_ICONS, PROJECT_TYPE_ICONS } from '../menu/projectIcons';
 import { useGame, type PanelId } from '../store/game';
 import {
   formatClock,
@@ -104,6 +106,14 @@ export function Company({ view }: { view: GameView }) {
   const mode = t(`modes.${view.mode}.name`);
   const valuation = formatGauge('treasury', view.valuation, i18n.language);
   const short = months !== null && months < 3;
+  // Projet choisi au départ (type de produit et thème), écrit dans la graine.
+  const project = projectOfSeed(view.seed);
+  const projectText = project
+    ? t('project.hud', {
+        type: t(`project.types.${project.type}.name`),
+        theme: t(`project.themes.${project.theme}.name`),
+      })
+    : null;
   return (
     <div className="hud-company">
       <Tooltip
@@ -111,6 +121,7 @@ export function Company({ view }: { view: GameView }) {
           t('hud.company', { name: companyName(view.seed) }),
           t('hud.phase', { phase }),
           t('hud.mode', { mode }),
+          ...(projectText ? [projectText] : []),
           t('hud.team', { count: view.devs.length, max: view.teamMax }),
           months === null ? t('hud.runwayNone') : t('hud.runwayLong', { months }),
           t('hud.valuation', { value: valuation }),
@@ -134,6 +145,15 @@ export function Company({ view }: { view: GameView }) {
           {view.mode !== 'NORMAL' && (
             <span className="company-mode" title={t('hud.mode', { mode })}>
               {MODE_ICONS[view.mode]} <span className="company-mode-name">{mode}</span>
+            </span>
+          )}
+          {project && projectText && (
+            <span className="company-project" title={projectText} data-testid="hud-project">
+              <span aria-hidden="true">
+                {PROJECT_TYPE_ICONS[project.type]}
+                {PROJECT_THEME_ICONS[project.theme]}
+              </span>
+              <span className="visually-hidden">{projectText}</span>
             </span>
           )}
         </span>

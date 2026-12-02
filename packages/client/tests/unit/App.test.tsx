@@ -186,6 +186,19 @@ describe('App', () => {
     ).toBeGreaterThan(3);
   });
 
+  it('fait choisir le produit et le thème avant une partie Normal', async () => {
+    mockApi({});
+    render(<App />);
+    await userEvent.click(await screen.findByTestId('mode-NORMAL'));
+    expect(screen.getByRole('heading', { level: 1, name: 'Nouveau projet' })).toBeInTheDocument();
+    const game = screen.getByRole('radio', { name: /Jeu vidéo/ });
+    await userEvent.click(game);
+    expect(game).toHaveAttribute('aria-checked', 'true');
+    await userEvent.click(screen.getByRole('radio', { name: /Sport/ }));
+    expect(screen.getByText(/Jeu vidéo · Sport/)).toBeInTheDocument();
+    expect(screen.getByTestId('project-start')).toBeEnabled();
+  });
+
   it('ouvre les options depuis le menu, sans les actions de partie', async () => {
     mockApi({});
     render(<App />);

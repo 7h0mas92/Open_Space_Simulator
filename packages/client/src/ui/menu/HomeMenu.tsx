@@ -1,4 +1,4 @@
-import type { GameMode } from '@oss/shared';
+import { PROJECT_MODES, type GameMode } from '@oss/shared';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { saves } from '../../save/saves';
@@ -31,9 +31,12 @@ export type MenuPage =
  */
 export function HomeMenu({
   onOpen,
+  onNewProject,
   toast,
 }: {
   onOpen: (page: MenuPage) => void;
+  /** Ouvre l'écran « Nouveau projet » (type de produit et thème) pour ce mode. */
+  onNewProject: (mode: GameMode) => void;
   toast: ReactNode;
 }) {
   const { t, i18n } = useTranslation();
@@ -50,9 +53,14 @@ export function HomeMenu({
   const ticker = t('menu.ticker', { returnObjects: true }) as unknown as string[];
   const tickerLine = ticker[Math.floor(tickerIndex * ticker.length)] ?? '';
 
-  // Le mode Carrière commence par le choix d'une légende.
+  // Le mode Carrière commence par le choix d'une légende ; les modes libres, par celui du
+  // projet (type de produit et thème). Le Daily a la même partie pour tous.
   const play = (mode: GameMode) =>
-    mode === 'CAREER' ? onOpen('career') : void startGame({ mode });
+    mode === 'CAREER'
+      ? onOpen('career')
+      : PROJECT_MODES.includes(mode)
+        ? onNewProject(mode)
+        : void startGame({ mode });
   // Premier lancement : le mode Facile et son tutoriel complet. Ensuite, le mode Normal.
   const suggested: GameMode = tutorialDone ? 'NORMAL' : 'EASY';
 

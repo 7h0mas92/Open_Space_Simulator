@@ -2,6 +2,7 @@ import {
   PHASES,
   RECENT_TASK_TITLES_MAX,
   hashString,
+  projectOfSeed,
   seasonsAt,
   type GameState,
   type TaskTrade,
@@ -26,6 +27,7 @@ import {
   MORE_QA_TITLES,
   MORE_TASK_TITLES,
 } from './data/moreTasks';
+import { PROJECT_THEME_TITLES, PROJECT_TYPE_TITLES } from './data/projectTasks';
 import { QA_TASKS } from './data/qaTasks';
 import { calendarDay } from './systems/calendar';
 import { getClock } from './time';
@@ -45,6 +47,9 @@ type TitlePair = readonly [string, string];
 
 /** Part des tâches de code qui prennent le titre de saison, pendant la période. */
 export const SEASON_TITLE_CHANCE = 1 / 3;
+
+/** Part des tâches de code qui prennent un titre du projet choisi (type ou thème). */
+export const PROJECT_TITLE_CHANCE = 1 / 2;
 
 const GROWTH_PHASES: readonly GrowthPhase[] = ['SEED', 'SERIES_A', 'UNICORN'];
 
@@ -103,6 +108,23 @@ function seasonTitle(state: GameState, type: TaskType, used: Set<string>): Title
 }
 
 /**
+ * Titre propre au projet choisi en début de partie (type de produit et thème), pour environ une
+ * tâche de code sur deux. Tiré de la graine : aucun tirage dans le générateur de la partie.
+ */
+function projectTitle(state: GameState, type: TaskType, used: Set<string>): TitlePair | null {
+  const project = projectOfSeed(state.seed);
+  if (!project) return null;
+  const key = `${state.seed}#task-title#${state.nextEntityId}`;
+  if (hashRoll(`${key}#project`) >= PROJECT_TITLE_CHANCE) return null;
+  const titles = [
+    ...PROJECT_TYPE_TITLES[project.type][type],
+    ...PROJECT_THEME_TITLES[project.theme][type],
+  ].filter((title) => !used.has(title[0]));
+  if (titles.length === 0) return null;
+  return titles[Math.floor(hashRoll(`${key}#project-pick`) * titles.length)] ?? null;
+}
+
+/**
  * Choisit le titre d'une tâche. `roll` (dans [0, 1)) désigne le titre parmi ceux encore
  * neufs : pour le code, c'est le tirage qu'utilisait déjà l'ancien `rng.pick`.
  */
@@ -114,12 +136,13 @@ export function pickTaskTitle(
 ): TitlePair {
   const onBoard = titlesOnBoard(state);
   const used = new Set([...onBoard, ...state.recentTaskTitles]);
-  const seasonal = trade === 'DEV' ? seasonTitle(state, type, used) : null;
+  const themed =
+    trade === 'DEV' ? (seasonTitle(state, type, used) ?? projectTitle(state, type, used)) : null;
   const pool = titlePool(state, trade, type);
   const notOnBoard = pool.filter((title) => !onBoard.has(title[0]));
   const fresh = notOnBoard.filter((title) => !used.has(title[0]));
   const choices = fresh.length > 0 ? fresh : notOnBoard.length > 0 ? notOnBoard : pool;
-  const title = seasonal ?? choices[Math.floor(roll * choices.length)] ?? pool[0];
+  const title = themed ?? choices[Math.floor(roll * choices.length)] ?? pool[0];
   if (!title) throw new Error(`Aucun titre de tâche pour ${trade} / ${type}`);
   rememberTitle(state, title[0]);
   return title;

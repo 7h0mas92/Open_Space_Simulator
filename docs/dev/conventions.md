@@ -44,6 +44,10 @@ Les plus importantes ; le détail est dans `docs/etat/` et le README.
   jamais `mode === 'HARDCORE'`.
 - **Graine annexe** : toujours `sideRng(state.seed, '<flux>', …)` avec un flux de `SIDE_STREAMS`
   (`simulation/rng.ts`), jamais une graine écrite à la main.
+- **Projet de la partie** (produit et thème, `shared/sim/project.ts`) : écrit dans la graine
+  (`project:<type>-<thème>:…`), lu par `projectOfSeed` / `projectProfileOfSeed`. Tout nouvel effet
+  passe par `ProjectProfile` (1 ou 0 sans projet) pour garder les parties sans projet identiques au
+  bit près. Les modes qui proposent le choix sont dans `PROJECT_MODES` (jamais le Daily).
 - **Nouveau mode de jeu** : l'ajouter à `GAME_MODES` et à `MODE_RULES`, à l'enum Prisma `GameMode` (migration
   `ALTER TYPE`), à `MODE_ICONS`, à `ALL_BUT` de `lessons.ts` (avec ses étapes `rules`) et au
   test des onglets du classement. Un réglage propre à une partie peut s'écrire dans la graine

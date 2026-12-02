@@ -1,4 +1,11 @@
-import { BALANCE, RETRO, endlessExtraChurn, freeSeasonStart, type GameState } from '@oss/shared';
+import {
+  BALANCE,
+  RETRO,
+  endlessExtraChurn,
+  freeSeasonStart,
+  projectProfileOfSeed,
+  type GameState,
+} from '@oss/shared';
 import { retroActive } from '../retro';
 import { rivalExtraChurn } from '../rivals';
 import { computeValuation, monthlyExpenses, monthlyRevenue, repayLoan } from '../economy';
@@ -47,8 +54,14 @@ function users(state: GameState): void {
   const instability = 1 - stability / 100;
   // Des utilisateurs contents recommandent le produit ; mécontents, ils partent plus vite.
   const satisfaction = state.support.satisfaction;
+  // Le produit choisi au départ : une appli mobile attire vite, un SaaS garde ses clients.
+  const project = projectProfileOfSeed(state.seed);
   const growth =
-    state.gauges.users * u.organicDailyGrowth * (hype / 100) * supportGrowthFactor(satisfaction);
+    state.gauges.users *
+    u.organicDailyGrowth *
+    (hype / 100) *
+    supportGrowthFactor(satisfaction) *
+    project.growth;
   // Le modèle économique joue sur les arrivées et sur les départs.
   const churn =
     state.gauges.users *
@@ -57,7 +70,8 @@ function users(state: GameState): void {
       endlessExtraChurn(state.mode, state.sprint, freeSeasonStart(state.story)) +
       rivalExtraChurn(state)) *
     currentPricing(state).churn *
-    supportChurnFactor(satisfaction);
+    supportChurnFactor(satisfaction) *
+    project.churn;
   acquireUsers(state, growth);
   addUsers(state, -churn);
 }
@@ -74,7 +88,11 @@ function gauges(state: GameState, ctx: SimContext): void {
   addGauge(
     state,
     'hype',
-    hypeDrift(state.gauges.hype) + productOwners * BALANCE.hype.poDailyGain + ctx.office.hypePerDay,
+    hypeDrift(state.gauges.hype) +
+      productOwners * BALANCE.hype.poDailyGain +
+      ctx.office.hypePerDay +
+      // Un jeu vidéo ou une IA font parler d'eux tout seuls (0 sans projet).
+      projectProfileOfSeed(state.seed).hypePerDay,
   );
   addGauge(
     state,

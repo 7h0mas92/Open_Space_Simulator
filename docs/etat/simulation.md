@@ -130,3 +130,11 @@
   récents gardés.
 
 - Prix hebdo de la fibre calculé comme les autres abonnements (×12/52) ; besoin du client affiché sur sa fiche ; graines annexes via `sideRng` ; règles par mode dans `MODE_RULES` (#171).
+- Type de projet et thème choisis en début de partie (`shared/src/sim/project.ts`) : produit
+  (application mobile, jeu vidéo, site web, SaaS B2B, IA) et thème (santé, finance, éducation,
+  food, voyage, écologie, réseau social, sport). Écrit dans la graine
+  (`project:<type>-<thème>:<graine>`). Le produit change le mélange des tâches de code
+  (`PROJECT_TASK_WEIGHTS`, même tirage, autres poids), la croissance, les départs, le revenu par
+  utilisateur, les contrats B2B, l'hébergement et la hype de fond ; le thème nuance ces leviers.
+  Environ une tâche de code sur deux prend un titre du produit ou du thème
+  (`data/projectTasks.ts`, tiré de la graine). Pas de choix en Daily, Carrière et Histoire.

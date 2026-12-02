@@ -2828,5 +2828,72 @@
     "cleaning": "Saleté du bureau et passages de ménage.",
     "pets": "Les chats du bureau et leurs besoins.",
     "back": "Retour aux locaux"
+  },
+  "project": {
+    "title": "Nouveau projet",
+    "intro": "Que va construire ta startup ? Le produit change les tâches du Kanban, la croissance, les revenus et les coûts de la partie. Le thème ajoute sa nuance et ses propres tâches.",
+    "typeHeading": "Le produit",
+    "themeHeading": "Le thème",
+    "summary": "{{type}} · {{theme}}",
+    "modeLine": "Mode {{mode}}",
+    "random": "Au hasard",
+    "start": "Lancer la partie",
+    "hud": "Projet : {{type}} · {{theme}}",
+    "levers": {
+      "growth": "{{value}} de nouveaux utilisateurs",
+      "churn": "{{value}} de départs",
+      "arpu": "{{value}} de revenu par utilisateur",
+      "b2b": "{{value}} sur les contrats B2B",
+      "hosting": "{{value}} d’hébergement",
+      "hypePerDay": "+{{value}} de hype de fond"
+    },
+    "types": {
+      "app": {
+        "name": "Application mobile",
+        "pitch": "Beaucoup de téléchargements, mais on désinstalle vite. Kanban plein d’écrans et de bugs de téléphones."
+      },
+      "game": {
+        "name": "Jeu vidéo",
+        "pitch": "La hype monte toute seule, les joueurs zappent. Des niveaux, des boss et énormément de bugs."
+      },
+      "web": {
+        "name": "Site web",
+        "pitch": "Le choix sage : clients fidèles, hébergement léger. Surtout des pages et des fonctionnalités."
+      },
+      "saas": {
+        "name": "Logiciel SaaS B2B",
+        "pitch": "Croissance lente, mais les entreprises paient bien et restent. Plus de contrats et d’infra."
+      },
+      "ai": {
+        "name": "Intelligence artificielle",
+        "pitch": "Tout le monde en parle, mais les GPU coûtent une fortune. Beaucoup de tâches d’infra."
+      }
+    },
+    "themes": {
+      "health": {
+        "name": "Santé"
+      },
+      "finance": {
+        "name": "Finance"
+      },
+      "education": {
+        "name": "Éducation"
+      },
+      "food": {
+        "name": "Food"
+      },
+      "travel": {
+        "name": "Voyage"
+      },
+      "green": {
+        "name": "Écologie"
+      },
+      "social": {
+        "name": "Réseau social"
+      },
+      "sport": {
+        "name": "Sport"
+      }
+    }
   }
 }

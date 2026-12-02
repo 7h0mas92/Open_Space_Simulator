@@ -64,6 +64,7 @@ test('un score publié apparaît au classement et se revoit en replay', async ({
 
 test('sauvegarder une partie puis la recharger depuis le menu', async ({ page }) => {
   await page.getByTestId('mode-NORMAL').click();
+  await page.getByTestId('project-start').click();
   await expect(page.getByTestId('game')).toBeVisible();
 
   await page.getByRole('button', { name: /Sauvegardes/ }).click();
