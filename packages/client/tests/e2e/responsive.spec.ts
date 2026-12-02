@@ -57,6 +57,27 @@ test('la fenêtre de connexion tient dans l’écran', async ({ page }) => {
   await expect(dialog).toBeHidden();
 });
 
+// Régression (fond animé #191) : la fenêtre Compte passait sous le choix du mode.
+test('la fenêtre de connexion passe au-dessus du reste du menu', async ({ page }) => {
+  await page.getByRole('button', { name: /Connexion|Sign in/ }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await settled(dialog);
+  const box = (await dialog.boundingBox())!;
+  const points = [
+    [box.x + box.width / 2, box.y + box.height / 2],
+    [box.x + box.width / 2, box.y + 20],
+    [box.x + 20, box.y + box.height - 20],
+  ];
+  for (const [x, y] of points) {
+    const onTop = await dialog.evaluate(
+      (element, [px, py]) => element.contains(document.elementFromPoint(px!, py!)),
+      [x, y],
+    );
+    expect(onTop, `point ${Math.round(x!)}, ${Math.round(y!)}`).toBe(true);
+  }
+});
+
 test('navigation complète au clavier', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Pas de clavier physique sur mobile');
   await expect(page.getByTestId('mode-NORMAL')).toBeVisible();

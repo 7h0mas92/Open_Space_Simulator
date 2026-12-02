@@ -24,7 +24,8 @@
 .home-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  /* Sous tout le contenu du menu, mais au-dessus du fond de .home (contexte isolé ci-dessous). */
+  z-index: -1;
   pointer-events: none;
 }
 
@@ -43,9 +44,13 @@
     radial-gradient(50rem 30rem at 20% 40%, rgb(245 185 66 / 8%), transparent 70%);
 }
 
-.home > :not(.home-backdrop) {
-  position: relative;
-  z-index: 1;
+/*
+ * Le fond passe derrière le contenu grâce à un contexte d'empilement propre à .home, sans
+ * toucher au z-index des enfants : la fenêtre Compte (position fixe, dans l'en-tête) doit rester
+ * au-dessus du choix du mode.
+ */
+.home {
+  isolation: isolate;
 }
 
 .home-topbar {
