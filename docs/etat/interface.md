@@ -61,3 +61,6 @@
   building, sorties indisponibles résumées (nom, effet, raison) ; tuiles de Locaux alignées à gauche.
 - Refonte UX/UI, étape 5 (menus et méta) : barres de progression aux couleurs du jeu (succès,
   Histoire), statut des succès sur une ligne discrète, choix à deux segments sans retour à la ligne.
+- Refonte UX/UI, étape 6 (écrans de scène et accessibilité) : écrans d'événement, Slack et guide
+  vérifiés à 375 et 1440 px ; contrastes des tokens vérifiés (AA, 5:1 minimum) ; l'option « Réduire
+  les animations » coupe aussi les animations CSS de l'interface (`data-motion` sur `<html>`).
