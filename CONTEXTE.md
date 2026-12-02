@@ -94,7 +94,7 @@ identifiants cités sont ceux de développement local, déjà publics dans le d�
 | Congés, rétrospective, team building (T5)           | Thomas + Claude | Fusionné le 2 novembre en une PR (#156)          |
 | Économie : modèle, B2B, support (M3)                | Melvin + Claude | Fusionné dans `develop` le 3 novembre            |
 | Économie : marketing (M3)                           | Melvin          | Idée, rien de codé                               |
-| Type de projet et thème en début de partie          | Thomas + Claude | PR vers `develop` ouverte le 2 décembre          |
+| Type de projet et thème en début de partie          | Thomas + Claude | Fusionnée dans `develop` le 2 décembre (PR #176) |
 | **Refonte UX/UI** de tout le jeu (8 étapes)         | Thomas + Claude | Étape 1 (fondations) en PR vers `develop` (#180) |
 
 **Partage du 2 novembre** : Melvin garde les abonnements, le bureau et l'économie ; Thomas prend la

@@ -8,9 +8,7 @@
 :root {
   /* Surfaces : du fond de la scène vers les éléments posés dessus. */
   --bg: #1b1f2e;
-  --surface-1: #20253a;
   --bg-elevated: #262b3f;
-  --surface-3: #30364f;
   --surface-hover: rgb(255 255 255 / 6%);
   --surface-glass: rgb(20 24 38 / 90%);
 
@@ -19,12 +17,11 @@
   --text-muted: #c4c0b6;
   --text-subtle: #a19d94;
   --border: #4a5170;
-  --border-soft: rgb(255 255 255 / 10%);
 
   /* Accent ambre : actions principales, sélection, focus. */
   --accent: #f5b942;
   --accent-hover: #ffc95c;
-  --accent-text: #1b1f2e;
+  --accent-text: var(--ink);
   --accent-edge: #a8761c;
   --accent-soft: rgb(245 185 66 / 14%);
 
@@ -40,13 +37,13 @@
   --on-solid: #fff;
 
   /* Teintes de catégorie (modes, métiers, jauges, légendes) : décoratives, jamais seules porteuses de sens. */
-  --hue-amber: #f5b942;
+  --hue-amber: var(--accent);
   --hue-yellow: #ffd966;
   --hue-orange: #ff9f5a;
   --hue-coral: #ff8a70;
   --hue-pink: #ff9ecf;
   --hue-violet: #c58bff;
-  --hue-blue: #6cc4ff;
+  --hue-blue: var(--info);
   --hue-blue-deep: #4f7fd9;
   --hue-teal: #5fd4c4;
   --hue-green: #7bd88f;
@@ -54,7 +51,7 @@
 
   /* Papier : bulles de pensée et post-it posés sur la scène. */
   --paper: #fffdf7;
-  --ink: #1b1f2e;
+  --ink: var(--bg);
 
   /* Typographie : une police de titre (Bricolage Grotesque, hébergée dans le jeu) et la police
      système pour le texte courant. Échelle de 10 tailles, en rem pour suivre la taille du texte
@@ -96,12 +93,10 @@
   --shadow-xl: 0 18px 48px rgb(0 0 0 / 45%);
   /* Bord de touche de clavier : la signature des boutons du jeu. */
   --key-edge: 0 3px 0 var(--accent-edge);
-  --key-edge-neutral: 0 3px 0 rgb(0 0 0 / 35%);
 
   /* Mouvement. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-fast: 120ms;
-  --duration: 200ms;
 
   --touch: 44px;
   --font-scale: 1;
@@ -142,6 +137,7 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-optical-sizing: auto;
+  font-weight: 700;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -154,11 +150,6 @@ h1 {
   color: var(--accent);
 }
 
-h2,
-h3 {
-  font-weight: 700;
-}
-
 .pitch {
   margin: 0;
   color: var(--text-muted);
@@ -168,8 +159,8 @@ h3 {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem;
+  gap: var(--space-3);
+  padding: var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-elevated);
@@ -179,13 +170,13 @@ h3 {
 form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 label {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-1);
   font-weight: 600;
 }
 
@@ -196,7 +187,7 @@ small {
 
 input {
   min-height: var(--touch);
-  padding: 0 0.75rem;
+  padding: 0 var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg);
@@ -218,7 +209,7 @@ button,
   justify-content: center;
   min-height: var(--touch);
   min-width: var(--touch);
-  padding: 0 1rem;
+  padding: 0 var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: transparent;
@@ -287,7 +278,7 @@ button.danger {
 .tabs,
 .language-switcher {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .tabs button {
@@ -330,7 +321,7 @@ button[aria-pressed='true']:not(:disabled):hover {
 .badge {
   align-self: flex-start;
   margin: 0;
-  padding: 0.125rem 0.5rem;
+  padding: 0.125rem var(--space-2);
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--accent-text);

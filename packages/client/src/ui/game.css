@@ -14,6 +14,12 @@
   overflow: clip;
   background: var(--bg);
   color: var(--text);
+  /* Surface et ombre du HUD, hauteur occupée par la bande du haut et par le dock (marges
+     comprises) : utilisées pour placer messages, tutoriel et panneaux. */
+  --hud-surface: var(--surface-glass);
+  --hud-shadow: 0 10px 28px rgb(0 0 0 / 35%);
+  --hud-top-space: calc(env(safe-area-inset-top, 0px) + 168px);
+  --dock-space: calc(env(safe-area-inset-bottom, 0px) + 136px);
 }
 
 /* --- Scène ---------------------------------------------------------------------------- */
@@ -43,7 +49,7 @@
   left: 0;
   top: 0;
   max-width: 11rem;
-  padding: 0.25rem 0.6rem;
+  padding: var(--space-1) 0.6rem;
   border-radius: 1rem;
   background: var(--paper);
   color: var(--ink);
@@ -73,14 +79,6 @@
  * qu'on fait (dock d'actions et commande de l'étape). Les espaces réservés par ces bandes
  * sont exposés en variables pour placer le reste (messages, tutoriel, panneaux).
  */
-
-.game {
-  --hud-surface: rgb(20 24 38 / 90%);
-  --hud-shadow: 0 10px 28px rgb(0 0 0 / 35%);
-  /* Hauteur occupée par la bande du haut et par le dock, marges comprises. */
-  --hud-top-space: calc(env(safe-area-inset-top, 0px) + 168px);
-  --dock-space: calc(env(safe-area-inset-bottom, 0px) + 136px);
-}
 
 .hud {
   position: absolute;
@@ -346,7 +344,7 @@
   left: 0;
   width: max-content;
   max-width: min(18rem, 80vw);
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
   background: var(--text);
   color: var(--bg);
@@ -374,7 +372,7 @@
 .clock-line {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   margin: 0;
   font-size: var(--text-md);
   font-variant-numeric: tabular-nums;
@@ -457,7 +455,7 @@
 
 .start-sprint {
   flex: 1;
-  gap: 0.5rem;
+  gap: var(--space-2);
   min-height: 48px;
   font-size: var(--text-base);
   font-weight: 800;
@@ -592,7 +590,7 @@ button.danger {
 
 .alert {
   margin: 0;
-  padding: 0.5rem 1rem;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-pill);
   font-weight: 700;
   box-shadow: var(--shadow-md);
@@ -612,13 +610,13 @@ button.danger {
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   bottom: calc(var(--dock-space) + 8px);
   left: 50%;
   z-index: 30;
   max-width: min(30rem, calc(100vw - 32px));
   min-height: var(--touch);
-  padding: 0.5rem 1rem;
+  padding: var(--space-2) var(--space-4);
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-pill);
@@ -670,7 +668,7 @@ button.danger {
   gap: 0.6rem;
   max-width: min(28rem, calc(100vw - 32px));
   margin: 0;
-  padding: 0.6rem 1rem 0.6rem 0.8rem;
+  padding: 0.6rem var(--space-4) 0.6rem 0.8rem;
   border-left: 4px solid var(--accent);
   transform: translateX(-50%);
   font-weight: 600;
@@ -776,7 +774,7 @@ button.danger {
 }
 
 .hint {
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--space-3);
   color: var(--text-muted);
   font-size: var(--text-md);
 }
@@ -999,7 +997,7 @@ button.danger {
 }
 
 .demo-objective {
-  margin: 0.75rem 0;
+  margin: var(--space-3) 0;
   font-weight: 600;
 }
 
@@ -1067,7 +1065,7 @@ button.danger {
 select {
   width: 100%;
   min-height: var(--touch);
-  padding: 0 0.5rem;
+  padding: 0 var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg-elevated);
@@ -1101,7 +1099,7 @@ select {
   top: 0;
   left: 0;
   max-width: 14rem;
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
   background: var(--accent);
   color: var(--accent-text);
@@ -1141,8 +1139,9 @@ select {
 
 .dev-row-main {
   display: flex;
-  flex: 1;
+  flex: 1 1 50%;
   flex-direction: column;
+  min-width: 0;
 }
 
 .dev-row-main span,
@@ -1598,6 +1597,7 @@ input[type='range'] {
   padding: 2px 4px;
   font-size: var(--text-xs);
   line-height: 1.2;
+  position: relative;
 }
 
 .catalog-items {
@@ -1672,10 +1672,6 @@ input[type='range'] {
 }
 
 /* Inventaire : pastille du nombre d'objets rangés, cartes avec un bouton « Revendre ». */
-.catalog-tabs button {
-  position: relative;
-}
-
 .catalog-tab-badge {
   position: absolute;
   top: 2px;
@@ -2484,9 +2480,6 @@ legend {
 @media (min-width: 1024px) and (min-height: 501px) {
   .game {
     --panel-width: min(34rem, 42vw);
-  }
-
-  .game {
     --hud-top-h: 68px;
     --dock-h: 72px;
     --hud-top-space: calc(16px + var(--hud-top-h) + 12px);
@@ -2549,7 +2542,7 @@ legend {
   }
 
   .start-sprint {
-    padding: 0 1.25rem;
+    padding: 0 var(--space-5);
   }
 
   .speeds button {
@@ -2717,12 +2710,12 @@ legend {
 }
 
 .stage-screen h3 {
-  margin: 1rem 0 0.4rem;
+  margin: var(--space-4) 0 0.4rem;
   font-size: var(--text-base);
 }
 
 .stage-screen blockquote {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-4);
   padding-left: 12px;
   border-left: 4px solid var(--accent);
   color: var(--text-muted);
@@ -2742,7 +2735,7 @@ legend {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 1rem 0 0;
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -2856,7 +2849,7 @@ legend {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 4px 16px;
-  margin: 0.75rem 0;
+  margin: var(--space-3) 0;
 }
 
 .raise-salary dt {
@@ -2870,7 +2863,7 @@ legend {
 }
 
 .raise-screen blockquote {
-  margin: 0.75rem 0 0;
+  margin: var(--space-3) 0 0;
   color: var(--text-muted);
   font-style: italic;
 }
@@ -2892,12 +2885,12 @@ legend {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .acquisition {
-  margin-top: 1rem;
-  padding-top: 0.5rem;
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
   border-top: 1px solid var(--border);
 }
 
@@ -3250,7 +3243,7 @@ legend {
 }
 
 .group-heading {
-  margin: 0.5rem 0 0;
+  margin: var(--space-2) 0 0;
   font-size: var(--text-base);
 }
 
@@ -3379,7 +3372,7 @@ legend {
 
 .team-filters-toggle {
   flex: none;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .team-filters-toggle.active {
@@ -3424,7 +3417,7 @@ legend {
 
 .filter-chip {
   gap: 0.35rem;
-  padding: 0 0.75rem;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-pill);
   font-size: var(--text-md);
 }
@@ -3454,11 +3447,6 @@ legend {
 }
 
 /* La ligne d'un dev garde son nom lisible : l'activité passe à la ligne avant lui. */
-.dev-row-main {
-  flex: 1 1 50%;
-  min-width: 0;
-}
-
 .dev-row-activity {
   flex: 0 1 auto;
   text-align: right;
@@ -4187,13 +4175,13 @@ legend {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   bottom: calc(var(--dock-space) + 64px);
   left: 50%;
   z-index: 31;
   width: max-content;
   max-width: calc(100vw - 32px);
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid #3d6fb8;
   border-radius: var(--radius);
   background: #1d3f73;
@@ -4555,7 +4543,7 @@ legend {
 .career-panel {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .career-panel p,
@@ -4571,7 +4559,7 @@ legend {
 .career-milestones {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -4579,8 +4567,8 @@ legend {
 
 .career-milestone {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: rgb(255 255 255 / 3%);
@@ -4598,7 +4586,7 @@ legend {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -4624,8 +4612,8 @@ legend {
 .career-end {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin: 0.5rem 0;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
   text-align: left;
 }
 
@@ -5176,11 +5164,11 @@ button.skill-node.available {
 }
 
 .kanban-overload {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-2);
 }
 
 .chart-change {
-  margin: 0.25rem 0 0;
+  margin: var(--space-1) 0 0;
   font-size: var(--text-md);
 }
 
