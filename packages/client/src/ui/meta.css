@@ -2346,6 +2346,17 @@
     display: none;
   }
 
+  .project-actions {
+    flex-wrap: nowrap;
+  }
+
+  .project-actions button {
+    flex: 1 1 0;
+    padding-inline: 0.5rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
   .project-id-icon {
     width: 2.5rem;
     height: 2.5rem;

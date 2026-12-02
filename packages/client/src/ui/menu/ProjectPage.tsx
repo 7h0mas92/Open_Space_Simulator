@@ -531,28 +531,28 @@ export function ProjectPage({ mode }: { mode: GameMode }) {
                 })}
               </p>
             )}
-            <div className="project-actions">
-              <button
-                type="button"
-                onClick={() => {
-                  setProject(randomProject());
-                  setName(randomName());
-                }}
-                disabled={loading}
-                data-testid="project-random"
-              >
-                🎲 {t('project.random')}
-              </button>
-              <button
-                type="button"
-                className="primary"
-                disabled={loading}
-                onClick={launch}
-                data-testid="project-start-now"
-              >
-                ▶ {t('project.startNow')}
-              </button>
-            </div>
+          </div>
+          <div className="project-actions">
+            <button
+              type="button"
+              onClick={() => {
+                setProject(randomProject());
+                setName(randomName());
+              }}
+              disabled={loading}
+              data-testid="project-random"
+            >
+              🎲 {t('project.random')}
+            </button>
+            <button
+              type="button"
+              className="primary"
+              disabled={loading}
+              onClick={launch}
+              data-testid="project-start-now"
+            >
+              ▶ {t('project.startNow')}
+            </button>
           </div>
         </aside>
       </div>
