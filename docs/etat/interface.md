@@ -8,7 +8,9 @@
   défile, badge de CI rouge puis vert, messages de commit). Canvas 2D sans Three.js ni image
   (`ui/menu/backdrop/`), 30 images/s au plus, résolution plafonnée sur téléphone, pause onglet
   caché, image fixe avec « Réduire les animations ». Textes FR et EN dans `menu.backdrop`.
-  Maquettes : https://claude.ai/artifact/7EaKPCqjBUPdQMyUGref2J ; captures : `menu-anime/` des
+  Le fond passe derrière le menu par `isolation: isolate` sur `.home` et `z-index: -1` (jamais de
+  `z-index` sur les enfants, sinon la fenêtre Compte passe sous le choix du mode ; test e2e
+  dans `responsive.spec.ts`). Maquettes : https://claude.ai/artifact/7EaKPCqjBUPdQMyUGref2J ; captures : `menu-anime/` des
   fichiers du projet.
 - Menu principal refondu ; sans serveur, la fenêtre Connexion explique que les comptes sont
   indisponibles et le jeu reste jouable en invité.
