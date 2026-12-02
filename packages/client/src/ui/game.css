@@ -2049,6 +2049,7 @@ legend {
 
 .segmented button {
   flex: 1;
+  white-space: nowrap;
 }
 
 .switch {

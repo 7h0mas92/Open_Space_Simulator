@@ -352,3 +352,25 @@ button[aria-pressed='true']:not(:disabled):hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Barre de progression native, aux couleurs du jeu (piste sombre, remplissage ambre). */
+progress {
+  appearance: none;
+  height: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
