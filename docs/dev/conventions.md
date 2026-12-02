@@ -93,6 +93,9 @@ Les plus importantes ; le détail est dans `docs/etat/` et le README.
 
 ## Pièges connus
 
+- **Pas de `Cache-Control` long dans `vercel.json`** : Vercel l'applique aussi aux réponses 404,
+  et `public/assets/` contient des fichiers non hachés. Le cache hors ligne est le rôle du service
+  worker (Workbox). `tests/unit/vercel-config.test.ts` le vérifie.
 - `ERR_MODULE_NOT_FOUND …/src/generated/prisma/client.js` → `pnpm --filter @oss/server db:generate`.
 - `ERR_MODULE_NOT_FOUND …/@oss/shared/dist/index.js` → `pnpm --filter @oss/shared build`.
 - Les tests serveur ont besoin de PostgreSQL (`pnpm db:up`) ; ils utilisent `oss_test` et les e2e
