@@ -29,7 +29,18 @@
       "#general · 2-hour meeting to pick a button colour.",
       "#incidents · \"Works on my machine.\"",
       "#random · The Rustacean wants to rewrite everything. Again."
-    ]
+    ],
+    "backdrop": {
+      "commits": [
+        "fix: it worked yesterday",
+        "feat: the button that does everything",
+        "revert: \"fix: it worked yesterday\"",
+        "chore: we'll see tomorrow",
+        "docs: README up to date (almost)"
+      ],
+      "ciPassed": "CI ✓ green",
+      "ciFailed": "CI ✗ red"
+    }
   },
   "language": {
     "label": "Language",
